@@ -400,8 +400,8 @@
       },
       "Microsoft.Web.WebView2": {
         "type": "Transitive",
-        "resolved": "1.0.4314.35",
-        "contentHash": "x5MFf2W03xueU1mMNvivXfHSsQ+ODo7vJ36qw/dLtU5Gs+8d7+7N7zzmNNDoT3ffosmcvZNBtUnlzyiDUuBkSQ=="
+        "resolved": "1.0.4370.26",
+        "contentHash": "fCmdjhw8Gg+cbvEkyF+ygObcByFk35WVxTUmLkjSwjhDuLg4V9P7EVPn3rj3g9M2I3WHes/efHS2tIpGX/NCEA=="
       },
       "Microsoft.Win32.SystemEvents": {
         "type": "Transitive",
@@ -712,7 +712,7 @@
       "whipstaff.wpf.webview2": {
         "type": "Project",
         "dependencies": {
-          "Microsoft.Web.WebView2": "[1.0.4314.35, )",
+          "Microsoft.Web.WebView2": "[1.0.4370.26, )",
           "Whipstaff.Wpf": "[1.0.0, )"
         }
       }
