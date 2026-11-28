@@ -255,92 +255,92 @@
       },
       "ReactiveUI": {
         "type": "Transitive",
-        "resolved": "27.0.1",
-        "contentHash": "cyZ8q03NReKzlmFQMMqOn+/Kzzhor7SooUa/BeSQGWB5DerAn4J2OBveje/mhsxg63oHu2hX3prSMP75CpHcOA==",
+        "resolved": "28.0.0",
+        "contentHash": "o/QVPtyQk0Wbsruvt1xRNCK6Vt9fq3dA3A0RVsmHG7SIEnTs3IuU9vHcMwYvTziDcvqL6c8nZb6K/SQ48T9jnA==",
         "dependencies": {
-          "ReactiveUI.Binding": "10.0.0",
-          "ReactiveUI.Core": "27.0.1",
-          "ReactiveUI.Primitives": "10.0.0",
-          "ReactiveUI.SourceGenerators": "5.0.0",
+          "ReactiveUI.Binding": "12.1.0",
+          "ReactiveUI.Core": "28.0.0",
+          "ReactiveUI.Primitives": "10.2.3",
+          "ReactiveUI.SourceGenerators": "7.1.0",
           "Splat": "22.0.1"
         }
       },
       "ReactiveUI.Binding": {
         "type": "Transitive",
-        "resolved": "10.0.0",
-        "contentHash": "3K+uxn/rdlPBpcVPXjJhm9qfiVnOKLiMYTzYvmLkN8PmJwY9iTy8IC7Uma3PzMtwYnQbg/iTfyoXxillj1EmEQ==",
+        "resolved": "12.1.0",
+        "contentHash": "0XWo+Q5xaQa5y2/qroG3RGdOsDF/p92s8S2H6vMVm9VD+86IL03fv2caQ2tZhmHuU+5h+Ou6FwKQvub5V0F3bw==",
         "dependencies": {
-          "ReactiveUI.Primitives": "10.0.0",
+          "ReactiveUI.Primitives": "10.2.3",
           "Splat": "22.0.1"
         }
       },
       "ReactiveUI.Binding.Wpf": {
         "type": "Transitive",
-        "resolved": "10.0.0",
-        "contentHash": "27UmAGUfpCwF7K5FFTb9uEi22Xv+oJ8YcOFee9GpYsXGS5HYE3QYsPjQwA+c619+euUbtJLolMy13AOf8V10GA==",
+        "resolved": "12.1.0",
+        "contentHash": "fEvwgrT8DI73La9BLNEn9Dw5jOuLPq6N9qoeCznA2LSMfDHDbMuS9KXPWLccvnByAhq9nP+NaNpfbezTVit24A==",
         "dependencies": {
-          "ReactiveUI.Binding": "10.0.0",
-          "ReactiveUI.Primitives": "10.0.0",
-          "ReactiveUI.Primitives.Wpf": "10.0.0",
+          "ReactiveUI.Binding": "12.1.0",
+          "ReactiveUI.Primitives": "10.2.3",
+          "ReactiveUI.Primitives.Wpf": "10.2.3",
           "Splat": "22.0.1"
         }
       },
       "ReactiveUI.Core": {
         "type": "Transitive",
-        "resolved": "27.0.1",
-        "contentHash": "Mn14HpOe9sFbD7fBX1OFNuyYjuKR2Jyda1kPV9Z6qI0zEIpr8QktqX/xofbZcNFz9tFbTCB/t89P2XQh0PzwJA==",
+        "resolved": "28.0.0",
+        "contentHash": "VOxr4Rkzi/t5AzmAad1I6TGOSEIodLfEARFFAf57GTVHgAQqT3xO6UScD4tyvpwJMVqFH92e0cB4mhbPvv2fjQ==",
         "dependencies": {
-          "ReactiveUI.Primitives": "10.0.0",
-          "ReactiveUI.SourceGenerators": "5.0.0",
+          "ReactiveUI.Primitives": "10.2.3",
+          "ReactiveUI.SourceGenerators": "7.1.0",
           "Splat": "22.0.1"
         }
       },
       "ReactiveUI.Disposables": {
         "type": "Transitive",
-        "resolved": "10.2.0",
-        "contentHash": "Os1PD1shjDyzSFigQs+DpNEWNE3l0caV9yPX2LpPZg8e1k7m9plUdxx0ME3RsA+DkeGdG3P4dmDWc0ySHKVcsA=="
+        "resolved": "10.2.3",
+        "contentHash": "Jc7Naxmg1a6raeVFw6vZcmuKZVShYo5NvpLBXVWswgwGQ2frbTcX447p4Hm1MmfMPVJ3vaIJmNzTcQZncUf50A=="
       },
       "ReactiveUI.Primitives": {
         "type": "Transitive",
-        "resolved": "10.2.0",
-        "contentHash": "q1vz6uA+jVi57lvxc2ta+KC+wnL04xWJiJLiht5vNhl/ASroPrXkvtlj7Thtyy+A2HE9gD4WCd6yQJiCy6f96w==",
+        "resolved": "10.2.3",
+        "contentHash": "9SOkSnCRgGczbbxvHcI3398j5lu/tzb9R7bLEI7XI8KmCfthZGgiOlABUx/YpxLbyXN9ZrWRKVJilXgKJjVnmQ==",
         "dependencies": {
-          "ReactiveUI.Disposables": "10.2.0",
-          "ReactiveUI.Primitives.Core": "10.2.0"
+          "ReactiveUI.Disposables": "10.2.3",
+          "ReactiveUI.Primitives.Core": "10.2.3"
         }
       },
       "ReactiveUI.Primitives.Core": {
         "type": "Transitive",
-        "resolved": "10.2.0",
-        "contentHash": "lYxfanA7Z0NoAkJftXgd39L8oRvlfuJXrO7vAcGwfmqdLT6nUC9EqzZazWEsj5mBhp0juTdZt2vBaPbgIZyovg==",
+        "resolved": "10.2.3",
+        "contentHash": "CHAzW+vj+cbT5qbajS0zNwjMWIZHWhZ4HL4mOe90olAsy0y48CWkGAHtamUGSobw9CdqAVadCQhY4xbBo+h9BQ==",
         "dependencies": {
-          "ReactiveUI.Disposables": "10.2.0"
+          "ReactiveUI.Disposables": "10.2.3"
         }
       },
       "ReactiveUI.Primitives.Wpf": {
         "type": "Transitive",
-        "resolved": "10.0.0",
-        "contentHash": "R4/Znzq5YzPDWr1Mmy8y4YrW19W4IRaNRV45gNRZzxWbZ9fE/CF69fTCR5HVdJl+h+OTfQW/BiMs3pXk+IV2zA==",
+        "resolved": "10.2.3",
+        "contentHash": "eR3K85RvqDH2HAXC66RZv2hiHltwf1Rv/j6nIyrCeB8frg7ho9jukpI+6mAtboMUrKQ9VnsFLS6Y9cXR7U1Ytw==",
         "dependencies": {
-          "ReactiveUI.Primitives": "10.0.0"
+          "ReactiveUI.Primitives": "10.2.3"
         }
       },
       "ReactiveUI.SourceGenerators": {
         "type": "Transitive",
-        "resolved": "5.0.0",
-        "contentHash": "zt/zbD6ZPHkUilcBjDdOsrKDRLZ9hIKlk6yRV1TUlxCU7O4Ynhmn9yXE0dP0O6WL6suyhAsT4Yly79Y6aG5wpA=="
+        "resolved": "7.1.0",
+        "contentHash": "zcL3bjFUohBwQ2gkN7LHulHr/fRsph4lGwRlJOiiq8LIGuI6JNVNa/q8jGtgCW2mrrDvWsC6dujQjmW2J2qeUw=="
       },
       "ReactiveUI.WPF": {
         "type": "Transitive",
-        "resolved": "27.0.1",
-        "contentHash": "5RxCpMdKOrzCQpUm14Qevw82zT64NuUG9kvzbshILZq4DVbfI8QF7g1a8kjFd9DaZ2kmBVc+U7QWUQ9U1QNPlA==",
+        "resolved": "28.0.0",
+        "contentHash": "G7zIXArOXieME4qkFZExysB7Kyv41W6uK2G1gAt52lZMi/tGen2tr8r1HYWFEWFUTSi+UR9jylyqH14qPivxsQ==",
         "dependencies": {
-          "ReactiveUI": "27.0.1",
-          "ReactiveUI.Binding": "10.0.0",
-          "ReactiveUI.Binding.Wpf": "10.0.0",
-          "ReactiveUI.Primitives": "10.0.0",
-          "ReactiveUI.Primitives.Wpf": "10.0.0",
-          "ReactiveUI.SourceGenerators": "5.0.0",
+          "ReactiveUI": "28.0.0",
+          "ReactiveUI.Binding": "12.1.0",
+          "ReactiveUI.Binding.Wpf": "12.1.0",
+          "ReactiveUI.Primitives": "10.2.3",
+          "ReactiveUI.Primitives.Wpf": "10.2.3",
+          "ReactiveUI.SourceGenerators": "7.1.0",
           "Splat": "22.0.1"
         }
       },
@@ -498,7 +498,7 @@
       "whipstaff.reactiveui": {
         "type": "Project",
         "dependencies": {
-          "ReactiveUI": "[27.0.1, )",
+          "ReactiveUI": "[28.0.0, )",
           "Whipstaff.Rx": "[1.0.0, )"
         }
       },
@@ -533,7 +533,7 @@
           "DynamicData": "[9.5.0, )",
           "Microsoft.VisualStudio.Threading": "[18.12.1, )",
           "PInvoke.User32": "[0.7.124, )",
-          "ReactiveUI.WPF": "[27.0.1, )",
+          "ReactiveUI.WPF": "[28.0.0, )",
           "Vetuviem.Core": "[0.16.36, )",
           "Whipstaff.Core": "[1.0.0, )",
           "Whipstaff.ReactiveUI": "[1.0.0, )",

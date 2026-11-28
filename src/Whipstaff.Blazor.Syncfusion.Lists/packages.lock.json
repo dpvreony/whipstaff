@@ -284,84 +284,84 @@
       },
       "ReactiveUI": {
         "type": "Transitive",
-        "resolved": "27.0.1",
-        "contentHash": "cyZ8q03NReKzlmFQMMqOn+/Kzzhor7SooUa/BeSQGWB5DerAn4J2OBveje/mhsxg63oHu2hX3prSMP75CpHcOA==",
+        "resolved": "28.0.0",
+        "contentHash": "o/QVPtyQk0Wbsruvt1xRNCK6Vt9fq3dA3A0RVsmHG7SIEnTs3IuU9vHcMwYvTziDcvqL6c8nZb6K/SQ48T9jnA==",
         "dependencies": {
-          "ReactiveUI.Binding": "10.0.0",
-          "ReactiveUI.Core": "27.0.1",
-          "ReactiveUI.Primitives": "10.0.0",
-          "ReactiveUI.SourceGenerators": "5.0.0",
+          "ReactiveUI.Binding": "12.1.0",
+          "ReactiveUI.Core": "28.0.0",
+          "ReactiveUI.Primitives": "10.2.3",
+          "ReactiveUI.SourceGenerators": "7.1.0",
           "Splat": "22.0.1"
         }
       },
       "ReactiveUI.Binding": {
         "type": "Transitive",
-        "resolved": "10.0.0",
-        "contentHash": "3K+uxn/rdlPBpcVPXjJhm9qfiVnOKLiMYTzYvmLkN8PmJwY9iTy8IC7Uma3PzMtwYnQbg/iTfyoXxillj1EmEQ==",
+        "resolved": "12.1.0",
+        "contentHash": "0XWo+Q5xaQa5y2/qroG3RGdOsDF/p92s8S2H6vMVm9VD+86IL03fv2caQ2tZhmHuU+5h+Ou6FwKQvub5V0F3bw==",
         "dependencies": {
-          "ReactiveUI.Primitives": "10.0.0",
+          "ReactiveUI.Primitives": "10.2.3",
           "Splat": "22.0.1"
         }
       },
       "ReactiveUI.Blazor": {
         "type": "Transitive",
-        "resolved": "27.0.1",
-        "contentHash": "FngagPF4RXbp+/WwePfisK8COk3EIHuerRDyu0jXVwy5Rh1XgkwFJyV5W1tTDVWKUCwqXDYMr8BM5gboqH6Gfg==",
+        "resolved": "28.0.0",
+        "contentHash": "5x9SG6gyV+wLh33Y3yYA9/8y6hhCqUTmd8MZZiliWH0euxR2QTQcAr63fVgBY8sOjcoJSW6mlwSZ81wY5oXsug==",
         "dependencies": {
           "Microsoft.AspNetCore.Components": "10.0.15",
-          "ReactiveUI": "27.0.1",
-          "ReactiveUI.Binding": "10.0.0",
-          "ReactiveUI.Primitives": "10.0.0",
-          "ReactiveUI.Primitives.Blazor": "10.0.0",
-          "ReactiveUI.SourceGenerators": "5.0.0",
+          "ReactiveUI": "28.0.0",
+          "ReactiveUI.Binding": "12.1.0",
+          "ReactiveUI.Primitives": "10.2.3",
+          "ReactiveUI.Primitives.Blazor": "10.2.3",
+          "ReactiveUI.SourceGenerators": "7.1.0",
           "Splat": "22.0.1"
         }
       },
       "ReactiveUI.Core": {
         "type": "Transitive",
-        "resolved": "27.0.1",
-        "contentHash": "Mn14HpOe9sFbD7fBX1OFNuyYjuKR2Jyda1kPV9Z6qI0zEIpr8QktqX/xofbZcNFz9tFbTCB/t89P2XQh0PzwJA==",
+        "resolved": "28.0.0",
+        "contentHash": "VOxr4Rkzi/t5AzmAad1I6TGOSEIodLfEARFFAf57GTVHgAQqT3xO6UScD4tyvpwJMVqFH92e0cB4mhbPvv2fjQ==",
         "dependencies": {
-          "ReactiveUI.Primitives": "10.0.0",
-          "ReactiveUI.SourceGenerators": "5.0.0",
+          "ReactiveUI.Primitives": "10.2.3",
+          "ReactiveUI.SourceGenerators": "7.1.0",
           "Splat": "22.0.1"
         }
       },
       "ReactiveUI.Disposables": {
         "type": "Transitive",
-        "resolved": "10.2.0",
-        "contentHash": "Os1PD1shjDyzSFigQs+DpNEWNE3l0caV9yPX2LpPZg8e1k7m9plUdxx0ME3RsA+DkeGdG3P4dmDWc0ySHKVcsA=="
+        "resolved": "10.2.3",
+        "contentHash": "Jc7Naxmg1a6raeVFw6vZcmuKZVShYo5NvpLBXVWswgwGQ2frbTcX447p4Hm1MmfMPVJ3vaIJmNzTcQZncUf50A=="
       },
       "ReactiveUI.Primitives": {
         "type": "Transitive",
-        "resolved": "10.2.0",
-        "contentHash": "q1vz6uA+jVi57lvxc2ta+KC+wnL04xWJiJLiht5vNhl/ASroPrXkvtlj7Thtyy+A2HE9gD4WCd6yQJiCy6f96w==",
+        "resolved": "10.2.3",
+        "contentHash": "9SOkSnCRgGczbbxvHcI3398j5lu/tzb9R7bLEI7XI8KmCfthZGgiOlABUx/YpxLbyXN9ZrWRKVJilXgKJjVnmQ==",
         "dependencies": {
-          "ReactiveUI.Disposables": "10.2.0",
-          "ReactiveUI.Primitives.Core": "10.2.0"
+          "ReactiveUI.Disposables": "10.2.3",
+          "ReactiveUI.Primitives.Core": "10.2.3"
         }
       },
       "ReactiveUI.Primitives.Blazor": {
         "type": "Transitive",
-        "resolved": "10.0.0",
-        "contentHash": "ONnKUyrMYz8YQSbFw8WgBxb2CHw7vBwcvunOe9Xu5mr6qk2D8H2yDaqfa6KDUHV5T9WAZrvKXENiGR/sdIjXuQ==",
+        "resolved": "10.2.3",
+        "contentHash": "8HzQj7ditr+N7I0aWMqM2UwCQcq47wC/QKVvn7r2tUrLBsKzhE+NqdBq92uYqY364b8GytXTcGmoLjgTXAmdsg==",
         "dependencies": {
           "Microsoft.AspNetCore.Components": "10.0.15",
-          "ReactiveUI.Primitives": "10.0.0"
+          "ReactiveUI.Primitives": "10.2.3"
         }
       },
       "ReactiveUI.Primitives.Core": {
         "type": "Transitive",
-        "resolved": "10.2.0",
-        "contentHash": "lYxfanA7Z0NoAkJftXgd39L8oRvlfuJXrO7vAcGwfmqdLT6nUC9EqzZazWEsj5mBhp0juTdZt2vBaPbgIZyovg==",
+        "resolved": "10.2.3",
+        "contentHash": "CHAzW+vj+cbT5qbajS0zNwjMWIZHWhZ4HL4mOe90olAsy0y48CWkGAHtamUGSobw9CdqAVadCQhY4xbBo+h9BQ==",
         "dependencies": {
-          "ReactiveUI.Disposables": "10.2.0"
+          "ReactiveUI.Disposables": "10.2.3"
         }
       },
       "ReactiveUI.SourceGenerators": {
         "type": "Transitive",
-        "resolved": "5.0.0",
-        "contentHash": "zt/zbD6ZPHkUilcBjDdOsrKDRLZ9hIKlk6yRV1TUlxCU7O4Ynhmn9yXE0dP0O6WL6suyhAsT4Yly79Y6aG5wpA=="
+        "resolved": "7.1.0",
+        "contentHash": "zcL3bjFUohBwQ2gkN7LHulHr/fRsph4lGwRlJOiiq8LIGuI6JNVNa/q8jGtgCW2mrrDvWsC6dujQjmW2J2qeUw=="
       },
       "Roslynator.Analyzers": {
         "type": "Transitive",
@@ -472,7 +472,7 @@
         "dependencies": {
           "Microsoft.AspNetCore.Components.Web": "[10.0.15, )",
           "Microsoft.Extensions.Logging.Abstractions": "[10.0.15, )",
-          "ReactiveUI.Blazor": "[27.0.1, )",
+          "ReactiveUI.Blazor": "[28.0.0, )",
           "Vetuviem.Core": "[0.16.36, )",
           "Whipstaff.ReactiveUI": "[1.0.0, )"
         }
@@ -487,7 +487,7 @@
       "whipstaff.reactiveui": {
         "type": "Project",
         "dependencies": {
-          "ReactiveUI": "[27.0.1, )",
+          "ReactiveUI": "[28.0.0, )",
           "Whipstaff.Rx": "[1.0.0, )"
         }
       },
