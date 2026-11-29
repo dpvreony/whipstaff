@@ -40,20 +40,18 @@
       },
       "ReactiveUI.Primitives": {
         "type": "Direct",
-        "requested": "[10.2.0, )",
-        "resolved": "10.2.0",
-        "contentHash": "q1vz6uA+jVi57lvxc2ta+KC+wnL04xWJiJLiht5vNhl/ASroPrXkvtlj7Thtyy+A2HE9gD4WCd6yQJiCy6f96w==",
+        "requested": "[10.2.4, )",
+        "resolved": "10.2.4",
+        "contentHash": "a2yqAMNCziSu8UdLdW5weri8nfWMpDoMMfFqQBhnju/vrYhQATKHImZaz0vWjGr5lgmSjKhX59uGaUTrueUSZw==",
         "dependencies": {
-          "Microsoft.Bcl.TimeProvider": "10.0.15",
-          "ReactiveUI.Disposables": "10.2.0",
-          "ReactiveUI.Primitives.Core": "10.2.0",
+          "Microsoft.Bcl.TimeProvider": "11.0.0",
+          "ReactiveUI.Disposables": "10.2.4",
+          "ReactiveUI.Primitives.Core": "10.2.4",
           "System.Buffers": "4.6.1",
-          "System.Collections.Immutable": "10.0.15",
-          "System.ComponentModel.Annotations": "5.0.0",
+          "System.Collections.Immutable": "11.0.0",
           "System.Memory": "4.6.3",
           "System.Runtime.CompilerServices.Unsafe": "6.1.2",
-          "System.Threading.Channels": "10.0.15",
-          "System.ValueTuple": "4.6.2"
+          "System.Threading.Channels": "11.0.0"
         }
       },
       "Splat": {
@@ -104,18 +102,18 @@
       },
       "Microsoft.Bcl.AsyncInterfaces": {
         "type": "Transitive",
-        "resolved": "10.0.15",
-        "contentHash": "FgW54xgaEM6RGqJQxJpxYJ9RzqXyCtZya77B1VdAJLIepgwuTLvbwdcJgyJNbD7gHiYEnbiI/u0P8x1xBTbU0A==",
+        "resolved": "11.0.0",
+        "contentHash": "Uw3pD0oeX6kNS+pa8U9VaqUh3tcdQeY/cUILF89zDLeYgvfat0pzIi9kjK1nkA9u+3R7ZtAY9GsU1cgqVS+u4A==",
         "dependencies": {
           "System.Threading.Tasks.Extensions": "4.6.3"
         }
       },
       "Microsoft.Bcl.TimeProvider": {
         "type": "Transitive",
-        "resolved": "10.0.15",
-        "contentHash": "6G/10PlzxyrcN8b7KnijEHtacjAfFiJ7KFJLSiA9FIFUme+6Sy5rea2ZvftYEpDUNEYswJ5fFmy/Kxqvq86vVA==",
+        "resolved": "11.0.0",
+        "contentHash": "DEP/Dr6xiUv+hlFIdrbwYWdwVJ25D8IRZ7P7pLd+LgziWvfzLbPHvQn4UvB3CmaEVxpJuP/bNu4gLe5s9T4RXg==",
         "dependencies": {
-          "Microsoft.Bcl.AsyncInterfaces": "10.0.15",
+          "Microsoft.Bcl.AsyncInterfaces": "11.0.0",
           "System.ValueTuple": "4.6.2"
         }
       },
@@ -179,23 +177,21 @@
       },
       "ReactiveUI.Disposables": {
         "type": "Transitive",
-        "resolved": "10.2.0",
-        "contentHash": "Os1PD1shjDyzSFigQs+DpNEWNE3l0caV9yPX2LpPZg8e1k7m9plUdxx0ME3RsA+DkeGdG3P4dmDWc0ySHKVcsA=="
+        "resolved": "10.2.4",
+        "contentHash": "isddDFQKBnNlb9idcIhj4pQ9HuaaC4T5zqYPebuYd9K2GcZH832RJJQImzqgwEIBgg6EvkSDPkjaT5LHXIy4Ag=="
       },
       "ReactiveUI.Primitives.Core": {
         "type": "Transitive",
-        "resolved": "10.2.0",
-        "contentHash": "lYxfanA7Z0NoAkJftXgd39L8oRvlfuJXrO7vAcGwfmqdLT6nUC9EqzZazWEsj5mBhp0juTdZt2vBaPbgIZyovg==",
+        "resolved": "10.2.4",
+        "contentHash": "P3Fu5tEJvYlg5NH2SQZ6fdLt1ZOAsGF09aageW40qFJC8bBdmKR2fBUKhwO1EzGwboOfQWPYQKVn4LVvPCsaPg==",
         "dependencies": {
-          "Microsoft.Bcl.TimeProvider": "10.0.15",
-          "ReactiveUI.Disposables": "10.2.0",
+          "Microsoft.Bcl.TimeProvider": "11.0.0",
+          "ReactiveUI.Disposables": "10.2.4",
           "System.Buffers": "4.6.1",
-          "System.Collections.Immutable": "10.0.15",
-          "System.ComponentModel.Annotations": "5.0.0",
+          "System.Collections.Immutable": "11.0.0",
           "System.Memory": "4.6.3",
           "System.Runtime.CompilerServices.Unsafe": "6.1.2",
-          "System.Threading.Channels": "10.0.15",
-          "System.ValueTuple": "4.6.2"
+          "System.Threading.Channels": "11.0.0"
         }
       },
       "Roslynator.Analyzers": {
@@ -251,17 +247,12 @@
       },
       "System.Collections.Immutable": {
         "type": "Transitive",
-        "resolved": "10.0.15",
-        "contentHash": "pfmwjvSb2GWhvGuFTYoa3b1XvrzM53jEHg95mYoCVh5eww/FxDupyX86sF6QM8gp5/n4sRglICCFFCbHDXXWcQ==",
+        "resolved": "11.0.0",
+        "contentHash": "Z3pTTvMGhsThIfPDboJDwBY+yCqfNCpYyL4fcPCNo4rVYhlS7Kmg4nkABanRYRSVDPZ3qiXPdGymBzMDuawPNg==",
         "dependencies": {
           "System.Memory": "4.6.3",
           "System.Runtime.CompilerServices.Unsafe": "6.1.2"
         }
-      },
-      "System.ComponentModel.Annotations": {
-        "type": "Transitive",
-        "resolved": "5.0.0",
-        "contentHash": "dMkqfy2el8A8/I76n2Hi1oBFEbG1SfxD2l5nhwXV3XjlnOmwxJlQbYpJH4W51odnU9sARCSAgv7S3CyAFMkpYg=="
       },
       "System.Diagnostics.DiagnosticSource": {
         "type": "Transitive",
@@ -303,10 +294,10 @@
       },
       "System.Threading.Channels": {
         "type": "Transitive",
-        "resolved": "10.0.15",
-        "contentHash": "V0qWqpxL2xmomZRYLdaHp+J590SMiALRXtNZHXMgNIVsM3bK5vDe7noQEzAxYu7IXATMw7rUqwkD5jLwxLR4Sg==",
+        "resolved": "11.0.0",
+        "contentHash": "cnmBnl7mCHTyJkJwRo5TdeACGtgXJSqizUml0QYZdbatRk34D+QSA0bdOqABhGwm1Ar0CfWzxweKWn620rEEWA==",
         "dependencies": {
-          "Microsoft.Bcl.AsyncInterfaces": "10.0.15",
+          "Microsoft.Bcl.AsyncInterfaces": "11.0.0",
           "System.Threading.Tasks.Extensions": "4.6.3"
         }
       },
@@ -369,12 +360,12 @@
       },
       "ReactiveUI.Primitives": {
         "type": "Direct",
-        "requested": "[10.2.0, )",
-        "resolved": "10.2.0",
-        "contentHash": "q1vz6uA+jVi57lvxc2ta+KC+wnL04xWJiJLiht5vNhl/ASroPrXkvtlj7Thtyy+A2HE9gD4WCd6yQJiCy6f96w==",
+        "requested": "[10.2.4, )",
+        "resolved": "10.2.4",
+        "contentHash": "a2yqAMNCziSu8UdLdW5weri8nfWMpDoMMfFqQBhnju/vrYhQATKHImZaz0vWjGr5lgmSjKhX59uGaUTrueUSZw==",
         "dependencies": {
-          "ReactiveUI.Disposables": "10.2.0",
-          "ReactiveUI.Primitives.Core": "10.2.0"
+          "ReactiveUI.Disposables": "10.2.4",
+          "ReactiveUI.Primitives.Core": "10.2.4"
         }
       },
       "Splat": {
@@ -473,15 +464,15 @@
       },
       "ReactiveUI.Disposables": {
         "type": "Transitive",
-        "resolved": "10.2.0",
-        "contentHash": "Os1PD1shjDyzSFigQs+DpNEWNE3l0caV9yPX2LpPZg8e1k7m9plUdxx0ME3RsA+DkeGdG3P4dmDWc0ySHKVcsA=="
+        "resolved": "10.2.4",
+        "contentHash": "isddDFQKBnNlb9idcIhj4pQ9HuaaC4T5zqYPebuYd9K2GcZH832RJJQImzqgwEIBgg6EvkSDPkjaT5LHXIy4Ag=="
       },
       "ReactiveUI.Primitives.Core": {
         "type": "Transitive",
-        "resolved": "10.2.0",
-        "contentHash": "lYxfanA7Z0NoAkJftXgd39L8oRvlfuJXrO7vAcGwfmqdLT6nUC9EqzZazWEsj5mBhp0juTdZt2vBaPbgIZyovg==",
+        "resolved": "10.2.4",
+        "contentHash": "P3Fu5tEJvYlg5NH2SQZ6fdLt1ZOAsGF09aageW40qFJC8bBdmKR2fBUKhwO1EzGwboOfQWPYQKVn4LVvPCsaPg==",
         "dependencies": {
-          "ReactiveUI.Disposables": "10.2.0"
+          "ReactiveUI.Disposables": "10.2.4"
         }
       },
       "Roslynator.Analyzers": {
@@ -581,12 +572,12 @@
       },
       "ReactiveUI.Primitives": {
         "type": "Direct",
-        "requested": "[10.2.0, )",
-        "resolved": "10.2.0",
-        "contentHash": "q1vz6uA+jVi57lvxc2ta+KC+wnL04xWJiJLiht5vNhl/ASroPrXkvtlj7Thtyy+A2HE9gD4WCd6yQJiCy6f96w==",
+        "requested": "[10.2.4, )",
+        "resolved": "10.2.4",
+        "contentHash": "a2yqAMNCziSu8UdLdW5weri8nfWMpDoMMfFqQBhnju/vrYhQATKHImZaz0vWjGr5lgmSjKhX59uGaUTrueUSZw==",
         "dependencies": {
-          "ReactiveUI.Disposables": "10.2.0",
-          "ReactiveUI.Primitives.Core": "10.2.0"
+          "ReactiveUI.Disposables": "10.2.4",
+          "ReactiveUI.Primitives.Core": "10.2.4"
         }
       },
       "Splat": {
@@ -685,15 +676,15 @@
       },
       "ReactiveUI.Disposables": {
         "type": "Transitive",
-        "resolved": "10.2.0",
-        "contentHash": "Os1PD1shjDyzSFigQs+DpNEWNE3l0caV9yPX2LpPZg8e1k7m9plUdxx0ME3RsA+DkeGdG3P4dmDWc0ySHKVcsA=="
+        "resolved": "10.2.4",
+        "contentHash": "isddDFQKBnNlb9idcIhj4pQ9HuaaC4T5zqYPebuYd9K2GcZH832RJJQImzqgwEIBgg6EvkSDPkjaT5LHXIy4Ag=="
       },
       "ReactiveUI.Primitives.Core": {
         "type": "Transitive",
-        "resolved": "10.2.0",
-        "contentHash": "lYxfanA7Z0NoAkJftXgd39L8oRvlfuJXrO7vAcGwfmqdLT6nUC9EqzZazWEsj5mBhp0juTdZt2vBaPbgIZyovg==",
+        "resolved": "10.2.4",
+        "contentHash": "P3Fu5tEJvYlg5NH2SQZ6fdLt1ZOAsGF09aageW40qFJC8bBdmKR2fBUKhwO1EzGwboOfQWPYQKVn4LVvPCsaPg==",
         "dependencies": {
-          "ReactiveUI.Disposables": "10.2.0"
+          "ReactiveUI.Disposables": "10.2.4"
         }
       },
       "Roslynator.Analyzers": {
@@ -799,12 +790,12 @@
       },
       "ReactiveUI.Primitives": {
         "type": "Direct",
-        "requested": "[10.2.0, )",
-        "resolved": "10.2.0",
-        "contentHash": "q1vz6uA+jVi57lvxc2ta+KC+wnL04xWJiJLiht5vNhl/ASroPrXkvtlj7Thtyy+A2HE9gD4WCd6yQJiCy6f96w==",
+        "requested": "[10.2.4, )",
+        "resolved": "10.2.4",
+        "contentHash": "a2yqAMNCziSu8UdLdW5weri8nfWMpDoMMfFqQBhnju/vrYhQATKHImZaz0vWjGr5lgmSjKhX59uGaUTrueUSZw==",
         "dependencies": {
-          "ReactiveUI.Disposables": "10.2.0",
-          "ReactiveUI.Primitives.Core": "10.2.0"
+          "ReactiveUI.Disposables": "10.2.4",
+          "ReactiveUI.Primitives.Core": "10.2.4"
         }
       },
       "Splat": {
@@ -903,15 +894,15 @@
       },
       "ReactiveUI.Disposables": {
         "type": "Transitive",
-        "resolved": "10.2.0",
-        "contentHash": "Os1PD1shjDyzSFigQs+DpNEWNE3l0caV9yPX2LpPZg8e1k7m9plUdxx0ME3RsA+DkeGdG3P4dmDWc0ySHKVcsA=="
+        "resolved": "10.2.4",
+        "contentHash": "isddDFQKBnNlb9idcIhj4pQ9HuaaC4T5zqYPebuYd9K2GcZH832RJJQImzqgwEIBgg6EvkSDPkjaT5LHXIy4Ag=="
       },
       "ReactiveUI.Primitives.Core": {
         "type": "Transitive",
-        "resolved": "10.2.0",
-        "contentHash": "lYxfanA7Z0NoAkJftXgd39L8oRvlfuJXrO7vAcGwfmqdLT6nUC9EqzZazWEsj5mBhp0juTdZt2vBaPbgIZyovg==",
+        "resolved": "10.2.4",
+        "contentHash": "P3Fu5tEJvYlg5NH2SQZ6fdLt1ZOAsGF09aageW40qFJC8bBdmKR2fBUKhwO1EzGwboOfQWPYQKVn4LVvPCsaPg==",
         "dependencies": {
-          "ReactiveUI.Disposables": "10.2.0"
+          "ReactiveUI.Disposables": "10.2.4"
         }
       },
       "Roslynator.Analyzers": {
@@ -1017,12 +1008,12 @@
       },
       "ReactiveUI.Primitives": {
         "type": "Direct",
-        "requested": "[10.2.0, )",
-        "resolved": "10.2.0",
-        "contentHash": "q1vz6uA+jVi57lvxc2ta+KC+wnL04xWJiJLiht5vNhl/ASroPrXkvtlj7Thtyy+A2HE9gD4WCd6yQJiCy6f96w==",
+        "requested": "[10.2.4, )",
+        "resolved": "10.2.4",
+        "contentHash": "a2yqAMNCziSu8UdLdW5weri8nfWMpDoMMfFqQBhnju/vrYhQATKHImZaz0vWjGr5lgmSjKhX59uGaUTrueUSZw==",
         "dependencies": {
-          "ReactiveUI.Disposables": "10.2.0",
-          "ReactiveUI.Primitives.Core": "10.2.0"
+          "ReactiveUI.Disposables": "10.2.4",
+          "ReactiveUI.Primitives.Core": "10.2.4"
         }
       },
       "Splat": {
@@ -1121,15 +1112,15 @@
       },
       "ReactiveUI.Disposables": {
         "type": "Transitive",
-        "resolved": "10.2.0",
-        "contentHash": "Os1PD1shjDyzSFigQs+DpNEWNE3l0caV9yPX2LpPZg8e1k7m9plUdxx0ME3RsA+DkeGdG3P4dmDWc0ySHKVcsA=="
+        "resolved": "10.2.4",
+        "contentHash": "isddDFQKBnNlb9idcIhj4pQ9HuaaC4T5zqYPebuYd9K2GcZH832RJJQImzqgwEIBgg6EvkSDPkjaT5LHXIy4Ag=="
       },
       "ReactiveUI.Primitives.Core": {
         "type": "Transitive",
-        "resolved": "10.2.0",
-        "contentHash": "lYxfanA7Z0NoAkJftXgd39L8oRvlfuJXrO7vAcGwfmqdLT6nUC9EqzZazWEsj5mBhp0juTdZt2vBaPbgIZyovg==",
+        "resolved": "10.2.4",
+        "contentHash": "P3Fu5tEJvYlg5NH2SQZ6fdLt1ZOAsGF09aageW40qFJC8bBdmKR2fBUKhwO1EzGwboOfQWPYQKVn4LVvPCsaPg==",
         "dependencies": {
-          "ReactiveUI.Disposables": "10.2.0"
+          "ReactiveUI.Disposables": "10.2.4"
         }
       },
       "Roslynator.Analyzers": {
@@ -1235,12 +1226,12 @@
       },
       "ReactiveUI.Primitives": {
         "type": "Direct",
-        "requested": "[10.2.0, )",
-        "resolved": "10.2.0",
-        "contentHash": "q1vz6uA+jVi57lvxc2ta+KC+wnL04xWJiJLiht5vNhl/ASroPrXkvtlj7Thtyy+A2HE9gD4WCd6yQJiCy6f96w==",
+        "requested": "[10.2.4, )",
+        "resolved": "10.2.4",
+        "contentHash": "a2yqAMNCziSu8UdLdW5weri8nfWMpDoMMfFqQBhnju/vrYhQATKHImZaz0vWjGr5lgmSjKhX59uGaUTrueUSZw==",
         "dependencies": {
-          "ReactiveUI.Disposables": "10.2.0",
-          "ReactiveUI.Primitives.Core": "10.2.0"
+          "ReactiveUI.Disposables": "10.2.4",
+          "ReactiveUI.Primitives.Core": "10.2.4"
         }
       },
       "Splat": {
@@ -1339,15 +1330,15 @@
       },
       "ReactiveUI.Disposables": {
         "type": "Transitive",
-        "resolved": "10.2.0",
-        "contentHash": "Os1PD1shjDyzSFigQs+DpNEWNE3l0caV9yPX2LpPZg8e1k7m9plUdxx0ME3RsA+DkeGdG3P4dmDWc0ySHKVcsA=="
+        "resolved": "10.2.4",
+        "contentHash": "isddDFQKBnNlb9idcIhj4pQ9HuaaC4T5zqYPebuYd9K2GcZH832RJJQImzqgwEIBgg6EvkSDPkjaT5LHXIy4Ag=="
       },
       "ReactiveUI.Primitives.Core": {
         "type": "Transitive",
-        "resolved": "10.2.0",
-        "contentHash": "lYxfanA7Z0NoAkJftXgd39L8oRvlfuJXrO7vAcGwfmqdLT6nUC9EqzZazWEsj5mBhp0juTdZt2vBaPbgIZyovg==",
+        "resolved": "10.2.4",
+        "contentHash": "P3Fu5tEJvYlg5NH2SQZ6fdLt1ZOAsGF09aageW40qFJC8bBdmKR2fBUKhwO1EzGwboOfQWPYQKVn4LVvPCsaPg==",
         "dependencies": {
-          "ReactiveUI.Disposables": "10.2.0"
+          "ReactiveUI.Disposables": "10.2.4"
         }
       },
       "Roslynator.Analyzers": {

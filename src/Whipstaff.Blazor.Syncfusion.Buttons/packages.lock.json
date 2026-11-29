@@ -40,9 +40,9 @@
       },
       "ReactiveUI.Primitives.ObservableEvents": {
         "type": "Direct",
-        "requested": "[10.2.0, )",
-        "resolved": "10.2.0",
-        "contentHash": "Ao9L8bJnXIFWuCVB49NFn2hT+pFfkuRGdb7VHXu376poxFwOLB6/vgTIU/bo7I7cSblg1rJB5FJbftED/id1cA=="
+        "requested": "[10.2.4, )",
+        "resolved": "10.2.4",
+        "contentHash": "v+klLtXNowoKTRFysV8xYVPj4/+h6530pFuOwtqQkSV3L+jY76+pTzNYH9MkcF7rR7/PhStP0SxG9IxT170e8Q=="
       },
       "Syncfusion.Blazor.Buttons": {
         "type": "Direct",
@@ -327,16 +327,16 @@
       },
       "ReactiveUI.Disposables": {
         "type": "Transitive",
-        "resolved": "10.2.3",
-        "contentHash": "Jc7Naxmg1a6raeVFw6vZcmuKZVShYo5NvpLBXVWswgwGQ2frbTcX447p4Hm1MmfMPVJ3vaIJmNzTcQZncUf50A=="
+        "resolved": "10.2.4",
+        "contentHash": "isddDFQKBnNlb9idcIhj4pQ9HuaaC4T5zqYPebuYd9K2GcZH832RJJQImzqgwEIBgg6EvkSDPkjaT5LHXIy4Ag=="
       },
       "ReactiveUI.Primitives": {
         "type": "Transitive",
-        "resolved": "10.2.3",
-        "contentHash": "9SOkSnCRgGczbbxvHcI3398j5lu/tzb9R7bLEI7XI8KmCfthZGgiOlABUx/YpxLbyXN9ZrWRKVJilXgKJjVnmQ==",
+        "resolved": "10.2.4",
+        "contentHash": "a2yqAMNCziSu8UdLdW5weri8nfWMpDoMMfFqQBhnju/vrYhQATKHImZaz0vWjGr5lgmSjKhX59uGaUTrueUSZw==",
         "dependencies": {
-          "ReactiveUI.Disposables": "10.2.3",
-          "ReactiveUI.Primitives.Core": "10.2.3"
+          "ReactiveUI.Disposables": "10.2.4",
+          "ReactiveUI.Primitives.Core": "10.2.4"
         }
       },
       "ReactiveUI.Primitives.Blazor": {
@@ -350,10 +350,10 @@
       },
       "ReactiveUI.Primitives.Core": {
         "type": "Transitive",
-        "resolved": "10.2.3",
-        "contentHash": "CHAzW+vj+cbT5qbajS0zNwjMWIZHWhZ4HL4mOe90olAsy0y48CWkGAHtamUGSobw9CdqAVadCQhY4xbBo+h9BQ==",
+        "resolved": "10.2.4",
+        "contentHash": "P3Fu5tEJvYlg5NH2SQZ6fdLt1ZOAsGF09aageW40qFJC8bBdmKR2fBUKhwO1EzGwboOfQWPYQKVn4LVvPCsaPg==",
         "dependencies": {
-          "ReactiveUI.Disposables": "10.2.3"
+          "ReactiveUI.Disposables": "10.2.4"
         }
       },
       "ReactiveUI.SourceGenerators": {
@@ -482,7 +482,7 @@
       "whipstaff.rx": {
         "type": "Project",
         "dependencies": {
-          "ReactiveUI.Primitives": "[10.2.0, )",
+          "ReactiveUI.Primitives": "[10.2.4, )",
           "Splat": "[22.0.1, )",
           "System.Reactive": "[7.0.0, )",
           "Whipstaff.Runtime": "[1.0.0, )"
