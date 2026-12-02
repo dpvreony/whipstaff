@@ -3,7 +3,7 @@
         "version": "11.0.100",
         "rollForward": "disable",
         "allowPrerelease": false,
-        "workloadVersion": "10.0.404"
+        "workloadVersion": "11.0.100"
     },
     "test": {
         "runner": "Microsoft.Testing.Platform"
