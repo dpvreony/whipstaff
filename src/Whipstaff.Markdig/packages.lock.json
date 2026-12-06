@@ -60,9 +60,9 @@
       },
       "ReactiveUI.Primitives.ObservableEvents": {
         "type": "Direct",
-        "requested": "[10.2.4, )",
-        "resolved": "10.2.4",
-        "contentHash": "v+klLtXNowoKTRFysV8xYVPj4/+h6530pFuOwtqQkSV3L+jY76+pTzNYH9MkcF7rR7/PhStP0SxG9IxT170e8Q=="
+        "requested": "[10.4.0, )",
+        "resolved": "10.4.0",
+        "contentHash": "d3MZOlLm2Sq30cp0MD7l3WtrHifVrWXKB7v/w/Nfg7FxJyeE5eThvf3zo8sU4UsZYRim3XTC+p0wmvUlFtGupQ=="
       },
       "TestableIO.System.IO.Abstractions.Analyzers": {
         "type": "Direct",
@@ -417,8 +417,8 @@
       },
       "Microsoft.Playwright": {
         "type": "Transitive",
-        "resolved": "1.65.1",
-        "contentHash": "xJ9Imv5+05KULm2wQPS2w4gVAHg5eByo0P8KixryyE7XpVL8xmuQcvzCqQTYPpJoQLLgpRwe7LibfF1mIBHL1g==",
+        "resolved": "1.65.2",
+        "contentHash": "kbjxVCf6p+ZBILrCq/mW4crhEQ+fNA0FCg9C6YF2RhqZ3l2CsX3eVSx2xd5WFP3FSXUHRMzlrhGEIYd6hkWyLg==",
         "dependencies": {
           "Microsoft.Bcl.AsyncInterfaces": "6.0.0",
           "System.ComponentModel.Annotations": "5.0.0"
@@ -591,7 +591,7 @@
       "whipstaff.playwright": {
         "type": "Project",
         "dependencies": {
-          "Microsoft.Playwright": "[1.65.1, )",
+          "Microsoft.Playwright": "[1.65.2, )",
           "System.Reactive": "[7.0.0, )",
           "TestableIO.System.IO.Abstractions.Wrappers": "[23.1.0, )",
           "Whipstaff.Runtime": "[1.0.0, )"
