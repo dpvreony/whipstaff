@@ -100,13 +100,13 @@
       },
       "Splat": {
         "type": "Direct",
-        "requested": "[22.0.1, )",
-        "resolved": "22.0.1",
-        "contentHash": "vGwTeTDtdHeDRZiBTQdIbHmofdIWe63RvCHp1iII4NJ7yPJ5yEwGeS48eFjTzGN8p4BQKvL7RFw47Re+9iWERw==",
+        "requested": "[22.1.1, )",
+        "resolved": "22.1.1",
+        "contentHash": "2ByXZnHokqXvlAdEoEAS774MCNAi5pYeSWItUPzr/C5DF7m2f8GoIoUmLx3v2f89bDedTVYB8Ito6DHFUp10mQ==",
         "dependencies": {
-          "ReactiveUI.Disposables": "10.0.0",
-          "Splat.Builder": "22.0.1",
-          "Splat.Logging": "22.0.1"
+          "ReactiveUI.Disposables": "10.4.0",
+          "Splat.Builder": "22.1.1",
+          "Splat.Logging": "22.1.1"
         }
       },
       "SQLitePCLRaw.bundle_e_sqlite3": {
@@ -1147,8 +1147,8 @@
       },
       "ReactiveUI.Disposables": {
         "type": "Transitive",
-        "resolved": "10.0.0",
-        "contentHash": "Pxl07TtCvI+KLdOXhNA0q1OJs3os9mnXEIEeZL9VWMiVnVQ4jUXb8/YAtvuZfWqmnI90ri8JMVT8pzY0sENODw=="
+        "resolved": "10.4.0",
+        "contentHash": "EeLQiK8v95MV89NZiO7CTGgA5r1XWAd78tT/hSOrwMgAxWL51fAshCmX3QoOH102t3qTiVyMq2hN5fd9xtLb5g=="
       },
       "RimDev.ApplicationInsights.Filters": {
         "type": "Transitive",
@@ -1203,28 +1203,28 @@
       },
       "Splat.Builder": {
         "type": "Transitive",
-        "resolved": "22.0.1",
-        "contentHash": "Zk8j2efaHWwkq69HezYez1GWGW/Gj+HdyfY9RvKHel6xpIUQdwFL5BavB+juegFgubFKYenWJL5vnlSLIZWDmA==",
+        "resolved": "22.1.1",
+        "contentHash": "NaxUpI8CD55yBJaJykEtOKLULTOpr1+N/GOsF+/pfp+BACXpqdwoftRVSnrOgQ2iVkdMPmybq0BoZpaBCBPZYQ==",
         "dependencies": {
-          "ReactiveUI.Disposables": "10.0.0",
-          "Splat.Core": "22.0.1"
+          "ReactiveUI.Disposables": "10.4.0",
+          "Splat.Core": "22.1.1"
         }
       },
       "Splat.Core": {
         "type": "Transitive",
-        "resolved": "22.0.1",
-        "contentHash": "iwP6ANVrp1/vdjPhGOMfOPykuN1HrJu4rKeKPxeuhI5/Qz5SbPrFjbg3pKfppaSdzN4GhGut95T9vxx7+LQfmw==",
+        "resolved": "22.1.1",
+        "contentHash": "aJa5K/rkZCO/Gi5qu81fc2GTff4sYbIg744maROaUixIZZIV7vwWQPrJm52UExQBkrw3uK4eCxP5qQ+7I9mEuQ==",
         "dependencies": {
-          "ReactiveUI.Disposables": "10.0.0"
+          "ReactiveUI.Disposables": "10.4.0"
         }
       },
       "Splat.Logging": {
         "type": "Transitive",
-        "resolved": "22.0.1",
-        "contentHash": "lNANSHlv4zBk+fckdrC94F5LJgXiWVFAJ81J+SI5pLO57K+dTy3h00kfr2CmJb4iPuFMuLTtwCHA1c7em950fQ==",
+        "resolved": "22.1.1",
+        "contentHash": "clUE5ipRtiYNjVnr37jD+QDz9mnh4xm+U/XWj+TIDNe+YqBgLB/PkktjLS8vDf3B1RwWOz4doYGxNVN+v0mQeA==",
         "dependencies": {
-          "ReactiveUI.Disposables": "10.0.0",
-          "Splat.Core": "22.0.1"
+          "ReactiveUI.Disposables": "10.4.0",
+          "Splat.Core": "22.1.1"
         }
       },
       "SQLite": {
