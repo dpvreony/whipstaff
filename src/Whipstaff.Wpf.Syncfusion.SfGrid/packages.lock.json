@@ -367,38 +367,38 @@
       },
       "Splat": {
         "type": "Transitive",
-        "resolved": "22.1.0",
-        "contentHash": "Czwmv4ZK+SEkWp/zVsdWKN+2eRx7ftV+zf6r6u3WTSalzcEhhYhjJWNoWUBCwcffDvy4NWpvwe5K9qggMyT9Bg==",
+        "resolved": "22.1.1",
+        "contentHash": "2ByXZnHokqXvlAdEoEAS774MCNAi5pYeSWItUPzr/C5DF7m2f8GoIoUmLx3v2f89bDedTVYB8Ito6DHFUp10mQ==",
         "dependencies": {
           "ReactiveUI.Disposables": "10.4.0",
-          "Splat.Builder": "22.1.0",
-          "Splat.Logging": "22.1.0"
+          "Splat.Builder": "22.1.1",
+          "Splat.Logging": "22.1.1"
         }
       },
       "Splat.Builder": {
         "type": "Transitive",
-        "resolved": "22.1.0",
-        "contentHash": "uvUJA/Bq4pWYRg9818VS3v+6Oqm7aN2zHcTZsgK38O+1+HMkbzgf1ZzD3Zm9Ho5LzRw8dR01/UoEHHmWfxqkwQ==",
+        "resolved": "22.1.1",
+        "contentHash": "NaxUpI8CD55yBJaJykEtOKLULTOpr1+N/GOsF+/pfp+BACXpqdwoftRVSnrOgQ2iVkdMPmybq0BoZpaBCBPZYQ==",
         "dependencies": {
           "ReactiveUI.Disposables": "10.4.0",
-          "Splat.Core": "22.1.0"
+          "Splat.Core": "22.1.1"
         }
       },
       "Splat.Core": {
         "type": "Transitive",
-        "resolved": "22.1.0",
-        "contentHash": "pXSyD5YDfAuJQDj/PE8he7szBb5lFp8dHbrsRcf2bMMGFF/SFD28oklijBT/W+VXJblrNkEtoq2IOsWHIlI7FQ==",
+        "resolved": "22.1.1",
+        "contentHash": "aJa5K/rkZCO/Gi5qu81fc2GTff4sYbIg744maROaUixIZZIV7vwWQPrJm52UExQBkrw3uK4eCxP5qQ+7I9mEuQ==",
         "dependencies": {
           "ReactiveUI.Disposables": "10.4.0"
         }
       },
       "Splat.Logging": {
         "type": "Transitive",
-        "resolved": "22.1.0",
-        "contentHash": "x3+OISTT0HXYaEbZ3gReJtJFxiBnV+cVZxJnY6NFU2MazxaB79TCHd8AYNtCpGYhvc1BX33Vyvn4H08yQ3Ii8Q==",
+        "resolved": "22.1.1",
+        "contentHash": "clUE5ipRtiYNjVnr37jD+QDz9mnh4xm+U/XWj+TIDNe+YqBgLB/PkktjLS8vDf3B1RwWOz4doYGxNVN+v0mQeA==",
         "dependencies": {
           "ReactiveUI.Disposables": "10.4.0",
-          "Splat.Core": "22.1.0"
+          "Splat.Core": "22.1.1"
         }
       },
       "StyleCop.Analyzers": {
@@ -523,7 +523,7 @@
         "type": "Project",
         "dependencies": {
           "ReactiveUI.Primitives": "[10.4.0, )",
-          "Splat": "[22.0.1, )",
+          "Splat": "[22.1.1, )",
           "System.Reactive": "[7.0.0, )",
           "Whipstaff.Runtime": "[1.0.0, )"
         }
