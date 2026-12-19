@@ -13,7 +13,7 @@
 
   <ItemGroup>
     <PackageReference Include="ReactiveUI" Version="28.1.0" />
-    <PackageReference Include="System.Text.Json" Version="10.0.16" />
+    <PackageReference Include="System.Text.Json" Version="10.0.16" NoWarn="NU1510" />
   </ItemGroup>
 
   <ItemGroup>
