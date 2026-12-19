@@ -32,6 +32,7 @@
     <PackageReference Include="Microsoft.AspNetCore.Mvc.Razor.RuntimeCompilation" Version="10.0.16" />
     <!-- NU1510: need Microsoft.AspNetCore.WebUtilities because RimDev.ApplicationInsights.Filters references vuln version -->
     <PackageReference Include="Microsoft.AspNetCore.WebUtilities" Version="10.0.16" NoWarn="NU1510" />
+    <PackageReference Include="Microsoft.Bcl.Cryptography" Version="10.0.16" />
     <PackageReference Include="Microsoft.EntityFrameworkCore" Version="10.0.16" />
     <PackageReference Include="Microsoft.Extensions.DiagnosticAdapter" Version="3.1.32" />
     <PackageReference Include="Microsoft.IdentityModel.JsonWebTokens" Version="8.25.0" />
