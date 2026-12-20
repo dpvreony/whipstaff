@@ -4,9 +4,9 @@
     "net10.0": {
       "Aspire.Hosting": {
         "type": "Direct",
-        "requested": "[17.0.1, )",
-        "resolved": "17.0.1",
-        "contentHash": "g6VwTAGkMrq2fY4OIKihxLz7mGpmdhNZa3EH35W3exwECXEc02xdK9myV7furN+nCJK6xZMImDGsCazXaOBSwg==",
+        "requested": "[17.0.2, )",
+        "resolved": "17.0.2",
+        "contentHash": "vmQe+EiHLXlGOE99gzJApgR/Z6XrZNq4hFiMAkRvFPlkDRVnCpal/ENHrHP7bL8+eXrqYC6MSNzdAl4hsrEJHA==",
         "dependencies": {
           "AspNetCore.HealthChecks.Uris": "9.0.0",
           "Google.Protobuf": "3.36.1",
