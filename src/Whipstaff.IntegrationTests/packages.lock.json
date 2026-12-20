@@ -4,13 +4,13 @@
     "net10.0": {
       "Aspire.Hosting.Testing": {
         "type": "Direct",
-        "requested": "[17.0.1, )",
-        "resolved": "17.0.1",
-        "contentHash": "3bw5MxitwN+r9qLD/qPyw7dKTp1NAwal6gAouQQC/mw+7/1UdQvRCANNWBljaxQZMXf4WMTRc9egyFYCxHq2LQ==",
+        "requested": "[17.0.2, )",
+        "resolved": "17.0.2",
+        "contentHash": "2W2jNmizSt4z89+68ocXfYmAKETCDfztPSGjSfh6tboC8StC1LtveZKbOjfxt9PAi0WDa3GtR/OIPQdPEG3AWQ==",
         "dependencies": {
           "AspNetCore.HealthChecks.Uris": "9.0.0",
-          "Aspire.Hosting": "17.0.1",
-          "Aspire.Hosting.AppHost": "17.0.1",
+          "Aspire.Hosting": "17.0.2",
+          "Aspire.Hosting.AppHost": "17.0.2",
           "Google.Protobuf": "3.36.1",
           "Grpc.AspNetCore": "2.83.0",
           "Grpc.Net.ClientFactory": "2.83.0",
@@ -135,8 +135,8 @@
       },
       "Aspire.Hosting": {
         "type": "Transitive",
-        "resolved": "17.0.1",
-        "contentHash": "g6VwTAGkMrq2fY4OIKihxLz7mGpmdhNZa3EH35W3exwECXEc02xdK9myV7furN+nCJK6xZMImDGsCazXaOBSwg==",
+        "resolved": "17.0.2",
+        "contentHash": "vmQe+EiHLXlGOE99gzJApgR/Z6XrZNq4hFiMAkRvFPlkDRVnCpal/ENHrHP7bL8+eXrqYC6MSNzdAl4hsrEJHA==",
         "dependencies": {
           "AspNetCore.HealthChecks.Uris": "9.0.0",
           "Google.Protobuf": "3.36.1",
@@ -172,11 +172,11 @@
       },
       "Aspire.Hosting.AppHost": {
         "type": "Transitive",
-        "resolved": "17.0.1",
-        "contentHash": "swP9aLwDJ3EIHZbCl8C11sj6ERFNXkWQ07dO6ogidcZd+vu+0GUDdifT90FXv5a4hRNWR+SGJq+DdwPE89Zq3Q==",
+        "resolved": "17.0.2",
+        "contentHash": "AWsfrM9rmWuErYmfoY33I4XODExAAvzmJUfLiuCQMa+N5KiKBQ2QlpYVf01LU0kB5klhGgpEfUpgNJIii2svgg==",
         "dependencies": {
           "AspNetCore.HealthChecks.Uris": "9.0.0",
-          "Aspire.Hosting": "17.0.1",
+          "Aspire.Hosting": "17.0.2",
           "Google.Protobuf": "3.36.1",
           "Grpc.AspNetCore": "2.83.0",
           "Grpc.Net.ClientFactory": "2.83.0",
@@ -210,11 +210,11 @@
       },
       "Aspire.Hosting.Dotnet": {
         "type": "Transitive",
-        "resolved": "17.0.1",
-        "contentHash": "hhDmy06vbGO8r10pP6hJXh5YF4ceP3dsbVWV/FTL0v87bcxPtcXcdDFDXLXU4/GPu08mKqhC02/Vxx6VwoSwVQ==",
+        "resolved": "17.0.2",
+        "contentHash": "JS2VlM0ONn+X7CTcwdSckbkIc+z6TI7GzjZmVA2vkNJDxwry1JwIexc2rke1/LS+nAxAbZHMd6UAvADZHY3haw==",
         "dependencies": {
           "AspNetCore.HealthChecks.Uris": "9.0.0",
-          "Aspire.Hosting": "17.0.1",
+          "Aspire.Hosting": "17.0.2",
           "Google.Protobuf": "3.36.1",
           "Grpc.AspNetCore": "2.83.0",
           "Grpc.Net.ClientFactory": "2.83.0",
@@ -248,12 +248,12 @@
       },
       "Aspire.Hosting.SqlServer": {
         "type": "Transitive",
-        "resolved": "17.0.1",
-        "contentHash": "MPOfUOLGRgyQSNlJnl6vfUnWyp9OsYmy7NX9CSPZRTseVcsUNoaOeB1GG1UVXSN959pLFnOP4slPA2ap77ta+w==",
+        "resolved": "17.0.2",
+        "contentHash": "1ReXX3PZ/S6selTfQL1Xg4KrMfauIfycrdVFCFIXsRyRsV1mEPPxdIOoqjiiFg963PyRm5FsidbKvmobohYEYQ==",
         "dependencies": {
           "AspNetCore.HealthChecks.SqlServer": "9.0.0",
           "AspNetCore.HealthChecks.Uris": "9.0.0",
-          "Aspire.Hosting": "17.0.1",
+          "Aspire.Hosting": "17.0.2",
           "Google.Protobuf": "3.36.1",
           "Grpc.AspNetCore": "2.83.0",
           "Grpc.Net.ClientFactory": "2.83.0",
@@ -2407,7 +2407,7 @@
       "whipstaff.aspire.hosting": {
         "type": "Project",
         "dependencies": {
-          "Aspire.Hosting": "[17.0.1, )"
+          "Aspire.Hosting": "[17.0.2, )"
         }
       },
       "whipstaff.aspnetcore": {
@@ -2483,9 +2483,9 @@
       "whipstaff.example.aspireapphost": {
         "type": "Project",
         "dependencies": {
-          "Aspire.Hosting.AppHost": "[17.0.1, )",
-          "Aspire.Hosting.Dotnet": "[17.0.1, )",
-          "Aspire.Hosting.SqlServer": "[17.0.1, )",
+          "Aspire.Hosting.AppHost": "[17.0.2, )",
+          "Aspire.Hosting.Dotnet": "[17.0.2, )",
+          "Aspire.Hosting.SqlServer": "[17.0.2, )",
           "System.Security.Cryptography.Pkcs": "[10.0.16, )",
           "Whipstaff.Aspire.Hosting": "[1.0.0, )",
           "Whipstaff.Example.WebApiApp": "[1.0.0, )",
