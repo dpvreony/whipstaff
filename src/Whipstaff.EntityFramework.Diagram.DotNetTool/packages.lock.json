@@ -337,8 +337,8 @@
       },
       "TestableIO.System.IO.Abstractions.Wrappers": {
         "type": "Transitive",
-        "resolved": "23.1.0",
-        "contentHash": "GQLGGQQ11UPcP2dKmmNqRtynom5i7TLI+gJosfxAazuH4KObUQv19DxCugO9YFxvTCRk6QCm02Tb/EYYg8oJkw==",
+        "resolved": "23.1.1",
+        "contentHash": "JxCzAnfAUxLcv+D2sQmuhXlgTffEDrGhL+nUW6jiduvHTzdtAvv5oT4fH/8t9xc6JqGGj9WcF+Uj7OTNuxGyGQ==",
         "dependencies": {
           "Testably.Abstractions.FileSystem.Interface": "11.1.0"
         }
@@ -361,7 +361,7 @@
         "dependencies": {
           "Microsoft.Extensions.Logging.Console": "[10.0.16, )",
           "System.CommandLine": "[3.0.0, )",
-          "TestableIO.System.IO.Abstractions.Wrappers": "[23.1.0, )",
+          "TestableIO.System.IO.Abstractions.Wrappers": "[23.1.1, )",
           "TextCopy": "[6.2.1, )",
           "Whipstaff.Core": "[1.0.0, )",
           "Whipstaff.Runtime": "[1.0.0, )"
