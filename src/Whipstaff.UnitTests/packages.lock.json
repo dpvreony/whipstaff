@@ -2755,25 +2755,25 @@
       },
       "TestableIO.System.IO.Abstractions": {
         "type": "Transitive",
-        "resolved": "23.1.0",
-        "contentHash": "qjFP81HmvWUknpayYKNrwssB9OOaFjZlURL3pXuuAkRJ7ppmlGMX3M4Gj/MOcfHivi+LYoGk83dchqTecyK8Nw==",
+        "resolved": "23.1.1",
+        "contentHash": "Ott70FvlLUs7TShQNxMnRQuoeg6FDHzAj+xDYz/qkXRyqJfbJSg+ztwOsoYY2NeTd0cRGt/wv+Gjuz1SY+Loxw==",
         "dependencies": {
           "Testably.Abstractions.FileSystem.Interface": "11.1.0"
         }
       },
       "TestableIO.System.IO.Abstractions.TestingHelpers": {
         "type": "Transitive",
-        "resolved": "23.1.0",
-        "contentHash": "VEUGfp8BvWTbqIz2wKuijEsOwYW9mdAgDmvByjIZVuYv9Po/acEETFax6svxa+0/aPw//yYbDOiBeH4xlmoDYw==",
+        "resolved": "23.1.1",
+        "contentHash": "QuWLpmMyeWlgVTfGNRyVSB1hrdp/Ck5WqI4vyRNkX77x95kxVkRjHVelq3yGi8No6HKZLzMxx/8qiWqlWfynDw==",
         "dependencies": {
-          "TestableIO.System.IO.Abstractions.Wrappers": "23.1.0",
+          "TestableIO.System.IO.Abstractions.Wrappers": "23.1.1",
           "Testably.Abstractions.FileSystem.Interface": "11.1.0"
         }
       },
       "TestableIO.System.IO.Abstractions.Wrappers": {
         "type": "Transitive",
-        "resolved": "23.1.0",
-        "contentHash": "GQLGGQQ11UPcP2dKmmNqRtynom5i7TLI+gJosfxAazuH4KObUQv19DxCugO9YFxvTCRk6QCm02Tb/EYYg8oJkw==",
+        "resolved": "23.1.1",
+        "contentHash": "JxCzAnfAUxLcv+D2sQmuhXlgTffEDrGhL+nUW6jiduvHTzdtAvv5oT4fH/8t9xc6JqGGj9WcF+Uj7OTNuxGyGQ==",
         "dependencies": {
           "Testably.Abstractions.FileSystem.Interface": "11.1.0"
         }
@@ -2967,7 +2967,7 @@
         "dependencies": {
           "Microsoft.Extensions.Logging.Console": "[10.0.16, )",
           "System.CommandLine": "[3.0.0, )",
-          "TestableIO.System.IO.Abstractions.Wrappers": "[23.1.0, )",
+          "TestableIO.System.IO.Abstractions.Wrappers": "[23.1.1, )",
           "TextCopy": "[6.2.1, )",
           "Whipstaff.Core": "[1.0.0, )",
           "Whipstaff.Runtime": "[1.0.0, )"
@@ -3106,7 +3106,7 @@
         "dependencies": {
           "Microsoft.AspNetCore.Mvc.Testing": "[10.0.16, )",
           "Microsoft.Extensions.FileProviders.Embedded": "[10.0.16, )",
-          "TestableIO.System.IO.Abstractions": "[23.1.0, )",
+          "TestableIO.System.IO.Abstractions": "[23.1.1, )",
           "Whipstaff.Core": "[1.0.0, )",
           "Whipstaff.Playwright": "[1.0.0, )"
         }
@@ -3153,7 +3153,7 @@
         "dependencies": {
           "Microsoft.Playwright": "[1.65.2, )",
           "System.Reactive": "[7.0.0, )",
-          "TestableIO.System.IO.Abstractions.Wrappers": "[23.1.0, )",
+          "TestableIO.System.IO.Abstractions.Wrappers": "[23.1.1, )",
           "Whipstaff.Runtime": "[1.0.0, )"
         }
       },
@@ -3191,7 +3191,7 @@
       "whipstaff.testableio.system.io.abstractions.testinghelpers": {
         "type": "Project",
         "dependencies": {
-          "TestableIO.System.IO.Abstractions.TestingHelpers": "[23.1.0, )",
+          "TestableIO.System.IO.Abstractions.TestingHelpers": "[23.1.1, )",
           "Whipstaff.Runtime": "[1.0.0, )"
         }
       },
