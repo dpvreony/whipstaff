@@ -1003,8 +1003,8 @@
       },
       "System.CommandLine": {
         "type": "Transitive",
-        "resolved": "3.0.0",
-        "contentHash": "swNpSTl0iYJeBuvYYfaY+VxzZ5YC8wklwkqDCNOq2aTQqJzjauJfh/O3Zw93nwxspWrxvZTjT45f8VPR0ParEA=="
+        "resolved": "3.0.1",
+        "contentHash": "lkqtQZGPFAeKvizrKh+j8VXebU3eKAPLx/Va1mgWuljZ5960DzoaqSoX6rSLxANFAboA0J2Le0Y0We1gXh1Lyw=="
       },
       "System.Configuration.ConfigurationManager": {
         "type": "Transitive",
@@ -1170,7 +1170,7 @@
       "whipstaff.commandline": {
         "type": "Project",
         "dependencies": {
-          "System.CommandLine": "[3.0.0, )",
+          "System.CommandLine": "[3.0.1, )",
           "TestableIO.System.IO.Abstractions.Wrappers": "[23.1.1, )",
           "TextCopy": "[6.2.1, )",
           "Whipstaff.Core": "[1.0.0, )",
@@ -1237,7 +1237,7 @@
           "NetTestRegimentation.XUnit": "[2.0.126, )",
           "SQLitePCLRaw.bundle_e_sqlite3": "[3.0.5, )",
           "Splat": "[22.1.1, )",
-          "System.CommandLine": "[3.0.0, )",
+          "System.CommandLine": "[3.0.1, )",
           "Whipstaff.AspNetCore": "[1.0.0, )",
           "Whipstaff.CommandLine": "[1.0.0, )",
           "Whipstaff.EntityFramework": "[1.0.0, )",

@@ -121,9 +121,9 @@
       },
       "System.CommandLine": {
         "type": "Direct",
-        "requested": "[3.0.0, )",
-        "resolved": "3.0.0",
-        "contentHash": "swNpSTl0iYJeBuvYYfaY+VxzZ5YC8wklwkqDCNOq2aTQqJzjauJfh/O3Zw93nwxspWrxvZTjT45f8VPR0ParEA=="
+        "requested": "[3.0.1, )",
+        "resolved": "3.0.1",
+        "contentHash": "lkqtQZGPFAeKvizrKh+j8VXebU3eKAPLx/Va1mgWuljZ5960DzoaqSoX6rSLxANFAboA0J2Le0Y0We1gXh1Lyw=="
       },
       "TestableIO.System.IO.Abstractions.Analyzers": {
         "type": "Direct",
@@ -1470,7 +1470,7 @@
         "type": "Project",
         "dependencies": {
           "Microsoft.Extensions.Logging.Console": "[10.0.16, )",
-          "System.CommandLine": "[3.0.0, )",
+          "System.CommandLine": "[3.0.1, )",
           "TestableIO.System.IO.Abstractions.Wrappers": "[23.1.1, )",
           "TextCopy": "[6.2.1, )",
           "Whipstaff.Core": "[1.0.0, )",
