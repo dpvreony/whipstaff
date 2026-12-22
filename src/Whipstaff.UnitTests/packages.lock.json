@@ -2887,8 +2887,8 @@
       },
       "YamlDotNet": {
         "type": "Transitive",
-        "resolved": "18.1.1",
-        "contentHash": "K/mJp2XLo+4WXQqCIQmY1wBg5rUOq/sNcVUqF5jukMswYKVVzOPMVMDTBfTCOvyLIk9CXSVemJBaIMu2aDHQIg=="
+        "resolved": "18.1.2",
+        "contentHash": "tICOyA2dfHxfaz1zYUQuos988sMUk/EMjmZ+BR97Y0I6vdjwSdAsIiZM5ev8abxYc+8Sbej1mYCYT2J3sjJ98w=="
       },
       "whipstaff-cmdhelp2markdown": {
         "type": "Project",
@@ -2915,7 +2915,7 @@
         "dependencies": {
           "Whipstaff.CommandLine": "[1.0.0, )",
           "Whipstaff.Core": "[1.0.0, )",
-          "YamlDotNet": "[18.1.1, )"
+          "YamlDotNet": "[18.1.2, )"
         }
       },
       "whipstaff.aspnetcore": {
