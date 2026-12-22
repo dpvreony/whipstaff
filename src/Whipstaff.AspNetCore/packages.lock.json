@@ -4,17 +4,17 @@
     "net10.0": {
       "Audit.NET": {
         "type": "Direct",
-        "requested": "[33.0.0, )",
-        "resolved": "33.0.0",
-        "contentHash": "op8kbPz+H+x6hbajO/POcKQRIwnXAih9JKZzuYgujSUsF8Hq07xCD5LX1sq2Ewrwny76vFaf6w8gC3v34uegAg=="
+        "requested": "[33.1.0, )",
+        "resolved": "33.1.0",
+        "contentHash": "V3aTHwePC5NH591sHl+jAwjZGPteQC80w7c7KaHorxVeoqKRliIn7ECa75uRmjPYckHBKEGxT1Vxxe7oxRPdGA=="
       },
       "Audit.WebApi.Core": {
         "type": "Direct",
-        "requested": "[33.0.0, )",
-        "resolved": "33.0.0",
-        "contentHash": "YiIseYLnbl6v0u6GdhM0sA0/vC+yRV62U1RyI/T3evCsoc7jACW34m3D+sB/wyFsZnqm9eO3KBRX7b1yjkQttg==",
+        "requested": "[33.1.0, )",
+        "resolved": "33.1.0",
+        "contentHash": "eqzhJw1sJW5FRUaWfJQ3FfyYu5Bkdzb/SsUho1Ajetz4Ji4Y8HuBXPwyVMiQLbPYp7sNybNRhaGtQBXtta7kdg==",
         "dependencies": {
-          "Audit.NET": "33.0.0"
+          "Audit.NET": "33.1.0"
         }
       },
       "Azure.Identity": {
