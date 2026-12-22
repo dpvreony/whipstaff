@@ -226,9 +226,9 @@
       },
       "OwaspHeaders.Core": {
         "type": "Direct",
-        "requested": "[11.0.0, )",
-        "resolved": "11.0.0",
-        "contentHash": "AxkmOWv6jZCxNOd43SslKBzeoxg4Tb/KpYFLmtBAxbkQFSMsWfjnvQFZEC7Djk9AcGVTnaMXOEZjS1S7krVjow=="
+        "requested": "[11.0.1, )",
+        "resolved": "11.0.1",
+        "contentHash": "ZD+L8obGvDeUg076rqSQFHiXrgRFTSeoZWVdC4xUif+fcAv2IY0f6a3i10+GfdLTSMrGvQUXg7t+Jv55LBg/sQ=="
       },
       "RimDev.ApplicationInsights.Filters": {
         "type": "Direct",
