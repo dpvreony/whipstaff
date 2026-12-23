@@ -309,15 +309,15 @@
       },
       "Audit.NET": {
         "type": "Transitive",
-        "resolved": "33.0.0",
-        "contentHash": "op8kbPz+H+x6hbajO/POcKQRIwnXAih9JKZzuYgujSUsF8Hq07xCD5LX1sq2Ewrwny76vFaf6w8gC3v34uegAg=="
+        "resolved": "33.1.0",
+        "contentHash": "V3aTHwePC5NH591sHl+jAwjZGPteQC80w7c7KaHorxVeoqKRliIn7ECa75uRmjPYckHBKEGxT1Vxxe7oxRPdGA=="
       },
       "Audit.WebApi.Core": {
         "type": "Transitive",
-        "resolved": "33.0.0",
-        "contentHash": "YiIseYLnbl6v0u6GdhM0sA0/vC+yRV62U1RyI/T3evCsoc7jACW34m3D+sB/wyFsZnqm9eO3KBRX7b1yjkQttg==",
+        "resolved": "33.1.0",
+        "contentHash": "eqzhJw1sJW5FRUaWfJQ3FfyYu5Bkdzb/SsUho1Ajetz4Ji4Y8HuBXPwyVMiQLbPYp7sNybNRhaGtQBXtta7kdg==",
         "dependencies": {
-          "Audit.NET": "33.0.0"
+          "Audit.NET": "33.1.0"
         }
       },
       "Azure.Core": {
@@ -2414,8 +2414,8 @@
       "whipstaff.aspnetcore": {
         "type": "Project",
         "dependencies": {
-          "Audit.NET": "[33.0.0, )",
-          "Audit.WebApi.Core": "[33.0.0, )",
+          "Audit.NET": "[33.1.0, )",
+          "Audit.WebApi.Core": "[33.1.0, )",
           "Azure.Identity": "[1.21.0, )",
           "Ben.BlockingDetector": "[0.0.4, )",
           "DocumentFormat.OpenXml": "[3.5.1, )",
