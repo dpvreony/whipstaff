@@ -72,8 +72,8 @@
       },
       "ControlzEx": {
         "type": "Transitive",
-        "resolved": "7.0.2",
-        "contentHash": "PqQ/K4AnVjn64r52lvMrKDaJxdlF2AJJlRZCuF2NvXe6S420CDIFu7h3eHOzi2CeKsNU/qpI5qwut4WZ4RSrAg==",
+        "resolved": "7.0.4",
+        "contentHash": "IDSQItUCLC8hhI6VXaAHA8WWKmlRBYC/f+fG2YKGUyIMYi477Enr6IROc48MikyONDrbjr4MtWT5Zhk+N+1dEg==",
         "dependencies": {
           "Microsoft.Xaml.Behaviors.Wpf": "1.1.135"
         }
@@ -103,10 +103,10 @@
       },
       "MahApps.Metro": {
         "type": "Transitive",
-        "resolved": "3.0.0-rc0529",
-        "contentHash": "3k5YxcSiBEuUJ//8I0nwHTBPAgiaZ3Jb78wdpsSVc+uXPSU4Xvv/D2uqXB6XOszO1X5XFubFNCzFniwbdE4TNg==",
+        "resolved": "3.0.0",
+        "contentHash": "3cpifTkO3JNUxmOMmvy3ds3psxpHcS4NyAdwGMNBTNzSRkUawDFetUZj4v++yAYYaYy8HGiw04LDNX7msxPr1A==",
         "dependencies": {
-          "ControlzEx": "7.0.2"
+          "ControlzEx": "7.0.4"
         }
       },
       "MahApps.Metro.SimpleChildWindow": {
@@ -1140,7 +1140,7 @@
       "whipstaff.wpf.mahapps": {
         "type": "Project",
         "dependencies": {
-          "MahApps.Metro": "[3.0.0-rc0529, )",
+          "MahApps.Metro": "[3.0.0, )",
           "MahApps.Metro.SimpleChildWindow": "[2.2.1, )",
           "Whipstaff.Wpf": "[1.0.0, )"
         }
