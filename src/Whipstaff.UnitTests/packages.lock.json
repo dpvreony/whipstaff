@@ -1603,8 +1603,8 @@
       },
       "Microsoft.Playwright": {
         "type": "Transitive",
-        "resolved": "1.65.2",
-        "contentHash": "kbjxVCf6p+ZBILrCq/mW4crhEQ+fNA0FCg9C6YF2RhqZ3l2CsX3eVSx2xd5WFP3FSXUHRMzlrhGEIYd6hkWyLg==",
+        "resolved": "1.66.1",
+        "contentHash": "LwJ85+1PzaFjGY56HLsly9NT3uejLivOyIc2BzasLy5zFoFhfTVfflytr1P6DzYLpM0gwyUROaTbqFXH6igbnQ==",
         "dependencies": {
           "Microsoft.Bcl.AsyncInterfaces": "6.0.0",
           "System.ComponentModel.Annotations": "5.0.0"
@@ -3143,7 +3143,7 @@
       "whipstaff.playwright": {
         "type": "Project",
         "dependencies": {
-          "Microsoft.Playwright": "[1.65.2, )",
+          "Microsoft.Playwright": "[1.66.1, )",
           "System.Reactive": "[7.0.0, )",
           "TestableIO.System.IO.Abstractions.Wrappers": "[23.1.1, )",
           "Whipstaff.Runtime": "[1.0.0, )"
