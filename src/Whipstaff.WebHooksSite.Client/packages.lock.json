@@ -40,11 +40,11 @@
       },
       "Refit": {
         "type": "Direct",
-        "requested": "[17.1.0, )",
-        "resolved": "17.1.0",
-        "contentHash": "npmimKVUdrAJrcz2JWFAFmdRSs1svPcBUYmlSL83jxyTuMEoHhoHE+AUJyHw0JB48wl8KjTEifbYCIqvAhS5Zg==",
+        "requested": "[18.2.1, )",
+        "resolved": "18.2.1",
+        "contentHash": "UrbnhdRVeeoZRWJujZC5LZyS8kgsqNzPfDYKNG3rBAW2qEOhnQYdwq20zTUtYZquj9Yb3FYWW7Ipu/MQqmyPJA==",
         "dependencies": {
-          "ReactiveUI.Primitives": "10.4.0"
+          "ReactiveUI.Primitives": "11.1.0"
         }
       },
       "TestableIO.System.IO.Abstractions.Analyzers": {
@@ -113,24 +113,24 @@
       },
       "ReactiveUI.Disposables": {
         "type": "Transitive",
-        "resolved": "10.4.0",
-        "contentHash": "EeLQiK8v95MV89NZiO7CTGgA5r1XWAd78tT/hSOrwMgAxWL51fAshCmX3QoOH102t3qTiVyMq2hN5fd9xtLb5g=="
+        "resolved": "11.1.0",
+        "contentHash": "e7ck8e6Op7VAhqLIGF8JM3EficAxaekUEIBBtZq06eCpro2+2pKboEgUhgEITmQzHaQWu3wYufMmN+/j+QOAyg=="
       },
       "ReactiveUI.Primitives": {
         "type": "Transitive",
-        "resolved": "10.4.0",
-        "contentHash": "UEwBF/V4nkL2i7+EOtm6o0+YBDLAme4IfUQiXLkIr2tBYfiSWoZvakZnuMS7WPLRchdSFfSz8V3Zmta2AeqJdw==",
+        "resolved": "11.1.0",
+        "contentHash": "SdnaWV2XemRm/y+YL/Bt1gWlyWdrPhJAU0bFNcsU2zRld7OoWdoIiNcCr6IluSyqewURU3lhSH0AdlYp5PNRnQ==",
         "dependencies": {
-          "ReactiveUI.Disposables": "10.4.0",
-          "ReactiveUI.Primitives.Core": "10.4.0"
+          "ReactiveUI.Disposables": "11.1.0",
+          "ReactiveUI.Primitives.Core": "11.1.0"
         }
       },
       "ReactiveUI.Primitives.Core": {
         "type": "Transitive",
-        "resolved": "10.4.0",
-        "contentHash": "dBz6UtJjCbBPk8oZ1YJLWR+CW2IFtMgAuPrkO0Es2qxbMr0giKb0xmuxXGDRzqNi8AUz03BpqKnNmdm/DBpDKA==",
+        "resolved": "11.1.0",
+        "contentHash": "p7MFanZnEiWE9U2rxTpl+on4XBD5Z5O5Ew12OAd49JKiVvqCpYhnFbuDdQLfvInI2rQ2DnSK0Fu+TxGoWBy2+Q==",
         "dependencies": {
-          "ReactiveUI.Disposables": "10.4.0"
+          "ReactiveUI.Disposables": "11.1.0"
         }
       },
       "Roslynator.Analyzers": {
