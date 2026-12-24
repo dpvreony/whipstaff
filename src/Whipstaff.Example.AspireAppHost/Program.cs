@@ -4,6 +4,7 @@
 
 using System.Threading.Tasks;
 using Aspire.Hosting;
+using Aspire.Hosting.Dotnet;
 using Whipstaff.Aspire.Hosting.ZedAttackProxy;
 
 namespace Whipstaff.Example.AspireAppHost
@@ -33,10 +34,10 @@ namespace Whipstaff.Example.AspireAppHost
         {
             var builder = DistributedApplication.CreateBuilder(args);
 
-            var apiSite = builder.AddProject<Projects.Whipstaff_Example_WebApiApp>("api-site")
+            var apiSite = builder.AddDotnetProject("api-site", "../Whipstaff.Example.WebApiApp/Whipstaff.Example.WebApiApp.csproj")
                 .WithExternalHttpEndpoints();
 
-            var mvcSite = builder.AddProject<Projects.Whipstaff_Example_WebMvcApp>("mvc-site")
+            var mvcSite = builder.AddDotnetProject("mvc-site", "../Whipstaff.Example.WebMvcApp/Whipstaff.Example.WebMvcApp.csproj")
                 .WithExternalHttpEndpoints();
 
             if (builder.ExecutionContext.IsRunMode)
