@@ -31,7 +31,6 @@
     <ProjectReference Include="..\Whipstaff.CommandLine\Whipstaff.CommandLine.csproj" />
     <ProjectReference Include="..\Whipstaff.Core\Whipstaff.Core.csproj" />
     <ProjectReference Include="..\Whipstaff.Couchbase\Whipstaff.Couchbase.csproj" />
-    <ProjectReference Include="..\Whipstaff.CsvHelper\Whipstaff.CsvHelper.csproj" />
     <ProjectReference Include="..\Whipstaff.EntityFramework.Diagram.DotNetTool\Whipstaff.EntityFramework.Diagram.DotNetTool.csproj" />
     <ProjectReference Include="..\Whipstaff.Entityframework.Relational\Whipstaff.EntityFramework.Relational.csproj" />
     <ProjectReference Include="..\Whipstaff.EntityFramework\Whipstaff.EntityFramework.csproj" />
