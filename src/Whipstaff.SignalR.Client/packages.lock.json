@@ -50,9 +50,9 @@
       },
       "ReactiveUI.Primitives.ObservableEvents": {
         "type": "Direct",
-        "requested": "[10.4.1, )",
-        "resolved": "10.4.1",
-        "contentHash": "4xqUCY40Plxjg1BN9CAadMdU8JnPJhlGUtADln0L5jWpltngJbaoLLtYeiwUp0nSw/dCWe44rwdfdQbCFGY8kA=="
+        "requested": "[11.2.0, )",
+        "resolved": "11.2.0",
+        "contentHash": "2jK30MAOK6VGbNATg7QIU9cWAifLXZ3b2vJVsI3V+m41881ublFenWi9JF1EbXFtZ0pPlyVVATWeJM8FFtkowQ=="
       },
       "System.Reactive": {
         "type": "Direct",
