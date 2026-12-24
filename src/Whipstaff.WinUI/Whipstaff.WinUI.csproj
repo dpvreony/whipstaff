@@ -17,7 +17,7 @@
   <ItemGroup>
     <PackageReference Include="Microsoft.AspNetCore.Components.Web" Version="10.0.16" ReferenceOutputAssembly="true" />
     <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.16" />
-    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4370.26" />
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4402.50" />
     <PackageReference Include="ReactiveUI.WinUI" Version="28.1.0" />
     <PackageReference Include="ReactiveUI.Primitives.ObservableEvents" Version="10.4.1" PrivateAssets="all" />
     <PackageReference Include="Vetuviem.Core" Version="0.16.36" />
