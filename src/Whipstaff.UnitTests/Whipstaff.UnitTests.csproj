@@ -8,7 +8,7 @@
     <StartupObject />
     <DebugSymbols>True</DebugSymbols>
     <!-- review CA1515 when upgrading to xunit3 -->
-    <NoWarn>$(NoWarn),GR0046,GR0049,CA1515,CS1591</NoWarn>
+    <NoWarn>$(NoWarn),GR0046,GR0049,CA1515,CS1591,CsWinRT1032</NoWarn>
     <EnableWindowsTargeting>true</EnableWindowsTargeting>
     <WindowsAppSdkBootstrapInitialize>false</WindowsAppSdkBootstrapInitialize>
     <!-- Disable MSIX packaging and PRI generation on non-Windows platforms -->
