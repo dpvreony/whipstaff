@@ -40,9 +40,9 @@
       },
       "ReactiveUI.Primitives.ObservableEvents": {
         "type": "Direct",
-        "requested": "[10.4.0, )",
-        "resolved": "10.4.0",
-        "contentHash": "d3MZOlLm2Sq30cp0MD7l3WtrHifVrWXKB7v/w/Nfg7FxJyeE5eThvf3zo8sU4UsZYRim3XTC+p0wmvUlFtGupQ=="
+        "requested": "[11.2.0, )",
+        "resolved": "11.2.0",
+        "contentHash": "2jK30MAOK6VGbNATg7QIU9cWAifLXZ3b2vJVsI3V+m41881ublFenWi9JF1EbXFtZ0pPlyVVATWeJM8FFtkowQ=="
       },
       "Syncfusion.SfRadialMenu.WPF": {
         "type": "Direct",
@@ -193,23 +193,23 @@
       },
       "Microsoft.VisualStudio.Threading": {
         "type": "Transitive",
-        "resolved": "18.12.1",
-        "contentHash": "2+fsNegeifo4xVC8z4xJuWgr8H+GRjKuEk5gJT6HM0iujWkaLQ1Helaa8LWnXVKq/9e9Sqvefu4iacaQhB7RXA==",
+        "resolved": "18.13.4",
+        "contentHash": "my7jHsbi+O2NldgDQyBOkx+f9QEmXQHytEmJLnaXRfqv2gBr4DcfuxUSwcGNx5h5U/nfK55TQIVeb2RWFBRs5Q==",
         "dependencies": {
-          "Microsoft.VisualStudio.Threading.Analyzers": "18.12.1",
-          "Microsoft.VisualStudio.Threading.Only": "18.12.1",
+          "Microsoft.VisualStudio.Threading.Analyzers": "18.13.4",
+          "Microsoft.VisualStudio.Threading.Only": "18.13.4",
           "Microsoft.VisualStudio.Validation": "17.13.22"
         }
       },
       "Microsoft.VisualStudio.Threading.Analyzers": {
         "type": "Transitive",
-        "resolved": "18.12.1",
-        "contentHash": "sQt7NpnselT1gP1a7bTfhmfHYV0jbavst/8mOoWTMSjXhXzWPssqgBoIwrxNsgJUa7XQzD2raSRMAFfmlepxNw=="
+        "resolved": "18.13.4",
+        "contentHash": "R/EkzNp9FRxDC5m81PVtytvlXgy04CKEv6YL4gvcooK1/UcfFfMyN6dec27O4kcmRc7dhooZZ2jkRsE2Ajv9uw=="
       },
       "Microsoft.VisualStudio.Threading.Only": {
         "type": "Transitive",
-        "resolved": "18.12.1",
-        "contentHash": "2i4Gy3X3M0W7KM9ZfAQBH0C5xEPXfy3JpgH8DPPkGcIe0bSEbuG1cIJlxlq2COGf8NeKGmUWRQOI1OjDVDndZg==",
+        "resolved": "18.13.4",
+        "contentHash": "2SKrtrRZ45LeztBA2xmIJ7IVo3/vz7ULDjKniCMv0O+SVyNdpGJMapOD8BtHDEPQTyqx8kGmT5cDmk4SANQ2yg==",
         "dependencies": {
           "Microsoft.VisualStudio.Validation": "17.13.22"
         }
@@ -300,24 +300,24 @@
       },
       "ReactiveUI.Disposables": {
         "type": "Transitive",
-        "resolved": "10.4.0",
-        "contentHash": "EeLQiK8v95MV89NZiO7CTGgA5r1XWAd78tT/hSOrwMgAxWL51fAshCmX3QoOH102t3qTiVyMq2hN5fd9xtLb5g=="
+        "resolved": "11.2.0",
+        "contentHash": "F3SrA5Sz3UDrJuFIfBZlvYzYRgHuWPkHviZH88OZTx/vS+/6NiaQy1ocdu845lOLNntAgt0UZIa4sx8z6pxyvw=="
       },
       "ReactiveUI.Primitives": {
         "type": "Transitive",
-        "resolved": "10.4.0",
-        "contentHash": "UEwBF/V4nkL2i7+EOtm6o0+YBDLAme4IfUQiXLkIr2tBYfiSWoZvakZnuMS7WPLRchdSFfSz8V3Zmta2AeqJdw==",
+        "resolved": "11.2.0",
+        "contentHash": "DKzDsBFG+xhUycaOHoOi0jfRGnd4xSKbKUSqSviGR560HylNAYiaFQz9PJ2/pNGKBeTcrGuYu5dt7E4dAxh57g==",
         "dependencies": {
-          "ReactiveUI.Disposables": "10.4.0",
-          "ReactiveUI.Primitives.Core": "10.4.0"
+          "ReactiveUI.Disposables": "11.2.0",
+          "ReactiveUI.Primitives.Core": "11.2.0"
         }
       },
       "ReactiveUI.Primitives.Core": {
         "type": "Transitive",
-        "resolved": "10.4.0",
-        "contentHash": "dBz6UtJjCbBPk8oZ1YJLWR+CW2IFtMgAuPrkO0Es2qxbMr0giKb0xmuxXGDRzqNi8AUz03BpqKnNmdm/DBpDKA==",
+        "resolved": "11.2.0",
+        "contentHash": "41HgKMAAIt7HtJB8se2zlGZgEDGFtIjQ7UeIEpBjZop9FTp1fwk6t4UGyk8gGiScbGm765OHi/oW6bgNfKqgRA==",
         "dependencies": {
-          "ReactiveUI.Disposables": "10.4.0"
+          "ReactiveUI.Disposables": "11.2.0"
         }
       },
       "ReactiveUI.Primitives.Wpf": {
@@ -364,38 +364,35 @@
       },
       "Splat": {
         "type": "Transitive",
-        "resolved": "22.1.1",
-        "contentHash": "2ByXZnHokqXvlAdEoEAS774MCNAi5pYeSWItUPzr/C5DF7m2f8GoIoUmLx3v2f89bDedTVYB8Ito6DHFUp10mQ==",
+        "resolved": "23.1.0",
+        "contentHash": "n7IwIgeOZdAGe+/78Og8RwdLxwuQ5OjVPu1DCeezuau/JW9eCqQyEAYRQy6uviBHDI3SEzU+uWrWlxlTA4IpUA==",
         "dependencies": {
-          "ReactiveUI.Disposables": "10.4.0",
-          "Splat.Builder": "22.1.1",
-          "Splat.Logging": "22.1.1"
+          "Splat.Builder": "23.1.0",
+          "Splat.Logging": "23.1.0"
         }
       },
       "Splat.Builder": {
         "type": "Transitive",
-        "resolved": "22.1.1",
-        "contentHash": "NaxUpI8CD55yBJaJykEtOKLULTOpr1+N/GOsF+/pfp+BACXpqdwoftRVSnrOgQ2iVkdMPmybq0BoZpaBCBPZYQ==",
+        "resolved": "23.1.0",
+        "contentHash": "t8kQKqGqu/DwHWRv78uWjlBhBFdAissJ7nCYOnLhmtN1vXjb8Dsw8pAeMIYUXUPddc4NEM+OW10aY7kOZl+rrA==",
         "dependencies": {
-          "ReactiveUI.Disposables": "10.4.0",
-          "Splat.Core": "22.1.1"
+          "Splat.Core": "23.1.0"
         }
       },
       "Splat.Core": {
         "type": "Transitive",
-        "resolved": "22.1.1",
-        "contentHash": "aJa5K/rkZCO/Gi5qu81fc2GTff4sYbIg744maROaUixIZZIV7vwWQPrJm52UExQBkrw3uK4eCxP5qQ+7I9mEuQ==",
+        "resolved": "23.1.0",
+        "contentHash": "iNOvM1hZq2fHQ8vMXiVRfmAj7G+zPmVAJAvygKTKFGixdfgcDzRjh6y8n5nzgqV5zAmszyVdU9PNdcZat0YiRQ==",
         "dependencies": {
-          "ReactiveUI.Disposables": "10.4.0"
+          "ReactiveUI.Disposables": "11.1.0"
         }
       },
       "Splat.Logging": {
         "type": "Transitive",
-        "resolved": "22.1.1",
-        "contentHash": "clUE5ipRtiYNjVnr37jD+QDz9mnh4xm+U/XWj+TIDNe+YqBgLB/PkktjLS8vDf3B1RwWOz4doYGxNVN+v0mQeA==",
+        "resolved": "23.1.0",
+        "contentHash": "yuiF1Aik3Lib8Hm3q6G7AaMqzMgzaSRRm25WnZ1CjgQqs6gNn+mfUI3QbTuctu0pFhsIHFsYpkF/ig5GnunOkA==",
         "dependencies": {
-          "ReactiveUI.Disposables": "10.4.0",
-          "Splat.Core": "22.1.1"
+          "Splat.Core": "23.1.0"
         }
       },
       "StyleCop.Analyzers": {
@@ -500,8 +497,8 @@
       "whipstaff.rx": {
         "type": "Project",
         "dependencies": {
-          "ReactiveUI.Primitives": "[10.4.0, )",
-          "Splat": "[22.1.1, )",
+          "ReactiveUI.Primitives": "[11.2.0, )",
+          "Splat": "[23.1.0, )",
           "System.Reactive": "[7.0.0, )",
           "Whipstaff.Runtime": "[1.0.0, )"
         }
@@ -520,7 +517,7 @@
         "type": "Project",
         "dependencies": {
           "DynamicData": "[9.5.0, )",
-          "Microsoft.VisualStudio.Threading": "[18.12.1, )",
+          "Microsoft.VisualStudio.Threading": "[18.13.4, )",
           "PInvoke.User32": "[0.7.124, )",
           "ReactiveUI.WPF": "[28.1.0, )",
           "Vetuviem.Core": "[0.16.36, )",

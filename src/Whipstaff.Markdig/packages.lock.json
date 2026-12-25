@@ -60,9 +60,9 @@
       },
       "ReactiveUI.Primitives.ObservableEvents": {
         "type": "Direct",
-        "requested": "[10.4.0, )",
-        "resolved": "10.4.0",
-        "contentHash": "d3MZOlLm2Sq30cp0MD7l3WtrHifVrWXKB7v/w/Nfg7FxJyeE5eThvf3zo8sU4UsZYRim3XTC+p0wmvUlFtGupQ=="
+        "requested": "[11.2.0, )",
+        "resolved": "11.2.0",
+        "contentHash": "2jK30MAOK6VGbNATg7QIU9cWAifLXZ3b2vJVsI3V+m41881ublFenWi9JF1EbXFtZ0pPlyVVATWeJM8FFtkowQ=="
       },
       "TestableIO.System.IO.Abstractions.Analyzers": {
         "type": "Direct",
