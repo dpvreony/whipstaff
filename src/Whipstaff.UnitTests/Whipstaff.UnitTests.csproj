@@ -1,14 +1,14 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFramework>net10.0-windows10.0.19041</TargetFramework>
+    <TargetFramework>net11.0-windows10.0.19041</TargetFramework>
     <TargetFramework Condition="!$([MSBuild]::IsOSPlatform('windows'))">net10.0</TargetFramework>
     <ApplicationIcon />
     <OutputType>Exe</OutputType>
     <StartupObject />
     <DebugSymbols>True</DebugSymbols>
     <!-- review CA1515 when upgrading to xunit3 -->
-    <NoWarn>$(NoWarn),GR0046,GR0049,CA1515,CS1591</NoWarn>
+    <NoWarn>$(NoWarn),GR0046,GR0049,CA1515,CS1591,CsWinRT1032</NoWarn>
     <EnableWindowsTargeting>true</EnableWindowsTargeting>
     <WindowsAppSdkBootstrapInitialize>false</WindowsAppSdkBootstrapInitialize>
     <!-- Disable MSIX packaging and PRI generation on non-Windows platforms -->

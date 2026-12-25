@@ -49,7 +49,7 @@
   <ItemGroup Condition="$(IsTestProject)">
     <PackageReference Include="Gripe.TestAssurancePack.XUnit" Version="2.2.14" />
     <PackageReference Include="Gripe.TestAssurancePack.GithubActions" Version="2.2.14" />
-    <!-- need a version of rocks later than 10.3.4 due to xml errors in it -->
+    <!-- need a version of rocks later than 10.3.4 due to xml errors in it, but 11.0.0 has an AOT issue -->
     <PackageReference Include="Rocks" Version="10.2.0" PrivateAssets="all" />
   </ItemGroup>
 

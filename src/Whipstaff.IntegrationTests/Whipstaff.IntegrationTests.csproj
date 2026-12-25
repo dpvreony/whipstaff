@@ -1,6 +1,6 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
+    <TargetFramework>net11.0</TargetFramework>
     <NoWarn>$(NoWarn),GR0046,GR0049,CA1034,CA1515,CS1591,QA0004</NoWarn>
     <OutputType>Exe</OutputType>
     <IsTestProject>True</IsTestProject>
