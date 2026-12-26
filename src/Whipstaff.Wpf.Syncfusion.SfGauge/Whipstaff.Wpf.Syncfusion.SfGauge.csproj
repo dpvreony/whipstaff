@@ -1,7 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFramework>net10.0-windows10.0.19041</TargetFramework>
+    <TargetFramework>net11.0-windows10.0.19041</TargetFramework>
     <EnableWindowsTargeting>true</EnableWindowsTargeting>
     <PackageDescription>Re-usable logic for working with SyncFusion WPF Gauge Control.</PackageDescription>
     <NoWarn>CS0618</NoWarn>
@@ -9,7 +9,7 @@
 
   <ItemGroup>
     <PackageReference Include="ReactiveUI.Primitives.ObservableEvents" Version="11.2.0" PrivateAssets="all" />
-    <PackageReference Include="Syncfusion.SfGauge.WPF" Version="35.2.12" />
+    <PackageReference Include="Syncfusion.SfGauge.WPF" Version="36.1.30" />
     <PackageReference Include="Vetuviem.SourceGenerator" Version="0.16.36">
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>

@@ -1,7 +1,7 @@
 {
   "version": 1,
   "dependencies": {
-    "net10.0-windows10.0.19041": {
+    "net11.0-windows10.0.19041": {
       "Gripe.QualityAssurancePack": {
         "type": "Direct",
         "requested": "[2.2.14, )",
@@ -46,11 +46,11 @@
       },
       "Syncfusion.SfBusyIndicator.WPF": {
         "type": "Direct",
-        "requested": "[35.2.12, )",
-        "resolved": "35.2.12",
-        "contentHash": "7vzczX5fQJ57mchUlXJyrvypYgpR1Aqy+GOkZPxcNxSidCZG0GoZnbGYJpExMsmBf+0gn/LjUS3ap7KMV2xiQw==",
+        "requested": "[36.1.30, )",
+        "resolved": "36.1.30",
+        "contentHash": "2sXqqn3d8y8ky1hF207TpkM57BQlZgRHECHmTMP2BRMeuSSgqIG9ZdYgCje04XAMrqzXRme+dbRXoDFFuXh1Cg==",
         "dependencies": {
-          "Syncfusion.Licensing": "35.2.12"
+          "Syncfusion.Licensing": "36.1.30"
         }
       },
       "TestableIO.System.IO.Abstractions.Analyzers": {
@@ -108,68 +108,24 @@
       },
       "Microsoft.Extensions.Configuration": {
         "type": "Transitive",
-        "resolved": "10.0.16",
-        "contentHash": "JzWFv0nL69Mh1qlW5CxUjxpRvCmLzAorXPfcbcBvtx5QThicCZFWjNAqrGYad5h6C906lfL/7zc/WWtT7Na3LQ==",
-        "dependencies": {
-          "Microsoft.Extensions.Configuration.Abstractions": "10.0.16",
-          "Microsoft.Extensions.Primitives": "10.0.16"
-        }
-      },
-      "Microsoft.Extensions.Configuration.Abstractions": {
-        "type": "Transitive",
-        "resolved": "10.0.16",
-        "contentHash": "v/yNkEOxCtEZZ4BwirjeqhdAW5pM9XuwApYMtrxkfe02ebgAdA6puBA2LBPik9iWC8fE5HPfmnlBgmgJZSMO0A==",
-        "dependencies": {
-          "Microsoft.Extensions.Primitives": "10.0.16"
-        }
+        "resolved": "11.0.1",
+        "contentHash": "/VjBdcu01co8cRUu3MUcuqMSSXQzE03eP1r4awWVvMnuF9e8JLcEz+80NowgNtYXH4tkXM8Iqsa4onUueQq/DA=="
       },
       "Microsoft.Extensions.Configuration.Binder": {
         "type": "Transitive",
-        "resolved": "10.0.16",
-        "contentHash": "SjduvMkbc8tOVOLxsHwpouUhz4DFQQwyEgdW3u0oVz5bL2vBocUxY4flOzemFV/KTx+Hk+daPjmlbwa5OnQHjg==",
+        "resolved": "11.0.1",
+        "contentHash": "H3EzAXLouOgHWykxMOhZso9g4+VR1nn/Wut0xzNerVdNDtaypiIFw6lCV+mChstHLv09LMvrtAV93VRRj2HPSw==",
         "dependencies": {
-          "Microsoft.Extensions.Configuration": "10.0.16",
-          "Microsoft.Extensions.Configuration.Abstractions": "10.0.16"
-        }
-      },
-      "Microsoft.Extensions.DependencyInjection.Abstractions": {
-        "type": "Transitive",
-        "resolved": "10.0.16",
-        "contentHash": "kKh8j78Ec09QGH5Vp82pHxlPIa6U1svZPpGDdKSLK9/3sj02Ot93CDLGZQe8rX8T0ga8dGmD4cOJM302qwMzxw=="
-      },
-      "Microsoft.Extensions.Logging.Abstractions": {
-        "type": "Transitive",
-        "resolved": "10.0.16",
-        "contentHash": "DBqfxE5p/mFWbrJECJHtSUL5PYVjcdFabCdhiolUiMAUNGAI56m2yxKKcpXvWczgNk0YECquO9lC5kh1T9nzig==",
-        "dependencies": {
-          "Microsoft.Extensions.DependencyInjection.Abstractions": "10.0.16"
-        }
-      },
-      "Microsoft.Extensions.Options": {
-        "type": "Transitive",
-        "resolved": "10.0.16",
-        "contentHash": "PIYQLRwj8UAXFl+Lzzt5XxqEsUvVoNcreVg4n42k9bcSdsxISgg/9uER+2d0vRvDc/fHVes4BOjP3NUT4KDWdg==",
-        "dependencies": {
-          "Microsoft.Extensions.DependencyInjection.Abstractions": "10.0.16",
-          "Microsoft.Extensions.Primitives": "10.0.16"
+          "Microsoft.Extensions.Configuration": "11.0.1"
         }
       },
       "Microsoft.Extensions.Options.ConfigurationExtensions": {
         "type": "Transitive",
-        "resolved": "10.0.16",
-        "contentHash": "tbR8JWNJqonbjlyiFoUTbB49B8x+yBZ35kSiQuCrBw0yKbNP5MMSvPR+3lN370itNGJloIpNAEczjzFn7KoNUA==",
+        "resolved": "11.0.1",
+        "contentHash": "lUDBVPCPaLANlCJ9HUk/NuifUgzLMF/OpJTnrrY3Dzp4xBZXRKjBDYgEIzdLeFzLtSLdnH/9GK886WdkuZ1HqA==",
         "dependencies": {
-          "Microsoft.Extensions.Configuration.Abstractions": "10.0.16",
-          "Microsoft.Extensions.Configuration.Binder": "10.0.16",
-          "Microsoft.Extensions.DependencyInjection.Abstractions": "10.0.16",
-          "Microsoft.Extensions.Options": "10.0.16",
-          "Microsoft.Extensions.Primitives": "10.0.16"
+          "Microsoft.Extensions.Configuration.Binder": "11.0.1"
         }
-      },
-      "Microsoft.Extensions.Primitives": {
-        "type": "Transitive",
-        "resolved": "10.0.16",
-        "contentHash": "AsbSnJ2d+0jNwsFl5ifd1L69l0NHk7vyT7cE1nANIblfny2+RRftIoCGEQ7ZmPchgVWKgNbzPa1nPGXO5/AYGA=="
       },
       "Microsoft.Sbom.Targets": {
         "type": "Transitive",
@@ -221,8 +177,8 @@
       },
       "Microsoft.Win32.SystemEvents": {
         "type": "Transitive",
-        "resolved": "10.0.16",
-        "contentHash": "42Q0BGcml/MkSJDXWQAU2uUmnk+60HqjhTEq/arL5luwNP1m8pHowCR4Nzr+LIFYtnvD10yUIJOfmiM27LVXMA=="
+        "resolved": "11.0.1",
+        "contentHash": "V0QFnRdBLVD0idD1Fq88jypOfAjkZEeoAlrAiszlexiUddE2yylYZqQaLjZt1J1/AaggKuTY1We6IaLxiK654Q=="
       },
       "PInvoke.Kernel32": {
         "type": "Transitive",
@@ -402,42 +358,42 @@
       },
       "Syncfusion.Licensing": {
         "type": "Transitive",
-        "resolved": "35.2.12",
-        "contentHash": "uVxFDMp88M67vDnRhIDxx//+7Nl7OKnx7BFhXMi5vDoTyJWh/OhRjd10KLky7b08Ne0n3Hlhk+AW9j74pgb+9g=="
+        "resolved": "36.1.30",
+        "contentHash": "3KsBSP2QQEgvIBX3QLI+Ue0AhefVzZ689DyL0ia3tcoiRaOt7Hz5hHGjcqM8eMpDHmXla0eq/q9ONnrCSNEx4A=="
       },
       "System.Configuration.ConfigurationManager": {
         "type": "Transitive",
-        "resolved": "10.0.16",
-        "contentHash": "67tfauY56OpHOgERYLx+TSR3b8pfFgaGq2dmJ4pBMzEeTMzF/y4lb1z7ifi+zp8X376oZW4zdusK6CyvecjheA==",
+        "resolved": "11.0.1",
+        "contentHash": "4tXd00x0RR5nuITN7OeoMZBsCJljuPXCchREtvL3/rTZXUeXfdntWjoph+LwOL4Azo5968ZRWsphKcniCp4ieg==",
         "dependencies": {
-          "System.Diagnostics.EventLog": "10.0.16",
-          "System.Security.Cryptography.ProtectedData": "10.0.16"
+          "System.Diagnostics.EventLog": "11.0.1",
+          "System.Security.Cryptography.ProtectedData": "11.0.1"
         }
       },
       "System.Diagnostics.EventLog": {
         "type": "Transitive",
-        "resolved": "10.0.16",
-        "contentHash": "GXiV+e8OfUV0IKyZc103jnnL4UR3t8c1iTopRLO5/vrtI7SvtsdLhLwz94GU7fDT1Z+t9slpfqmj8PDunjUTeA=="
+        "resolved": "11.0.1",
+        "contentHash": "Wv979ZuULHO6tPZKue5W5BHfDUQ5CraE5R5YlcFyzruqTssOT4ePSmo1Y6aTCHZu3WF6LukqeXQ+OOKwsgvxXg=="
       },
       "System.DirectoryServices": {
         "type": "Transitive",
-        "resolved": "10.0.16",
-        "contentHash": "DRlDhWdN0JUzWseZyB1vIcrBlGcy+Mb2T3noIq2kbuf7jr9Dt/NLuwbTLCPAv/oQdNPvkOe1dNukbnpTB7FZ7A=="
+        "resolved": "11.0.1",
+        "contentHash": "Iti5MeQa8sm7gac7QtWvMs3L1W/DUJqKqByEJUQdz/Qiv80sNSt9jKGh9BN0ooDlHxn5M+NY5DoMAjnPNmPWWg=="
       },
       "System.DirectoryServices.AccountManagement": {
         "type": "Transitive",
-        "resolved": "10.0.16",
-        "contentHash": "7sjpk1G/SUbRMZ728rrS96cp4NMzB12ZlfnZqJ1xpWJLO9H6RJYX9g4248CWRszRgZBO+rp6KrsvGSJzcnSFFQ==",
+        "resolved": "11.0.1",
+        "contentHash": "9avf//mzA7fanDQQfqPK8MLZo0jYc3gtRzzkxGK3gUCxCI94qXDq7E7I5dpGTJPKs+aWKcKFc2YH3LG1e0yxmw==",
         "dependencies": {
-          "System.Configuration.ConfigurationManager": "10.0.16",
-          "System.DirectoryServices": "10.0.16",
-          "System.DirectoryServices.Protocols": "10.0.16"
+          "System.Configuration.ConfigurationManager": "11.0.1",
+          "System.DirectoryServices": "11.0.1",
+          "System.DirectoryServices.Protocols": "11.0.1"
         }
       },
       "System.DirectoryServices.Protocols": {
         "type": "Transitive",
-        "resolved": "10.0.16",
-        "contentHash": "W/0fvj3BmSsMCFvh/0nCxqDqNP95Kj1QBlRdBg1nncUziFM5RLCFqoMKMc7ETKhPTdyq82LleXWSI1nwusDztA=="
+        "resolved": "11.0.1",
+        "contentHash": "9kGZcki5Jkq0khf+nyVhEWOZCfxzHpdieCTu2GJ+C2Mh39od0Zfe+VRU3CiwCJiA8r2EI/cD+jPPf2DN6C+Yfw=="
       },
       "System.IO.Hashing": {
         "type": "Transitive",
@@ -451,13 +407,13 @@
       },
       "System.Security.Cryptography.ProtectedData": {
         "type": "Transitive",
-        "resolved": "10.0.16",
-        "contentHash": "OQ//5KAkMYVd4qboo5sUKfYZW+BDprAgx7wzLNBkNXB1+hmh8u0GIglDwakZ2rEDUHpczbIipqlIfNscAPV2tw=="
+        "resolved": "11.0.1",
+        "contentHash": "+gV7Rrx2fQXRfCxeXqMTOaaWOpvRy6E/6iy2tnNiY3bjoptXHEZMP+PP/+xVdBi8uERH31u4nJk0lhKOh75yyA=="
       },
       "System.Speech": {
         "type": "Transitive",
-        "resolved": "10.0.16",
-        "contentHash": "QbTte2DjebKrpVEOA68Z5KkiQcfXCYi7trC5SAzsVduRQt8f92TblzsyOYP7/0vx23vg7+RoXG5dhmEaS9xu5w=="
+        "resolved": "11.0.1",
+        "contentHash": "kzaJI1ujTh0mSShffSUTmVn0CzgLIbEVMaejorRRckfvSU0eOfHKifs3L/M2HhrUDJuiVky50eT//pOiibP5tg=="
       },
       "Validation": {
         "type": "Transitive",
@@ -475,9 +431,7 @@
       "whipstaff.core": {
         "type": "Project",
         "dependencies": {
-          "Microsoft.Extensions.DependencyInjection.Abstractions": "[10.0.16, )",
-          "Microsoft.Extensions.Logging.Abstractions": "[10.0.16, )",
-          "Microsoft.Extensions.Options.ConfigurationExtensions": "[10.0.16, )",
+          "Microsoft.Extensions.Options.ConfigurationExtensions": "[11.0.1, )",
           "Whipstaff.Runtime": "[1.0.0, )"
         }
       },
@@ -489,10 +443,7 @@
         }
       },
       "whipstaff.runtime": {
-        "type": "Project",
-        "dependencies": {
-          "Microsoft.Extensions.Logging.Abstractions": "[10.0.16, )"
-        }
+        "type": "Project"
       },
       "whipstaff.rx": {
         "type": "Project",
@@ -506,11 +457,10 @@
       "whipstaff.windows": {
         "type": "Project",
         "dependencies": {
-          "Microsoft.Extensions.Logging.Abstractions": "[10.0.16, )",
-          "Microsoft.Win32.SystemEvents": "[10.0.16, )",
-          "System.DirectoryServices.AccountManagement": "[10.0.16, )",
+          "Microsoft.Win32.SystemEvents": "[11.0.1, )",
+          "System.DirectoryServices.AccountManagement": "[11.0.1, )",
           "System.Reactive": "[7.0.0, )",
-          "System.Speech": "[10.0.16, )"
+          "System.Speech": "[11.0.1, )"
         }
       },
       "whipstaff.wpf": {

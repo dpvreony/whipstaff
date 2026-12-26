@@ -1,7 +1,7 @@
 {
   "version": 1,
   "dependencies": {
-    "net10.0-windows10.0.19041": {
+    "net11.0-windows10.0.19041": {
       "Gripe.QualityAssurancePack": {
         "type": "Direct",
         "requested": "[2.2.14, )",
@@ -130,76 +130,73 @@
       },
       "Microsoft.AspNetCore.Authorization": {
         "type": "Transitive",
-        "resolved": "10.0.0",
-        "contentHash": "8qUwBAtUj9kX8RwqEPGJu3zGM/GlwF2bR9gsxk/+kiSmCB6aDYlYF7E2gM9VOYS9NDF6zxTSEgJxwD9kFbu8Sw==",
+        "resolved": "11.0.1",
+        "contentHash": "b9Le6L5dXQA1VFsB6U0y3fs1LSpDbsJsK5wpOdm3i5g/pNOLZ5BfSXISs7Ax9pG/OJfyxvmvjRQNiU6lJBMVkg==",
         "dependencies": {
-          "Microsoft.AspNetCore.Metadata": "10.0.0",
-          "Microsoft.Extensions.Diagnostics": "10.0.0",
-          "Microsoft.Extensions.Logging.Abstractions": "10.0.0",
-          "Microsoft.Extensions.Options": "10.0.0"
+          "Microsoft.AspNetCore.Metadata": "11.0.1",
+          "Microsoft.Extensions.Diagnostics": "11.0.1"
         }
       },
       "Microsoft.AspNetCore.Components": {
         "type": "Transitive",
-        "resolved": "10.0.0",
-        "contentHash": "ljLBmYTPkIe/WhOn/y3kpMCJ4A/xg76H/SRm9XkoOBqlM96Ntcbr+WFJqV/0bEqjaUqQYIMITPnJXrVJ242cWQ==",
+        "resolved": "11.0.1",
+        "contentHash": "KOeoMs7/XIq3k7lt4l5cJKcNF5IDIOJRCJb6ijapUNLx/IgQfHGMD9Mp7tHWhiEQkkq/EJ3UHHpL6hCI7GgBYQ==",
         "dependencies": {
-          "Microsoft.AspNetCore.Authorization": "10.0.0",
-          "Microsoft.AspNetCore.Components.Analyzers": "10.0.0"
+          "Microsoft.AspNetCore.Authorization": "11.0.1",
+          "Microsoft.AspNetCore.Components.Analyzers": "11.0.1"
         }
       },
       "Microsoft.AspNetCore.Components.Analyzers": {
         "type": "Transitive",
-        "resolved": "10.0.0",
-        "contentHash": "5j9dQ/U51yLLKo8hKJOU7uTPppPsjLTua0PFzRotaePcmz7M9W7pM69pBXDEgkBfGD1tp2ufH0zHRHkwg1ikDg=="
+        "resolved": "11.0.1",
+        "contentHash": "A8AQr1BGQ2Yr1sodVkX4cboBc1L5p+/RpJqT9lh4NB4xSEcK4d5io/Z/OTrQRp92PmYUtg1VVWRQIFzx4PYP6w=="
       },
       "Microsoft.AspNetCore.Components.Forms": {
         "type": "Transitive",
-        "resolved": "10.0.0",
-        "contentHash": "5kMwH8DqYFfUpyMNv+IzIoDHxR8fHTPKeJeFNAyjY5tMxo3yyM7ezmuYNcVt9QJ+6K2soHQjBnCvFs8yNd3UGQ==",
+        "resolved": "11.0.1",
+        "contentHash": "7/5mmlMH/wQZnt6L8v/ofyIcpwFWhkPd3Mw5qASDYDqzBE+66guxLnLy0kDBwyXieuFf6L1E5fMKX7Ffb3Hc4Q==",
         "dependencies": {
-          "Microsoft.AspNetCore.Components": "10.0.0",
-          "Microsoft.Extensions.Validation": "10.0.0"
+          "Microsoft.AspNetCore.Components": "11.0.1",
+          "Microsoft.Extensions.Validation": "11.0.1"
         }
       },
       "Microsoft.AspNetCore.Components.Web": {
         "type": "Transitive",
-        "resolved": "10.0.0",
-        "contentHash": "TAv9+cOrU27YPKuHE7AlG2UBWtTWivvcDHmfdN2yngzQFtas+3p2IBDAF6odNfOJiW3Cs1lHwzqLAoNw5Sc59Q==",
+        "resolved": "11.0.1",
+        "contentHash": "gnz/rAkDxA93lxyroe0EfdZgSnvzTmnuellQb26c+IiCzWs5rPFCIFrgD0Jm7n03TXWOfyuSt5tcrycYu0fLMA==",
         "dependencies": {
-          "Microsoft.AspNetCore.Components": "10.0.0",
-          "Microsoft.AspNetCore.Components.Forms": "10.0.0",
-          "Microsoft.Extensions.DependencyInjection": "10.0.0",
-          "Microsoft.Extensions.Primitives": "10.0.0",
-          "Microsoft.JSInterop": "10.0.0"
+          "Microsoft.AspNetCore.Components": "11.0.1",
+          "Microsoft.AspNetCore.Components.Forms": "11.0.1",
+          "Microsoft.Extensions.DependencyInjection": "11.0.1",
+          "Microsoft.JSInterop": "11.0.1"
         }
       },
       "Microsoft.AspNetCore.Components.WebView": {
         "type": "Transitive",
-        "resolved": "10.0.0",
-        "contentHash": "fdBlMj2W0Kv5qIsUKotipoaCUQT1LgWc9QVbS0dJpiFL5UWytp6JvKrB71dj6tuqCZwb2VpcKyIj6uQWfG5VLw==",
+        "resolved": "11.0.1",
+        "contentHash": "+UOeNV+JW4ZdL/shYyKkMR2gnAlIHQhRBfEaM4IiW0h38gsN/5X6cB7hN3T2HUgTbne8xaklgCiXZkp0txtyPw==",
         "dependencies": {
-          "Microsoft.AspNetCore.Components.Web": "10.0.0",
-          "Microsoft.Extensions.Configuration.Binder": "10.0.0",
-          "Microsoft.Extensions.Configuration.Json": "10.0.0",
-          "Microsoft.Extensions.FileProviders.Composite": "10.0.0",
-          "Microsoft.Extensions.FileProviders.Embedded": "10.0.0",
-          "Microsoft.Extensions.Logging": "10.0.0"
+          "Microsoft.AspNetCore.Components.Web": "11.0.1",
+          "Microsoft.Extensions.Configuration.Binder": "11.0.1",
+          "Microsoft.Extensions.Configuration.Json": "11.0.1",
+          "Microsoft.Extensions.FileProviders.Composite": "11.0.1",
+          "Microsoft.Extensions.FileProviders.Embedded": "11.0.1",
+          "Microsoft.Extensions.Logging": "11.0.1"
         }
       },
       "Microsoft.AspNetCore.Components.WebView.Wpf": {
         "type": "Transitive",
-        "resolved": "10.0.130",
-        "contentHash": "YtgpHvdYsegsSsmBl5oC67BgRbdGb6s6t8oe6dcvg77EgJTcyQ58c4dGb1r55K2jhYcfjlJZkKbFJDGrGy/15g==",
+        "resolved": "11.0.20",
+        "contentHash": "13ZYjX/5ScegHNOFwpkcP2bu9ikMSuQ+PPQLmbJwVm+oS2EQ0t3eizW1OUFimT0EtMywEO/5eCcy0L06QD2oyQ==",
         "dependencies": {
-          "Microsoft.AspNetCore.Components.WebView": "10.0.0",
-          "Microsoft.Web.WebView2": "1.0.4314.35"
+          "Microsoft.AspNetCore.Components.WebView": "11.0.1",
+          "Microsoft.Web.WebView2": "1.0.4258.31"
         }
       },
       "Microsoft.AspNetCore.Metadata": {
         "type": "Transitive",
-        "resolved": "10.0.0",
-        "contentHash": "uMXReBNxJKabrdoxHn4LNDTlGQFGDPtntlVvqo/b0HaxJzeDAIMFXJJ64mufJCNRuQU/Pus8ngcTZErvnsh7vg=="
+        "resolved": "11.0.1",
+        "contentHash": "slWQ5nfvQQ7FPbUSvtjLHVvLi0ll7uqEN/FMhQ+ExBsUhAW1uCTNFusNc40pJwc/EQ/XlcPKKLD4e1BGReS75Q=="
       },
       "Microsoft.Build.Tasks.Git": {
         "type": "Transitive",
@@ -216,182 +213,105 @@
       },
       "Microsoft.Extensions.Configuration": {
         "type": "Transitive",
-        "resolved": "10.0.16",
-        "contentHash": "JzWFv0nL69Mh1qlW5CxUjxpRvCmLzAorXPfcbcBvtx5QThicCZFWjNAqrGYad5h6C906lfL/7zc/WWtT7Na3LQ==",
-        "dependencies": {
-          "Microsoft.Extensions.Configuration.Abstractions": "10.0.16",
-          "Microsoft.Extensions.Primitives": "10.0.16"
-        }
-      },
-      "Microsoft.Extensions.Configuration.Abstractions": {
-        "type": "Transitive",
-        "resolved": "10.0.16",
-        "contentHash": "v/yNkEOxCtEZZ4BwirjeqhdAW5pM9XuwApYMtrxkfe02ebgAdA6puBA2LBPik9iWC8fE5HPfmnlBgmgJZSMO0A==",
-        "dependencies": {
-          "Microsoft.Extensions.Primitives": "10.0.16"
-        }
+        "resolved": "11.0.1",
+        "contentHash": "/VjBdcu01co8cRUu3MUcuqMSSXQzE03eP1r4awWVvMnuF9e8JLcEz+80NowgNtYXH4tkXM8Iqsa4onUueQq/DA=="
       },
       "Microsoft.Extensions.Configuration.Binder": {
         "type": "Transitive",
-        "resolved": "10.0.16",
-        "contentHash": "SjduvMkbc8tOVOLxsHwpouUhz4DFQQwyEgdW3u0oVz5bL2vBocUxY4flOzemFV/KTx+Hk+daPjmlbwa5OnQHjg==",
+        "resolved": "11.0.1",
+        "contentHash": "H3EzAXLouOgHWykxMOhZso9g4+VR1nn/Wut0xzNerVdNDtaypiIFw6lCV+mChstHLv09LMvrtAV93VRRj2HPSw==",
         "dependencies": {
-          "Microsoft.Extensions.Configuration": "10.0.16",
-          "Microsoft.Extensions.Configuration.Abstractions": "10.0.16"
+          "Microsoft.Extensions.Configuration": "11.0.1"
         }
       },
       "Microsoft.Extensions.Configuration.FileExtensions": {
         "type": "Transitive",
-        "resolved": "10.0.0",
-        "contentHash": "LqCTyF0twrG4tyEN6PpSC5ewRBDwCBazRUfCOdRddwaQ3n2S57GDDeYOlTLcbV/V2dxSSZWg5Ofr48h6BsBmxw==",
+        "resolved": "11.0.1",
+        "contentHash": "ek73qRRfVnYNfYPc0suYuVA1QgsrRfBeHREMuwauDPwmtqU7NMtd0UoA4UwTBAhuJpn9E+vX/xVY3dOlMGpX3A==",
         "dependencies": {
-          "Microsoft.Extensions.Configuration": "10.0.0",
-          "Microsoft.Extensions.Configuration.Abstractions": "10.0.0",
-          "Microsoft.Extensions.FileProviders.Abstractions": "10.0.0",
-          "Microsoft.Extensions.FileProviders.Physical": "10.0.0",
-          "Microsoft.Extensions.Primitives": "10.0.0"
+          "Microsoft.Extensions.Configuration": "11.0.1",
+          "Microsoft.Extensions.FileProviders.Physical": "11.0.1"
         }
       },
       "Microsoft.Extensions.Configuration.Json": {
         "type": "Transitive",
-        "resolved": "10.0.0",
-        "contentHash": "BIOPTEAZoeWbHlDT9Zudu+rpecZizFwhdIFRiyZKDml7JbayXmfTXKUt+ezifsSXfBkWDdJM10oDOxo8pufEng==",
+        "resolved": "11.0.1",
+        "contentHash": "H2sXdCb1BcdtX1Zj5IlgQ89m9UJQOBOBny/1tT2EULNkUSCqzO/ZUMpApvMmF+j5GLDkc4KNH0s15ryGrfg0TA==",
         "dependencies": {
-          "Microsoft.Extensions.Configuration": "10.0.0",
-          "Microsoft.Extensions.Configuration.Abstractions": "10.0.0",
-          "Microsoft.Extensions.Configuration.FileExtensions": "10.0.0",
-          "Microsoft.Extensions.FileProviders.Abstractions": "10.0.0"
+          "Microsoft.Extensions.Configuration": "11.0.1",
+          "Microsoft.Extensions.Configuration.FileExtensions": "11.0.1"
         }
       },
       "Microsoft.Extensions.DependencyInjection": {
         "type": "Transitive",
-        "resolved": "10.0.0",
-        "contentHash": "f0RBabswJq+gRu5a+hWIobrLWiUYPKMhCD9WO3sYBAdSy3FFH14LMvLVFZc2kPSCimBLxSuitUhsd6tb0TAY6A==",
-        "dependencies": {
-          "Microsoft.Extensions.DependencyInjection.Abstractions": "10.0.0"
-        }
-      },
-      "Microsoft.Extensions.DependencyInjection.Abstractions": {
-        "type": "Transitive",
-        "resolved": "10.0.16",
-        "contentHash": "kKh8j78Ec09QGH5Vp82pHxlPIa6U1svZPpGDdKSLK9/3sj02Ot93CDLGZQe8rX8T0ga8dGmD4cOJM302qwMzxw=="
+        "resolved": "11.0.1",
+        "contentHash": "jP60yZEsYAVbGHSGHF8oi/QBdDo+X1D0iH21/19Wv5BcUxhCILwjNS3qMAn+IDLiAceN9wXCvBx1VWUaT6Z4YQ=="
       },
       "Microsoft.Extensions.Diagnostics": {
         "type": "Transitive",
-        "resolved": "10.0.0",
-        "contentHash": "xjkxIPgrT0mKTfBwb+CVqZnRchyZgzKIfDQOp8z+WUC6vPe3WokIf71z+hJPkH0YBUYJwa7Z/al1R087ib9oiw==",
+        "resolved": "11.0.1",
+        "contentHash": "Il0fR2QKoHk06YPID/TXaAeEl4G47tENOjYaDQjeqHnIn2msZlB+G6rmskrCUCVgVy2ip75M7KhWfd36hUgDFg==",
         "dependencies": {
-          "Microsoft.Extensions.Configuration": "10.0.0",
-          "Microsoft.Extensions.Diagnostics.Abstractions": "10.0.0",
-          "Microsoft.Extensions.Options.ConfigurationExtensions": "10.0.0"
-        }
-      },
-      "Microsoft.Extensions.Diagnostics.Abstractions": {
-        "type": "Transitive",
-        "resolved": "10.0.0",
-        "contentHash": "SfK89ytD61S7DgzorFljSkUeluC1ncn6dtZgwc0ot39f/BEYWBl5jpgvodxduoYAs1d9HG8faCDRZxE95UMo2A==",
-        "dependencies": {
-          "Microsoft.Extensions.DependencyInjection.Abstractions": "10.0.0",
-          "Microsoft.Extensions.Options": "10.0.0"
-        }
-      },
-      "Microsoft.Extensions.FileProviders.Abstractions": {
-        "type": "Transitive",
-        "resolved": "10.0.0",
-        "contentHash": "/ppSdehKk3fuXjlqCDgSOtjRK/pSHU8eWgzSHfHdwVm5BP4Dgejehkw+PtxKG2j98qTDEHDst2Y99aNsmJldmw==",
-        "dependencies": {
-          "Microsoft.Extensions.Primitives": "10.0.0"
+          "Microsoft.Extensions.Configuration": "11.0.1",
+          "Microsoft.Extensions.Options.ConfigurationExtensions": "11.0.1"
         }
       },
       "Microsoft.Extensions.FileProviders.Composite": {
         "type": "Transitive",
-        "resolved": "10.0.0",
-        "contentHash": "oi6UKOtboSHd/sQRgiPN5BXMGHUWyBmgu/nC/khs+eJYdeitciqW7MWIvs9sZIG1rOTH2cuLjMu9VeK4bL0Jvg==",
-        "dependencies": {
-          "Microsoft.Extensions.FileProviders.Abstractions": "10.0.0",
-          "Microsoft.Extensions.Primitives": "10.0.0"
-        }
+        "resolved": "11.0.1",
+        "contentHash": "8rXjTjQFWMI6bljF3LPSbxjAJ3Bxz5vF3HkpZW22JRM5pUCzdOK29CtsNWi6DNf4tXdZiioh7L1n45yemkoIKw=="
       },
       "Microsoft.Extensions.FileProviders.Embedded": {
         "type": "Transitive",
-        "resolved": "10.0.0",
-        "contentHash": "ECaTMB4NdV9W1es9J6tN0yoXRPUHKMi5+2L7hcVZ5k9zVdxccIx6+vMllwEYcdTaO0mCETEmdH4F0KxCqgnPaw==",
-        "dependencies": {
-          "Microsoft.Extensions.FileProviders.Abstractions": "10.0.0"
-        }
+        "resolved": "11.0.1",
+        "contentHash": "iiqUlqfvNvw+Dhin9W/J3DjvM/FY6raSM4N/AtgbOzTU5PJ3h4b439wZcwyB7s+De6bv5VYti/xpJ5oNUwCjcw=="
       },
       "Microsoft.Extensions.FileProviders.Physical": {
         "type": "Transitive",
-        "resolved": "10.0.0",
-        "contentHash": "UZUQ74lQMmvcprlG8w+XpxBbyRDQqfb7GAnccITw32hdkUBlmm9yNC4xl4aR9YjgV3ounZcub194sdmLSfBmPA==",
+        "resolved": "11.0.1",
+        "contentHash": "MOzDh4okptxwQ7V9551qO7FCaAE0onapFxgmceS90Tv0vfTWrBsQGJhc2/1VI7JSR3RXNt5uwDypr4lEMmaj8A==",
         "dependencies": {
-          "Microsoft.Extensions.FileProviders.Abstractions": "10.0.0",
-          "Microsoft.Extensions.FileSystemGlobbing": "10.0.0",
-          "Microsoft.Extensions.Primitives": "10.0.0"
+          "Microsoft.Extensions.FileSystemGlobbing": "11.0.1"
         }
       },
       "Microsoft.Extensions.FileSystemGlobbing": {
         "type": "Transitive",
-        "resolved": "10.0.0",
-        "contentHash": "5hfVl/e+bx1px2UkN+1xXhd3hu7Ui6ENItBzckFaRDQXfr+SHT/7qrCDrlQekCF/PBtEu2vtk87U2+gDEF8EhQ=="
+        "resolved": "11.0.1",
+        "contentHash": "7PcrseiFGDHt8LAGL1gq8CcGvHH/64/UByj8chrbg1UpI11nIg1vxG03UgbWtMZRA36OPbHd1tft/YaN5CXbWg=="
+      },
+      "Microsoft.Extensions.Localization.Abstractions": {
+        "type": "Transitive",
+        "resolved": "11.0.1",
+        "contentHash": "TLEeeJXNv7WOG7sd11k+fPcfWiaUMO5rmP/IEacGuH9sT+XlOlFyjj/r9Ghrl7Zlod/QXx5I6g0drQ4hsPUVZA=="
       },
       "Microsoft.Extensions.Logging": {
         "type": "Transitive",
-        "resolved": "10.0.0",
-        "contentHash": "BStFkd5CcnEtarlcgYDBcFzGYCuuNMzPs02wN3WBsOFoYIEmYoUdAiU+au6opzoqfTYJsMTW00AeqDdnXH2CvA==",
+        "resolved": "11.0.1",
+        "contentHash": "nhyQtnOfPUumnAzPRRHLUFh9IbKMdjpFnJNVxwTA3k8Z8jgMMb7eUGPNyQgwDwMop+UQUPyuo1D7au4hZYqrPQ==",
         "dependencies": {
-          "Microsoft.Extensions.DependencyInjection": "10.0.0",
-          "Microsoft.Extensions.Logging.Abstractions": "10.0.0",
-          "Microsoft.Extensions.Options": "10.0.0"
-        }
-      },
-      "Microsoft.Extensions.Logging.Abstractions": {
-        "type": "Transitive",
-        "resolved": "10.0.16",
-        "contentHash": "DBqfxE5p/mFWbrJECJHtSUL5PYVjcdFabCdhiolUiMAUNGAI56m2yxKKcpXvWczgNk0YECquO9lC5kh1T9nzig==",
-        "dependencies": {
-          "Microsoft.Extensions.DependencyInjection.Abstractions": "10.0.16"
-        }
-      },
-      "Microsoft.Extensions.Options": {
-        "type": "Transitive",
-        "resolved": "10.0.16",
-        "contentHash": "PIYQLRwj8UAXFl+Lzzt5XxqEsUvVoNcreVg4n42k9bcSdsxISgg/9uER+2d0vRvDc/fHVes4BOjP3NUT4KDWdg==",
-        "dependencies": {
-          "Microsoft.Extensions.DependencyInjection.Abstractions": "10.0.16",
-          "Microsoft.Extensions.Primitives": "10.0.16"
+          "Microsoft.Extensions.DependencyInjection": "11.0.1"
         }
       },
       "Microsoft.Extensions.Options.ConfigurationExtensions": {
         "type": "Transitive",
-        "resolved": "10.0.16",
-        "contentHash": "tbR8JWNJqonbjlyiFoUTbB49B8x+yBZ35kSiQuCrBw0yKbNP5MMSvPR+3lN370itNGJloIpNAEczjzFn7KoNUA==",
+        "resolved": "11.0.1",
+        "contentHash": "lUDBVPCPaLANlCJ9HUk/NuifUgzLMF/OpJTnrrY3Dzp4xBZXRKjBDYgEIzdLeFzLtSLdnH/9GK886WdkuZ1HqA==",
         "dependencies": {
-          "Microsoft.Extensions.Configuration.Abstractions": "10.0.16",
-          "Microsoft.Extensions.Configuration.Binder": "10.0.16",
-          "Microsoft.Extensions.DependencyInjection.Abstractions": "10.0.16",
-          "Microsoft.Extensions.Options": "10.0.16",
-          "Microsoft.Extensions.Primitives": "10.0.16"
+          "Microsoft.Extensions.Configuration.Binder": "11.0.1"
         }
-      },
-      "Microsoft.Extensions.Primitives": {
-        "type": "Transitive",
-        "resolved": "10.0.16",
-        "contentHash": "AsbSnJ2d+0jNwsFl5ifd1L69l0NHk7vyT7cE1nANIblfny2+RRftIoCGEQ7ZmPchgVWKgNbzPa1nPGXO5/AYGA=="
       },
       "Microsoft.Extensions.Validation": {
         "type": "Transitive",
-        "resolved": "10.0.16",
-        "contentHash": "KX83Nyn897NBgM/tHwJINWY8uPKf6F5V0CZtiJz9nqYkhzqKwGFSjc06B82ju5dCgT/6GHv0uOHjOOZ9x987+w==",
+        "resolved": "11.0.1",
+        "contentHash": "jSBISHeSalQS+MHlKZyF8M2V729qH+dr96bsKTipoLXlrlUCMFhaoscMJqhdffBpd5Q1foSYEajG0MRoZcy1GQ==",
         "dependencies": {
-          "Microsoft.Extensions.DependencyInjection.Abstractions": "10.0.16",
-          "Microsoft.Extensions.Options": "10.0.16"
+          "Microsoft.Extensions.Localization.Abstractions": "11.0.1"
         }
       },
       "Microsoft.JSInterop": {
         "type": "Transitive",
-        "resolved": "10.0.0",
-        "contentHash": "Qfs4KtmfMUQ/BtD4jdt753kiAa7frm1QVms8UHiFArOokoXBkBOOKE2N5APdt3BlAdTSFJNiuDFfgDzVq/3EZg=="
+        "resolved": "11.0.1",
+        "contentHash": "5Qs/f+TsE2DksjIe/VUOq7d3tY4BwXvywPpNaZc7vx3zFB6HPeBR9dYnm2Vxa9Q/pGX7fTidLm7zqMCmAPpREg=="
       },
       "Microsoft.Sbom.Targets": {
         "type": "Transitive",
@@ -642,24 +562,24 @@
       },
       "Syncfusion.Compression.Base": {
         "type": "Transitive",
-        "resolved": "35.2.12",
-        "contentHash": "bw4v6AXj0He62QOMJrpSFJx2kZcwKoA490rPL9U7e1nFwmPliFzvgezEG8mXzo3yS6xs7VXEYHWNw6p2c5tRvQ=="
+        "resolved": "36.1.30",
+        "contentHash": "+lerqh5WtWd/WPIi/lNBeDnl1V6nEFymSkV+hHOMetYlCRoZ7deiHa58bpLQE/SQF6hT8QdCuWee44b06FbK5g=="
       },
       "Syncfusion.Data.WPF": {
         "type": "Transitive",
-        "resolved": "35.2.12",
-        "contentHash": "5GVX27ZBB9GCF1uspKDi7wnFvCB0rYcaEZYVYhUdrNBm5T81IZnXf74hDBEbAtlHbKzJfmtMA1Dz3jcglhjYFg=="
+        "resolved": "36.1.30",
+        "contentHash": "ZRb9kNPiUKbnEYj6zsXG7XG2lFE/YmEFRxOKf4WxqHwZ9yrZB+2jWvFYoA+ioURsWh+o22chvpK0VJW9GG1eTw=="
       },
       "Syncfusion.DocIO.Wpf": {
         "type": "Transitive",
-        "resolved": "35.2.12",
-        "contentHash": "imBVpvO6GM0HoZzA3JpFXCDQX11cO96kWg6cF7ZUVlaGqoIM+5iYw9eHYdcNeSKii8799rbRqrMJok8L9g3jYQ==",
+        "resolved": "36.1.30",
+        "contentHash": "GusBPyKzMCq3LPJgFSXalIxM4dNUEpXMV3Dsw9tjCTC09EewtAH6ahpeuZMcTLKl6BKFSqAlURI05UQwsf44WA==",
         "dependencies": {
-          "Syncfusion.Compression.Base": "35.2.12",
-          "Syncfusion.Licensing": "35.2.12",
-          "Syncfusion.Markdown": "35.2.12",
-          "Syncfusion.OfficeChart.Base": "35.2.12",
-          "Syncfusion.Telemetry": "35.2.12"
+          "Syncfusion.Compression.Base": "36.1.30",
+          "Syncfusion.Licensing": "36.1.30",
+          "Syncfusion.Markdown": "36.1.30",
+          "Syncfusion.OfficeChart.Base": "36.1.30",
+          "Syncfusion.Telemetry": "36.1.30"
         }
       },
       "Syncfusion.GridCommon.Wpf": {
@@ -669,236 +589,233 @@
       },
       "Syncfusion.Licensing": {
         "type": "Transitive",
-        "resolved": "35.2.12",
-        "contentHash": "uVxFDMp88M67vDnRhIDxx//+7Nl7OKnx7BFhXMi5vDoTyJWh/OhRjd10KLky7b08Ne0n3Hlhk+AW9j74pgb+9g=="
+        "resolved": "36.1.30",
+        "contentHash": "3KsBSP2QQEgvIBX3QLI+Ue0AhefVzZ689DyL0ia3tcoiRaOt7Hz5hHGjcqM8eMpDHmXla0eq/q9ONnrCSNEx4A=="
       },
       "Syncfusion.Markdown": {
         "type": "Transitive",
-        "resolved": "35.2.12",
-        "contentHash": "rn87VEuG1togEnIeEgQQ2CebtldRhsEBZD8naIO4TyNZ13zHZ6DJEJvkR8SWInxN+8CMVQdRKegpO7x7jgnSQg==",
+        "resolved": "36.1.30",
+        "contentHash": "3HDt9UOvePlfvIMcZv/PRCHTFG4OLFVawSj9rnJExIXkEqI9t30fWRl6topXOfRHfYa1b9QNE3GvrzJL4ZvHXQ==",
         "dependencies": {
-          "Syncfusion.Licensing": "35.2.12",
-          "Syncfusion.Telemetry": "35.2.12"
+          "Syncfusion.Licensing": "36.1.30",
+          "Syncfusion.Telemetry": "36.1.30"
         }
       },
       "Syncfusion.OfficeChart.Base": {
         "type": "Transitive",
-        "resolved": "35.2.12",
-        "contentHash": "6fhsfrVaLdnXJq/mgt7sS6DuDFX6kra4NAA3UFNaOhJKaZYvaqV6yq9rYguj93jY0z/b04iJsNxJNZEwpElmOg==",
-        "dependencies": {
-          "Syncfusion.Compression.Base": "35.2.12"
-        }
+        "resolved": "36.1.30",
+        "contentHash": "mqQMHZQp/lWWmcJpdcjUjOhhGNR/wwWSEwZWS0TonVSFAqqKRadopZZI6wU0R2lYK1j8Nx9rGfsVckymBKCb7Q=="
       },
       "Syncfusion.Pdf.Wpf": {
         "type": "Transitive",
-        "resolved": "35.2.12",
-        "contentHash": "ARPoJQ76HA30qg/Lx6RSuy4tl00Ty6mPOhSg0xSJ2D8Di+kRBu7iV1TyQsIsMNm3Quj4I4QjOpSeI0DT30YD1Q==",
+        "resolved": "36.1.30",
+        "contentHash": "mTHSC6M9IGuGWDHdVHLD6xYtElakCBf5EMWVAAYvkcYfAAwfvVTDS5HooOVH+EJGi406v54vvShPidSEHGSqhA==",
         "dependencies": {
-          "Syncfusion.Compression.Base": "35.2.12",
-          "Syncfusion.Licensing": "35.2.12",
-          "Syncfusion.Telemetry": "35.2.12"
+          "Syncfusion.Compression.Base": "36.1.30",
+          "Syncfusion.Licensing": "36.1.30",
+          "Syncfusion.Telemetry": "36.1.30"
         }
       },
       "Syncfusion.PdfToImageConverter.WPF": {
         "type": "Transitive",
-        "resolved": "35.2.12",
-        "contentHash": "zRKOozwRxdyCKA6mRSZmXCdzkgdqbnhoVZIA7oX3jVbka2lC/z7EgwM81HZpl201GjUcMDDnq3Ozb7nvwWF0bg==",
+        "resolved": "36.1.30",
+        "contentHash": "GTsn4OPlvF50BbNh7rlJS+TSbNHRjFsIVo18QlDiNOGztt4wlInEL+FPzIwoPE4dLNYb6w94mP7GLdrc9SEL9A==",
         "dependencies": {
-          "Syncfusion.Licensing": "35.2.12"
+          "Syncfusion.Licensing": "36.1.30"
         }
       },
       "Syncfusion.PdfViewer.WPF": {
         "type": "Transitive",
-        "resolved": "35.2.12",
-        "contentHash": "T3iqdohbzHdx6CggFljj74XfruVI7ImR024EOigW9X6GushfeBk/hSK+SWOpxsIaQCjl6ikIQScSBvPf0dEoJA==",
+        "resolved": "36.1.30",
+        "contentHash": "ftglrMCXk7fkAKZwBspXM6ryPdGZQEn18IlEmJ4kRxEDpbl7UEmhuk+qHf5Yen9Su/2AoL8uuEKBr8sjq4leWQ==",
         "dependencies": {
-          "Syncfusion.Compression.Base": "35.2.12",
-          "Syncfusion.Licensing": "35.2.12",
-          "Syncfusion.Pdf.Wpf": "35.2.12",
-          "Syncfusion.PdfToImageConverter.WPF": "35.2.12",
-          "Syncfusion.Shared.WPF": "35.2.12",
-          "Syncfusion.Telemetry": "35.2.12"
+          "Syncfusion.Compression.Base": "36.1.30",
+          "Syncfusion.Licensing": "36.1.30",
+          "Syncfusion.Pdf.Wpf": "36.1.30",
+          "Syncfusion.PdfToImageConverter.WPF": "36.1.30",
+          "Syncfusion.Shared.WPF": "36.1.30",
+          "Syncfusion.Telemetry": "36.1.30"
         }
       },
       "Syncfusion.Presentation.Wpf": {
         "type": "Transitive",
-        "resolved": "35.2.12",
-        "contentHash": "pvqPoCESQf4mSNTOJIu4kS404IItz8esCXyhloCm+M/MDzaq62/uivJyG7xlHqbWEA8+Hb5gxEnUosE2pVQVoQ==",
+        "resolved": "36.1.30",
+        "contentHash": "9XmOM6kzAYtxKRwlAia2K9xST6ffzriGbLioRoIpSAd/7HIXVpoKfJF63yxRJYuDgY3YHOg24gMHOGWoWgRGdg==",
         "dependencies": {
-          "Syncfusion.Compression.Base": "35.2.12",
-          "Syncfusion.Licensing": "35.2.12",
-          "Syncfusion.OfficeChart.Base": "35.2.12",
-          "Syncfusion.Telemetry": "35.2.12"
+          "Syncfusion.Compression.Base": "36.1.30",
+          "Syncfusion.Licensing": "36.1.30",
+          "Syncfusion.OfficeChart.Base": "36.1.30",
+          "Syncfusion.Telemetry": "36.1.30"
         }
       },
       "Syncfusion.SfAccordion.WPF": {
         "type": "Transitive",
-        "resolved": "35.2.12",
-        "contentHash": "QR/bO8TQm+/Olz3F7XlJKdnqG7672lmB2jrojQnpdTrNpzdNR4SBS896GC9nE/w3rnTryyz6ZFZjoJKWY4BN4Q==",
+        "resolved": "36.1.30",
+        "contentHash": "bYu4AKyXkCPUdw+ECpF1Uds656kPA4NJBxe9chHSGAeiz+qljmMQewrTDUh60g07/i7YwMDMF912xvM7T65qtw==",
         "dependencies": {
-          "Syncfusion.Licensing": "35.2.12"
+          "Syncfusion.Licensing": "36.1.30"
         }
       },
       "Syncfusion.SfBarcode.WPF": {
         "type": "Transitive",
-        "resolved": "35.2.12",
-        "contentHash": "BcrteaiCfMKThn41ZQC++jrz8H5/48QjceNrUdz0QYESRzaDdNgwHTZZDvC23X3grlutJoAgmO7aqx6+wUi3zw==",
+        "resolved": "36.1.30",
+        "contentHash": "tPUgB1aOlqhAeGSTk8/U2i20oxcOn9IM9sUxlqFY1y1MfZ/k4KMUqZsglA3sM2WPTjSKQQb4pWuezyKJsRaxaQ==",
         "dependencies": {
-          "Syncfusion.Licensing": "35.2.12",
-          "Syncfusion.Telemetry": "35.2.12"
+          "Syncfusion.Licensing": "36.1.30",
+          "Syncfusion.Telemetry": "36.1.30"
         }
       },
       "Syncfusion.SfBulletGraph.WPF": {
         "type": "Transitive",
-        "resolved": "35.2.12",
-        "contentHash": "oA8VotkpVZlsgOTzJEXh/6z0gTFYv7ZDrGbn3ZvdTEMa/o95NEx3UQ2YjaWq1LSrFIGIHkwmA5Yli54oo6SLwA==",
+        "resolved": "36.1.30",
+        "contentHash": "K9mSF2tXoMtByWkt8tSvmoq90aNIN5eERseCxWNnWNgMyUFO2jqaCaK+aO7HU4yq4gSq2Pa0UkyQ+K8HYo9NdA==",
         "dependencies": {
-          "Syncfusion.Licensing": "35.2.12",
-          "Syncfusion.Shared.WPF": "35.2.12",
-          "Syncfusion.Telemetry": "35.2.12"
+          "Syncfusion.Licensing": "36.1.30",
+          "Syncfusion.Shared.WPF": "36.1.30",
+          "Syncfusion.Telemetry": "36.1.30"
         }
       },
       "Syncfusion.SfBusyIndicator.WPF": {
         "type": "Transitive",
-        "resolved": "35.2.12",
-        "contentHash": "7vzczX5fQJ57mchUlXJyrvypYgpR1Aqy+GOkZPxcNxSidCZG0GoZnbGYJpExMsmBf+0gn/LjUS3ap7KMV2xiQw==",
+        "resolved": "36.1.30",
+        "contentHash": "2sXqqn3d8y8ky1hF207TpkM57BQlZgRHECHmTMP2BRMeuSSgqIG9ZdYgCje04XAMrqzXRme+dbRXoDFFuXh1Cg==",
         "dependencies": {
-          "Syncfusion.Licensing": "35.2.12"
+          "Syncfusion.Licensing": "36.1.30"
         }
       },
       "Syncfusion.SfCellGrid.WPF": {
         "type": "Transitive",
-        "resolved": "35.2.12",
-        "contentHash": "ppBtmuwo/bEX6UNCteFP6nnqWu40zlJGOVnba/WzU1/ooYQSnA3tOV/cLxf7j/+y3DCS358EQZdvc51gtmSTWA==",
+        "resolved": "36.1.30",
+        "contentHash": "OBrMZfz3urMwnqYZaEMXnsTt64wxKzz/x9yigQFShzf0OfgsEfd3iFBDy3NtmyxYKCwS+SmVk+G9ND1sYI5ekA==",
         "dependencies": {
-          "Syncfusion.Licensing": "35.2.12",
-          "Syncfusion.SfGridCommon.WPF": "35.2.12",
-          "Syncfusion.Shared.WPF": "35.2.12",
-          "Syncfusion.Telemetry": "35.2.12",
-          "Syncfusion.XlsIO.Wpf": "35.2.12"
+          "Syncfusion.Licensing": "36.1.30",
+          "Syncfusion.SfGridCommon.WPF": "36.1.30",
+          "Syncfusion.Shared.WPF": "36.1.30",
+          "Syncfusion.Telemetry": "36.1.30",
+          "Syncfusion.XlsIO.Wpf": "36.1.30"
         }
       },
       "Syncfusion.SfChart.WPF": {
         "type": "Transitive",
-        "resolved": "35.2.12",
-        "contentHash": "2Iwiud8sM85QhAsZ5JMWeTM5Mmp/RftAQWCS7lwfFq7Me8TwTXxANj4sG9QFoOOeE0H7b5h3dMxycivi/3eAbg==",
+        "resolved": "36.1.30",
+        "contentHash": "GRaIPxMZrGcfI8M1lTX0gFRcOq8/rRIHV8UmYyX2rxOoN2bGE/6QLXq2EiJpkv+jW/2k2mqqyH3ztINIWcS1NQ==",
         "dependencies": {
-          "Syncfusion.Licensing": "35.2.12",
-          "Syncfusion.Telemetry": "35.2.12"
+          "Syncfusion.Licensing": "36.1.30",
+          "Syncfusion.Telemetry": "36.1.30"
         }
       },
       "Syncfusion.SfDiagram.WPF": {
         "type": "Transitive",
-        "resolved": "35.2.12",
-        "contentHash": "y/mXWNMFj0GAKbuKVPrMIpocb0cKEG4UtquvkseTOTt6LsFt+Mi+1W9Y3CJoNzP48FDxR2t10kdt3mWfctR4kQ==",
+        "resolved": "36.1.30",
+        "contentHash": "DkAPzXGCxxagTVs0N36KcpLh7UwjAjhlagVj5sb9S39mEr+rdj5pN4duXr+p5Ja/C9s1GSYviPTJYzB+DVxWiQ==",
         "dependencies": {
-          "Syncfusion.Licensing": "35.2.12",
-          "Syncfusion.Shared.WPF": "35.2.12",
-          "Syncfusion.Telemetry": "35.2.12"
+          "Syncfusion.Licensing": "36.1.30",
+          "Syncfusion.Shared.WPF": "36.1.30",
+          "Syncfusion.Telemetry": "36.1.30"
         }
       },
       "Syncfusion.SfGauge.WPF": {
         "type": "Transitive",
-        "resolved": "35.2.12",
-        "contentHash": "IFSCEMDKIQwFebXtbImTs4uXzXZn/SkjBARLLqiInAPy3k/qRV51niC46Jn5XnuDQtN4YJOvIRLzRDjwukDCTA==",
+        "resolved": "36.1.30",
+        "contentHash": "M6Mrl9Kmt4iuBAae0R5nnCGH/OqrqW3bQ+sG/MEkMdYEwGgytEDydhaxm3ZxCStGUEQdBzGPOGHeQEgBib1q4Q==",
         "dependencies": {
-          "Syncfusion.Licensing": "35.2.12",
-          "Syncfusion.Shared.WPF": "35.2.12",
-          "Syncfusion.Telemetry": "35.2.12"
+          "Syncfusion.Licensing": "36.1.30",
+          "Syncfusion.Shared.WPF": "36.1.30",
+          "Syncfusion.Telemetry": "36.1.30"
         }
       },
       "Syncfusion.SfGrid.WPF": {
         "type": "Transitive",
-        "resolved": "35.2.12",
-        "contentHash": "1V1ClUd3bzjOXSvgg43SXUBIW9AUS/X1mKUnlnBxGNRbqazHiK4hlNrhqKG1lwL47K630j10SCrmlhhfzNDhNA==",
+        "resolved": "36.1.30",
+        "contentHash": "XWMOcl5X+5GRgrcrV04uYX023JqTbb0RLhawhlAWfpg4/7jdKliqb3TpWGGswRNLf5SkymQEXLL0LqRUATbqMA==",
         "dependencies": {
-          "Syncfusion.Data.WPF": "35.2.12",
-          "Syncfusion.Licensing": "35.2.12",
-          "Syncfusion.Shared.WPF": "35.2.12",
-          "Syncfusion.Telemetry": "35.2.12"
+          "Syncfusion.Data.WPF": "36.1.30",
+          "Syncfusion.Licensing": "36.1.30",
+          "Syncfusion.Shared.WPF": "36.1.30",
+          "Syncfusion.Telemetry": "36.1.30"
         }
       },
       "Syncfusion.SfGridCommon.WPF": {
         "type": "Transitive",
-        "resolved": "35.2.12",
-        "contentHash": "0jOwRPqMORP3FNzXNmjHisEbwE1AHYybM4bwgPe3M1LmljCQtJLZEtFEQW7rgov7apwLwfIG6c7g43TKbD/a7Q==",
+        "resolved": "36.1.30",
+        "contentHash": "XN8KqBBpymdYoDOtkmXQSmcuXxhxObLwwm6aBqqmeNnie/BU9DRqnzT8LlolsMxhopZlbrr3DnC4bHa2mPfsIw==",
         "dependencies": {
-          "Syncfusion.Licensing": "35.2.12"
+          "Syncfusion.Licensing": "36.1.30"
         }
       },
       "Syncfusion.SfHeatMap.WPF": {
         "type": "Transitive",
-        "resolved": "35.2.12",
-        "contentHash": "SioiMj3dLFf1mzBA8GfJQGjPdDSVFZrvhBGiFG5GHh35tvpd/2Z+GFAsT4ApzLN1DZFsQ+ygXacrUjazrkvtbw==",
+        "resolved": "36.1.30",
+        "contentHash": "BG5/cBmql9zZnclIRqx1D7xTug5S2EsS13+eCJRBiX6LUimg87odAvYH99MRdCd6gwhDnINyBD4z28q0Al0T8w==",
         "dependencies": {
-          "Syncfusion.Licensing": "35.2.12",
-          "Syncfusion.Telemetry": "35.2.12"
+          "Syncfusion.Licensing": "36.1.30",
+          "Syncfusion.Telemetry": "36.1.30"
         }
       },
       "Syncfusion.SfImageEditor.WPF": {
         "type": "Transitive",
-        "resolved": "35.2.12",
-        "contentHash": "g7DmUX6ld7qIzF4hEyqN4pbjqzkqD1PiarzRyzBeBXS8aJw48IXf6d7tJapdGYvjBw5YIb3QOMQ9cvuypfE0IQ==",
+        "resolved": "36.1.30",
+        "contentHash": "ah+FPAKpnNY99mQl0Qyame9Tg4Erzvp93FX3B9DErxSVc0QDqd/1eKiWJEzCoOjJL3DedJwnJ4Ts2OqXdMb4jA==",
         "dependencies": {
-          "Syncfusion.Shared.WPF": "35.2.12",
-          "Syncfusion.Telemetry": "35.2.12",
-          "Syncfusion.Tools.WPF": "35.2.12"
+          "Syncfusion.Shared.WPF": "36.1.30",
+          "Syncfusion.Telemetry": "36.1.30",
+          "Syncfusion.Tools.WPF": "36.1.30"
         }
       },
       "Syncfusion.SfInput.WPF": {
         "type": "Transitive",
-        "resolved": "35.2.12",
-        "contentHash": "a4t0G6JeXw2CIFPYOk9Lu5xu2b4KpXtNmKzEuXBDKmkKtnXtMcoFkilLrNQ0wWDFIozioOwYpOfejwTi6lVKhg==",
+        "resolved": "36.1.30",
+        "contentHash": "z4OyHCKxTijd11AKKu23+lUEUJeW5M5phBSJ9/Nwjv34Jwlm8N+p3EeM/LT0UDDYBse9SkB0OX6/HSlticAlZg==",
         "dependencies": {
-          "Syncfusion.Licensing": "35.2.12",
-          "Syncfusion.Shared.WPF": "35.2.12"
+          "Syncfusion.Licensing": "36.1.30",
+          "Syncfusion.Shared.WPF": "36.1.30"
         }
       },
       "Syncfusion.SfProgressBar.WPF": {
         "type": "Transitive",
-        "resolved": "35.2.12",
-        "contentHash": "3K9JfG0DqMRZr+lmhJ1+oJsffLc20jsopCi1veA9q80zaqSshV/QU1n5T+qlnSJpInDIK+mw1AlFruHXT32drA==",
+        "resolved": "36.1.30",
+        "contentHash": "erPB8gGJY3ZSiFdMOZ19xqg/HmbTix+NEowxACwTfU8iqiX/ocv8SSyFS6S5vsHQ2oaIilZIU8JxAp6lklGoOA==",
         "dependencies": {
-          "Syncfusion.Licensing": "35.2.12",
-          "Syncfusion.Shared.WPF": "35.2.12"
+          "Syncfusion.Licensing": "36.1.30",
+          "Syncfusion.Shared.WPF": "36.1.30"
         }
       },
       "Syncfusion.SfRadialMenu.WPF": {
         "type": "Transitive",
-        "resolved": "35.2.12",
-        "contentHash": "w3gJH507/FszA5C5Cyiqbu9R+opNRkaml9b3JHZRWefQHN3cOdrwCainDOS97BKhKiHbtQ+kRwHKj+qPjomTqg==",
+        "resolved": "36.1.30",
+        "contentHash": "Day0R9ixsmiSHEqGJafFKWB9t6/5eBQGThuqulYlWxeyJGl/rBPsCc1jV5kt4ZoH7ePWhtMRRburNf6fq0nGZA==",
         "dependencies": {
-          "Syncfusion.Licensing": "35.2.12"
+          "Syncfusion.Licensing": "36.1.30"
         }
       },
       "Syncfusion.SfRichTextBoxAdv.WPF": {
         "type": "Transitive",
-        "resolved": "35.2.12",
-        "contentHash": "xz+8TyZQQHIwmw9/98gPpQdpg3+MNGAHqc8LPOjdPACj2qVXlSxd7zxMOOxYFpwrE8/FnFj4LOtmV1L7A6c1Ew==",
+        "resolved": "36.1.30",
+        "contentHash": "EQ2mrDXauswhYEGwVdgP8NducHExr1KWE5Jwrt/BB5PEDv7+/LWRCfoPbVKWSCQue1dpV2sXTo7HFilAoZBJPg==",
         "dependencies": {
-          "Syncfusion.Compression.Base": "35.2.12",
-          "Syncfusion.DocIO.Wpf": "35.2.12",
-          "Syncfusion.Licensing": "35.2.12",
-          "Syncfusion.Markdown": "35.2.12",
-          "Syncfusion.OfficeChart.Base": "35.2.12",
-          "Syncfusion.Shared.WPF": "35.2.12",
-          "Syncfusion.Telemetry": "35.2.12"
+          "Syncfusion.Compression.Base": "36.1.30",
+          "Syncfusion.DocIO.Wpf": "36.1.30",
+          "Syncfusion.Licensing": "36.1.30",
+          "Syncfusion.Markdown": "36.1.30",
+          "Syncfusion.OfficeChart.Base": "36.1.30",
+          "Syncfusion.Shared.WPF": "36.1.30",
+          "Syncfusion.Telemetry": "36.1.30"
         }
       },
       "Syncfusion.SfRichTextRibbon.WPF": {
         "type": "Transitive",
-        "resolved": "35.2.12",
-        "contentHash": "lNJr7Vskg5deLACuovltT6bkStrQ3RrHeTB1zVTmjyBiQvB1G/swTc6Z3/lR/r08gwgp5vSHHWI1eb9pD+uGLQ==",
+        "resolved": "36.1.30",
+        "contentHash": "9wEKmGHGQkbACj556JVPpvMCb4MkCh+41Y0Iiq0HnEkew9ygp3sjBrNriGFUQMidxrgYHY238WJOnFHvYa31dg==",
         "dependencies": {
-          "Syncfusion.Compression.Base": "35.2.12",
-          "Syncfusion.DocIO.Wpf": "35.2.12",
-          "Syncfusion.Licensing": "35.2.12",
-          "Syncfusion.Markdown": "35.2.12",
-          "Syncfusion.OfficeChart.Base": "35.2.12",
-          "Syncfusion.SfRichTextBoxAdv.WPF": "35.2.12",
-          "Syncfusion.Shared.WPF": "35.2.12",
-          "Syncfusion.Telemetry": "35.2.12",
-          "Syncfusion.Tools.WPF": "35.2.12"
+          "Syncfusion.Compression.Base": "36.1.30",
+          "Syncfusion.DocIO.Wpf": "36.1.30",
+          "Syncfusion.Licensing": "36.1.30",
+          "Syncfusion.Markdown": "36.1.30",
+          "Syncfusion.OfficeChart.Base": "36.1.30",
+          "Syncfusion.SfRichTextBoxAdv.WPF": "36.1.30",
+          "Syncfusion.Shared.WPF": "36.1.30",
+          "Syncfusion.Telemetry": "36.1.30",
+          "Syncfusion.Tools.WPF": "36.1.30"
         }
       },
       "Syncfusion.SfSchedule.WPF": {
@@ -913,114 +830,114 @@
       },
       "Syncfusion.SfSkinManager.WPF": {
         "type": "Transitive",
-        "resolved": "35.2.12",
-        "contentHash": "nq02e49PLcrjbzYNxTKOis0X42Z/AKPs+Grx9zn1evcBQvlngh+VKviFQAItY1kxQD8o8a5SAkUEoKNlnthiLw==",
+        "resolved": "36.1.30",
+        "contentHash": "y0sz07CsGKfkygMd2FPpeZL6sUJSM29B93E5qQx99HnJD3TwnRcQo4v07kPSfq31RtiKpCFwWTFLGL7GYm+kzA==",
         "dependencies": {
-          "Syncfusion.Licensing": "35.2.12",
-          "Syncfusion.Telemetry": "35.2.12"
+          "Syncfusion.Licensing": "36.1.30",
+          "Syncfusion.Telemetry": "36.1.30"
         }
       },
       "Syncfusion.SfSmithChart.WPF": {
         "type": "Transitive",
-        "resolved": "35.2.12",
-        "contentHash": "9x70N2RCcmyMQ+/34nHmV8gSbHxMPdn9FW/5RkF/HuypVo1mufOdww4V4jUBoGRq7fptcXpLDPfiSbk9baqu/w==",
+        "resolved": "36.1.30",
+        "contentHash": "sVoJqUTPmmMLX4xK7+uTNl+5KOr7wdxm8cDFmEKRo2WOjb5BKi8Mk+3Jwrzz6V5zpCsXqJaRkahu2Mb/YxBX/w==",
         "dependencies": {
-          "Syncfusion.Licensing": "35.2.12",
-          "Syncfusion.Shared.WPF": "35.2.12",
-          "Syncfusion.Telemetry": "35.2.12"
+          "Syncfusion.Licensing": "36.1.30",
+          "Syncfusion.Shared.WPF": "36.1.30",
+          "Syncfusion.Telemetry": "36.1.30"
         }
       },
       "Syncfusion.SfSpreadsheet.WPF": {
         "type": "Transitive",
-        "resolved": "35.2.12",
-        "contentHash": "tjOhHNcpd5GFGlwMlfXU8Epa7rsele4ckVpZ2DZIVQrusfIht6YtNAEiFukXUjY7v+jT4iKLGu4VFhc06u0nrQ==",
+        "resolved": "36.1.30",
+        "contentHash": "EYuqpa08yFBYd3A/Q4MxNH/DVKkPuJjHdF2PnhFB6BahKIS608iFyDZ0eMET0Fm3tGpeTDK8QeaNLnmSt6XfZg==",
         "dependencies": {
-          "Syncfusion.Compression.Base": "35.2.12",
-          "Syncfusion.Licensing": "35.2.12",
-          "Syncfusion.SfCellGrid.WPF": "35.2.12",
-          "Syncfusion.SfGridCommon.WPF": "35.2.12",
-          "Syncfusion.Shared.WPF": "35.2.12",
-          "Syncfusion.Telemetry": "35.2.12",
-          "Syncfusion.Tools.WPF": "35.2.12",
-          "Syncfusion.XlsIO.Wpf": "35.2.12"
+          "Syncfusion.Compression.Base": "36.1.30",
+          "Syncfusion.Licensing": "36.1.30",
+          "Syncfusion.SfCellGrid.WPF": "36.1.30",
+          "Syncfusion.SfGridCommon.WPF": "36.1.30",
+          "Syncfusion.Shared.WPF": "36.1.30",
+          "Syncfusion.Telemetry": "36.1.30",
+          "Syncfusion.Tools.WPF": "36.1.30",
+          "Syncfusion.XlsIO.Wpf": "36.1.30"
         }
       },
       "Syncfusion.SfSunburstChart.WPF": {
         "type": "Transitive",
-        "resolved": "35.2.12",
-        "contentHash": "qZ8tvFtjmxazjoE3GGYkpFT0o/QWCk5MScvFbhHTHjsLvqWwgigSBeOR4dGTh02oWWvOEfCKumgrJzc0x5LAkQ==",
+        "resolved": "36.1.30",
+        "contentHash": "1peGryyt/PbUTjuqILVuBgGXFMwcQtAgU3/jCEf9yQwkD4Ry+q+3nT7RnIhqct1ESK0/VqzYMQnnaL92c6KVzQ==",
         "dependencies": {
-          "Syncfusion.Licensing": "35.2.12",
-          "Syncfusion.Shared.WPF": "35.2.12",
-          "Syncfusion.Telemetry": "35.2.12"
+          "Syncfusion.Licensing": "36.1.30",
+          "Syncfusion.Shared.WPF": "36.1.30",
+          "Syncfusion.Telemetry": "36.1.30"
         }
       },
       "Syncfusion.SfTreeMap.WPF": {
         "type": "Transitive",
-        "resolved": "35.2.12",
-        "contentHash": "v1xvyHwNy0oWebCL/b8bzPbpH8gSy8ihsh9I/JZ6vqya2Vv6i0sh/avfEi5Q+olv0of2kCSUAUge/MA+gDv5vg==",
+        "resolved": "36.1.30",
+        "contentHash": "LHuhAFlEvsw+EdCfLiEumg8FwzzwV+KGXMeFnX4jh+Hvwdp/s7NMCxiE948CWZEv4DICkJx1EcHZEgvXxZorgA==",
         "dependencies": {
-          "Syncfusion.Licensing": "35.2.12",
-          "Syncfusion.Shared.WPF": "35.2.12",
-          "Syncfusion.Telemetry": "35.2.12"
+          "Syncfusion.Licensing": "36.1.30",
+          "Syncfusion.Shared.WPF": "36.1.30",
+          "Syncfusion.Telemetry": "36.1.30"
         }
       },
       "Syncfusion.SfTreeNavigator.WPF": {
         "type": "Transitive",
-        "resolved": "35.2.12",
-        "contentHash": "XZwQO46yZTQdrIHsPEq2yTpV9hgxTP0H72RD9JtSAl0CO7Zfa4OZ9Et1tXXUJ3WQOFuzVBh+WhgWIMTPsHEYzw==",
+        "resolved": "36.1.30",
+        "contentHash": "uaIHXu3MBnA6Sj0tQK5HTjFsCta7wURb5z2HSCmgr7Jh0XidRDETsjo9ejXkVtfFlp2hONSxuI0zTY6jAJEeKQ==",
         "dependencies": {
-          "Syncfusion.Licensing": "35.2.12",
-          "Syncfusion.Shared.WPF": "35.2.12"
+          "Syncfusion.Licensing": "36.1.30",
+          "Syncfusion.Shared.WPF": "36.1.30"
         }
       },
       "Syncfusion.Shared.WPF": {
         "type": "Transitive",
-        "resolved": "35.2.12",
-        "contentHash": "ztR/WdzPvgCbvjMHdeHHmPralTcu1wizoaJzltwd0vLa29IsO6bo9i20yG2DtsaOzZApi/SkNpVGunMyWcT6RA==",
+        "resolved": "36.1.30",
+        "contentHash": "lmp/q69CiUlVtM1QszWts8PqgpIZ0LrOij4WVzfgxf0uS0HX9U2qR1cq9lUS3qOtYBhwep0KSLOKetBVWRrZHA==",
         "dependencies": {
-          "Syncfusion.Licensing": "35.2.12",
-          "Syncfusion.Telemetry": "35.2.12"
+          "Syncfusion.Licensing": "36.1.30",
+          "Syncfusion.Telemetry": "36.1.30"
         }
       },
       "Syncfusion.Telemetry": {
         "type": "Transitive",
-        "resolved": "35.2.12",
-        "contentHash": "X4XSGAy+cwYDC9pIPb2XApT1jre8FtLybSFHNljn2bTQyppqwVKzjQcTJQHhLbcdRtM2s+DAEuxZGUyUwEe8JQ=="
+        "resolved": "36.1.30",
+        "contentHash": "LXaRHQTHHGvf6XJfY8sNx6mmospSCqcJPZ5GwzI3PD3RiY+o5x3qV1Tda0PKt2FOZ4+SL/xNxk6LWriBcFJo2g=="
       },
       "Syncfusion.Tools.WPF": {
         "type": "Transitive",
-        "resolved": "35.2.12",
-        "contentHash": "9GRAA7ZSdnZDyLophLmqTiO6y5SpatTgArN53vWPNIriPh1XNoyG2tV5D8SadsOzAL36N9DPx3J8jtN3LHN87Q==",
+        "resolved": "36.1.30",
+        "contentHash": "J9X9uZ1eUxVK++Gapw7hfMwr3YCNt8MUZyyyI3ahKhniB7znAHbE2fKLOvldioC/anrohFhZeWng2/xDRZrP6w==",
         "dependencies": {
-          "Syncfusion.Licensing": "35.2.12",
-          "Syncfusion.Shared.WPF": "35.2.12",
-          "Syncfusion.Telemetry": "35.2.12"
+          "Syncfusion.Licensing": "36.1.30",
+          "Syncfusion.Shared.WPF": "36.1.30",
+          "Syncfusion.Telemetry": "36.1.30"
         }
       },
       "Syncfusion.XlsIO.Wpf": {
         "type": "Transitive",
-        "resolved": "35.2.12",
-        "contentHash": "aHteoE2FFmN/tizITox5sfjyicRQcrhUzgLG3oMwRd5UtBqCdSgS08tjHrQw2RIJR0lRIxyTG3ozljos2eY/fA==",
+        "resolved": "36.1.30",
+        "contentHash": "yDLkwR6ZkhpbPbqRqC6mowVKxSKQ+SY/9KInLL38BcsIJ93lAlLy0LAOqRm11IZvJj4e8f4VAB+T7AzrSwDPaQ==",
         "dependencies": {
-          "Syncfusion.Compression.Base": "35.2.12",
-          "Syncfusion.Licensing": "35.2.12",
-          "Syncfusion.Markdown": "35.2.12",
-          "Syncfusion.Telemetry": "35.2.12"
+          "Syncfusion.Compression.Base": "36.1.30",
+          "Syncfusion.Licensing": "36.1.30",
+          "Syncfusion.Markdown": "36.1.30",
+          "Syncfusion.Telemetry": "36.1.30"
         }
       },
       "System.DirectoryServices.AccountManagement": {
         "type": "Transitive",
-        "resolved": "10.0.16",
-        "contentHash": "7sjpk1G/SUbRMZ728rrS96cp4NMzB12ZlfnZqJ1xpWJLO9H6RJYX9g4248CWRszRgZBO+rp6KrsvGSJzcnSFFQ==",
+        "resolved": "11.0.1",
+        "contentHash": "9avf//mzA7fanDQQfqPK8MLZo0jYc3gtRzzkxGK3gUCxCI94qXDq7E7I5dpGTJPKs+aWKcKFc2YH3LG1e0yxmw==",
         "dependencies": {
-          "System.DirectoryServices.Protocols": "10.0.16"
+          "System.DirectoryServices.Protocols": "11.0.1"
         }
       },
       "System.DirectoryServices.Protocols": {
         "type": "Transitive",
-        "resolved": "10.0.16",
-        "contentHash": "W/0fvj3BmSsMCFvh/0nCxqDqNP95Kj1QBlRdBg1nncUziFM5RLCFqoMKMc7ETKhPTdyq82LleXWSI1nwusDztA=="
+        "resolved": "11.0.1",
+        "contentHash": "9kGZcki5Jkq0khf+nyVhEWOZCfxzHpdieCTu2GJ+C2Mh39od0Zfe+VRU3CiwCJiA8r2EI/cD+jPPf2DN6C+Yfw=="
       },
       "System.IO.Hashing": {
         "type": "Transitive",
@@ -1034,8 +951,8 @@
       },
       "System.Speech": {
         "type": "Transitive",
-        "resolved": "10.0.16",
-        "contentHash": "QbTte2DjebKrpVEOA68Z5KkiQcfXCYi7trC5SAzsVduRQt8f92TblzsyOYP7/0vx23vg7+RoXG5dhmEaS9xu5w=="
+        "resolved": "11.0.1",
+        "contentHash": "kzaJI1ujTh0mSShffSUTmVn0CzgLIbEVMaejorRRckfvSU0eOfHKifs3L/M2HhrUDJuiVky50eT//pOiibP5tg=="
       },
       "Validation": {
         "type": "Transitive",
@@ -1053,9 +970,7 @@
       "whipstaff.core": {
         "type": "Project",
         "dependencies": {
-          "Microsoft.Extensions.DependencyInjection.Abstractions": "[10.0.16, )",
-          "Microsoft.Extensions.Logging.Abstractions": "[10.0.16, )",
-          "Microsoft.Extensions.Options.ConfigurationExtensions": "[10.0.16, )",
+          "Microsoft.Extensions.Options.ConfigurationExtensions": "[11.0.1, )",
           "Whipstaff.Runtime": "[1.0.0, )"
         }
       },
@@ -1067,10 +982,7 @@
         }
       },
       "whipstaff.runtime": {
-        "type": "Project",
-        "dependencies": {
-          "Microsoft.Extensions.Logging.Abstractions": "[10.0.16, )"
-        }
+        "type": "Project"
       },
       "whipstaff.rx": {
         "type": "Project",
@@ -1084,10 +996,9 @@
       "whipstaff.windows": {
         "type": "Project",
         "dependencies": {
-          "Microsoft.Extensions.Logging.Abstractions": "[10.0.16, )",
-          "System.DirectoryServices.AccountManagement": "[10.0.16, )",
+          "System.DirectoryServices.AccountManagement": "[11.0.1, )",
           "System.Reactive": "[7.0.0, )",
-          "System.Speech": "[10.0.16, )"
+          "System.Speech": "[11.0.1, )"
         }
       },
       "whipstaff.wpf": {
@@ -1107,8 +1018,8 @@
       "whipstaff.wpf.aspnetcore.webview": {
         "type": "Project",
         "dependencies": {
-          "Microsoft.AspNetCore.Components.WebView.Wpf": "[10.0.130, )",
-          "Microsoft.Extensions.Validation": "[10.0.16, )",
+          "Microsoft.AspNetCore.Components.WebView.Wpf": "[11.0.20, )",
+          "Microsoft.Extensions.Validation": "[11.0.1, )",
           "Whipstaff.Wpf.WebView2": "[1.0.0, )"
         }
       },
@@ -1150,14 +1061,14 @@
       "whipstaff.wpf.syncfusion.data": {
         "type": "Project",
         "dependencies": {
-          "Syncfusion.Data.WPF": "[35.2.12, )",
+          "Syncfusion.Data.WPF": "[36.1.30, )",
           "Whipstaff.Wpf.Syncfusion.Shared": "[1.0.0, )"
         }
       },
       "whipstaff.wpf.syncfusion.docio": {
         "type": "Project",
         "dependencies": {
-          "Syncfusion.DocIO.Wpf": "[35.2.12, )",
+          "Syncfusion.DocIO.Wpf": "[36.1.30, )",
           "Whipstaff.Wpf.Syncfusion.Shared": "[1.0.0, )"
         }
       },
@@ -1171,49 +1082,49 @@
       "whipstaff.wpf.syncfusion.pdf": {
         "type": "Project",
         "dependencies": {
-          "Syncfusion.Pdf.Wpf": "[35.2.12, )",
+          "Syncfusion.Pdf.Wpf": "[36.1.30, )",
           "Whipstaff.Wpf.Syncfusion.Shared": "[1.0.0, )"
         }
       },
       "whipstaff.wpf.syncfusion.pdfviewer": {
         "type": "Project",
         "dependencies": {
-          "Syncfusion.PdfViewer.WPF": "[35.2.12, )",
+          "Syncfusion.PdfViewer.WPF": "[36.1.30, )",
           "Whipstaff.Wpf.Syncfusion.Shared": "[1.0.0, )"
         }
       },
       "whipstaff.wpf.syncfusion.presentation": {
         "type": "Project",
         "dependencies": {
-          "Syncfusion.Presentation.Wpf": "[35.2.12, )",
+          "Syncfusion.Presentation.Wpf": "[36.1.30, )",
           "Whipstaff.Wpf.Syncfusion.Shared": "[1.0.0, )"
         }
       },
       "whipstaff.wpf.syncfusion.sfaccordion": {
         "type": "Project",
         "dependencies": {
-          "Syncfusion.SfAccordion.WPF": "[35.2.12, )",
+          "Syncfusion.SfAccordion.WPF": "[36.1.30, )",
           "Whipstaff.Wpf.Syncfusion.Shared": "[1.0.0, )"
         }
       },
       "whipstaff.wpf.syncfusion.sfbarcode": {
         "type": "Project",
         "dependencies": {
-          "Syncfusion.SfBarcode.WPF": "[35.2.12, )",
+          "Syncfusion.SfBarcode.WPF": "[36.1.30, )",
           "Whipstaff.Wpf": "[1.0.0, )"
         }
       },
       "whipstaff.wpf.syncfusion.sfbulletgraph": {
         "type": "Project",
         "dependencies": {
-          "Syncfusion.SfBulletGraph.WPF": "[35.2.12, )",
+          "Syncfusion.SfBulletGraph.WPF": "[36.1.30, )",
           "Whipstaff.Wpf.Syncfusion.Shared": "[1.0.0, )"
         }
       },
       "whipstaff.wpf.syncfusion.sfbusyindicator": {
         "type": "Project",
         "dependencies": {
-          "Syncfusion.SfBusyIndicator.WPF": "[35.2.12, )",
+          "Syncfusion.SfBusyIndicator.WPF": "[36.1.30, )",
           "Whipstaff.Wpf": "[1.0.0, )"
         }
       },
@@ -1229,28 +1140,28 @@
       "whipstaff.wpf.syncfusion.sfchart": {
         "type": "Project",
         "dependencies": {
-          "Syncfusion.SfChart.WPF": "[35.2.12, )",
+          "Syncfusion.SfChart.WPF": "[36.1.30, )",
           "Whipstaff.Wpf": "[1.0.0, )"
         }
       },
       "whipstaff.wpf.syncfusion.sfdiagram": {
         "type": "Project",
         "dependencies": {
-          "Syncfusion.SfDiagram.WPF": "[35.2.12, )",
+          "Syncfusion.SfDiagram.WPF": "[36.1.30, )",
           "Whipstaff.Wpf.Syncfusion.Shared": "[1.0.0, )"
         }
       },
       "whipstaff.wpf.syncfusion.sfgauge": {
         "type": "Project",
         "dependencies": {
-          "Syncfusion.SfGauge.WPF": "[35.2.12, )",
+          "Syncfusion.SfGauge.WPF": "[36.1.30, )",
           "Whipstaff.Wpf.Syncfusion.Shared": "[1.0.0, )"
         }
       },
       "whipstaff.wpf.syncfusion.sfgrid": {
         "type": "Project",
         "dependencies": {
-          "Syncfusion.SfGrid.WPF": "[35.2.12, )",
+          "Syncfusion.SfGrid.WPF": "[36.1.30, )",
           "Whipstaff.Wpf.Syncfusion.Data": "[1.0.0, )",
           "Whipstaff.Wpf.Syncfusion.Shared": "[1.0.0, )"
         }
@@ -1265,49 +1176,49 @@
       "whipstaff.wpf.syncfusion.sfheatmap": {
         "type": "Project",
         "dependencies": {
-          "Syncfusion.SfHeatMap.WPF": "[35.2.12, )",
+          "Syncfusion.SfHeatMap.WPF": "[36.1.30, )",
           "Whipstaff.Wpf.Syncfusion.Shared": "[1.0.0, )"
         }
       },
       "whipstaff.wpf.syncfusion.sfimageeditor": {
         "type": "Project",
         "dependencies": {
-          "Syncfusion.SfImageEditor.WPF": "[35.2.12, )",
+          "Syncfusion.SfImageEditor.WPF": "[36.1.30, )",
           "Whipstaff.Wpf.Syncfusion.Shared": "[1.0.0, )"
         }
       },
       "whipstaff.wpf.syncfusion.sfinput": {
         "type": "Project",
         "dependencies": {
-          "Syncfusion.SfInput.WPF": "[35.2.12, )",
+          "Syncfusion.SfInput.WPF": "[36.1.30, )",
           "Whipstaff.Wpf.Syncfusion.Shared": "[1.0.0, )"
         }
       },
       "whipstaff.wpf.syncfusion.sfprogressbar": {
         "type": "Project",
         "dependencies": {
-          "Syncfusion.SfProgressBar.WPF": "[35.2.12, )",
+          "Syncfusion.SfProgressBar.WPF": "[36.1.30, )",
           "Whipstaff.Wpf.Syncfusion.Shared": "[1.0.0, )"
         }
       },
       "whipstaff.wpf.syncfusion.sfradialmenu": {
         "type": "Project",
         "dependencies": {
-          "Syncfusion.SfRadialMenu.WPF": "[35.2.12, )",
+          "Syncfusion.SfRadialMenu.WPF": "[36.1.30, )",
           "Whipstaff.Wpf": "[1.0.0, )"
         }
       },
       "whipstaff.wpf.syncfusion.sfrichtextboxadv": {
         "type": "Project",
         "dependencies": {
-          "Syncfusion.SfRichTextBoxAdv.WPF": "[35.2.12, )",
+          "Syncfusion.SfRichTextBoxAdv.WPF": "[36.1.30, )",
           "Whipstaff.Wpf.Syncfusion.Shared": "[1.0.0, )"
         }
       },
       "whipstaff.wpf.syncfusion.sfrichtextribbon": {
         "type": "Project",
         "dependencies": {
-          "Syncfusion.SfRichTextRibbon.WPF": "[35.2.12, )",
+          "Syncfusion.SfRichTextRibbon.WPF": "[36.1.30, )",
           "Whipstaff.Wpf.Syncfusion.Shared": "[1.0.0, )"
         }
       },
@@ -1322,21 +1233,21 @@
       "whipstaff.wpf.syncfusion.sfskinmanager": {
         "type": "Project",
         "dependencies": {
-          "Syncfusion.SfSkinManager.WPF": "[35.2.12, )",
+          "Syncfusion.SfSkinManager.WPF": "[36.1.30, )",
           "Whipstaff.Wpf.Syncfusion.Shared": "[1.0.0, )"
         }
       },
       "whipstaff.wpf.syncfusion.sfsmithchart": {
         "type": "Project",
         "dependencies": {
-          "Syncfusion.SfSmithChart.WPF": "[35.2.12, )",
+          "Syncfusion.SfSmithChart.WPF": "[36.1.30, )",
           "Whipstaff.Wpf.Syncfusion.Shared": "[1.0.0, )"
         }
       },
       "whipstaff.wpf.syncfusion.sfspreadsheet": {
         "type": "Project",
         "dependencies": {
-          "Syncfusion.SfSpreadsheet.WPF": "[35.2.12, )",
+          "Syncfusion.SfSpreadsheet.WPF": "[36.1.30, )",
           "Whipstaff.Wpf.Syncfusion.GridCommon": "[1.0.0, )",
           "Whipstaff.Wpf.Syncfusion.SfCellGrid": "[1.0.0, )",
           "Whipstaff.Wpf.Syncfusion.Shared": "[1.0.0, )",
@@ -1347,42 +1258,42 @@
       "whipstaff.wpf.syncfusion.sfsunburstchart": {
         "type": "Project",
         "dependencies": {
-          "Syncfusion.SfSunburstChart.WPF": "[35.2.12, )",
+          "Syncfusion.SfSunburstChart.WPF": "[36.1.30, )",
           "Whipstaff.Wpf.Syncfusion.Shared": "[1.0.0, )"
         }
       },
       "whipstaff.wpf.syncfusion.sftreemap": {
         "type": "Project",
         "dependencies": {
-          "Syncfusion.SfTreeMap.WPF": "[35.2.12, )",
+          "Syncfusion.SfTreeMap.WPF": "[36.1.30, )",
           "Whipstaff.Wpf.Syncfusion.Shared": "[1.0.0, )"
         }
       },
       "whipstaff.wpf.syncfusion.sftreenavigator": {
         "type": "Project",
         "dependencies": {
-          "Syncfusion.SfTreeNavigator.WPF": "[35.2.12, )",
+          "Syncfusion.SfTreeNavigator.WPF": "[36.1.30, )",
           "Whipstaff.Wpf.Syncfusion.Shared": "[1.0.0, )"
         }
       },
       "whipstaff.wpf.syncfusion.shared": {
         "type": "Project",
         "dependencies": {
-          "Syncfusion.Shared.WPF": "[35.2.12, )",
+          "Syncfusion.Shared.WPF": "[36.1.30, )",
           "Whipstaff.Wpf": "[1.0.0, )"
         }
       },
       "whipstaff.wpf.syncfusion.tools": {
         "type": "Project",
         "dependencies": {
-          "Syncfusion.Tools.WPF": "[35.2.12, )",
+          "Syncfusion.Tools.WPF": "[36.1.30, )",
           "Whipstaff.Wpf.Syncfusion.Shared": "[1.0.0, )"
         }
       },
       "whipstaff.wpf.syncfusion.xlsio": {
         "type": "Project",
         "dependencies": {
-          "Syncfusion.XlsIO.Wpf": "[35.2.12, )",
+          "Syncfusion.XlsIO.Wpf": "[36.1.30, )",
           "Whipstaff.Wpf.Syncfusion.Shared": "[1.0.0, )"
         }
       },
