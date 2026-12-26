@@ -1,7 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFramework>net10.0-windows10.0.19041</TargetFramework>
+    <TargetFramework>net11.0-windows10.0.19041</TargetFramework>
     <Nullable>enable</Nullable>
     <RuntimeIdentifiers>win-x64;win-x86;win-arm64</RuntimeIdentifiers>
     <PackageDescription>Re-usable logic for working with WinUI.</PackageDescription>
@@ -16,7 +16,6 @@
 
   <ItemGroup>
     <PackageReference Include="Microsoft.AspNetCore.Components.Web" Version="11.0.1" ReferenceOutputAssembly="true" />
-    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="11.0.1" />
     <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4443.33" />
     <PackageReference Include="ReactiveUI.WinUI" Version="28.1.0" />
     <PackageReference Include="ReactiveUI.Primitives.ObservableEvents" Version="11.2.0" PrivateAssets="all" />

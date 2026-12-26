@@ -2,6 +2,7 @@
 // This file is licensed to you under the MIT license.
 // See the LICENSE file in the project root for full license information.
 
+using System;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Routing;
 using Microsoft.AspNetCore.Routing.Constraints;
@@ -36,7 +37,7 @@ namespace Whipstaff.AspNetCore.Features.ApplicationStartup
             if (namePrefix != null)
             {
                 namePrefix = namePrefix.Trim();
-                if (!namePrefix.EndsWith('-'))
+                if (!namePrefix.EndsWith('-', StringComparison.Ordinal))
                 {
                     namePrefix += '-';
                 }

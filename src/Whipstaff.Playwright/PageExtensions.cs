@@ -161,7 +161,7 @@ namespace Whipstaff.Playwright
             foreach (var imgTag in imgTags)
             {
                 var altText = await imgTag.GetAttributeAsync("alt");
-                if (string.IsNullOrWhiteSpace(altText) || !altText.EndsWith('.'))
+                if (string.IsNullOrWhiteSpace(altText) || !altText.EndsWith('.', StringComparison.Ordinal))
                 {
                     yield return imgTag;
                 }
