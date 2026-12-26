@@ -46,9 +46,9 @@
       },
       "Syncfusion.Maui.Toolkit": {
         "type": "Direct",
-        "requested": "[1.0.12, )",
-        "resolved": "1.0.12",
-        "contentHash": "xfLxyQnoZ2g+OI7vweNzjPgG3/lhjDxQgYx5BQqEdy6VtLmnhispwFxGN530RZ73O/F9nRxtbqJRXEK2wMqpMw=="
+        "requested": "[1.0.13, )",
+        "resolved": "1.0.13",
+        "contentHash": "fdaFONV+trgUuTAQBjFPZMNGj3a40aY6XQqOHQmjmLU65xzJp5JJDzMgmcIhgeQKWp+P4/JIUx/VsPCniyGCIQ=="
       },
       "TestableIO.System.IO.Abstractions.Analyzers": {
         "type": "Direct",
