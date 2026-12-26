@@ -117,9 +117,9 @@
       },
       "Rocks": {
         "type": "Direct",
-        "requested": "[10.2.0, )",
-        "resolved": "10.2.0",
-        "contentHash": "6Y8cg+68a4W1YP85u/QlBiZ2KBEpj98DlIw3BL3BBUoLShfASaKEg/R5kwOsAYCrJbSTggT1uXXbt1yF448S3g=="
+        "requested": "[11.0.1, )",
+        "resolved": "11.0.1",
+        "contentHash": "6bGUy2zV76Q/vTwtJf3qUTA4hwhzZGDGXlzmleokIzlJZtfoht0cDfOQxBfc7vrPD8fbTXW+0+1fs0FN1WR7Cw=="
       },
       "TestableIO.System.IO.Abstractions.Analyzers": {
         "type": "Direct",
