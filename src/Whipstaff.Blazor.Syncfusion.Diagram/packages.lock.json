@@ -46,15 +46,15 @@
       },
       "Syncfusion.Blazor.Diagram": {
         "type": "Direct",
-        "requested": "[35.2.12, )",
-        "resolved": "35.2.12",
-        "contentHash": "lIhNhQISligbdnEUcmBaxXHtg2WuA7AuA9uLvgAVKYB/AcUD/No7c96XmBEUxbae0dw5zKGrZOfAqrtJe9i3Yg==",
+        "requested": "[36.1.30, )",
+        "resolved": "36.1.30",
+        "contentHash": "pXWIC8AnyqbywEL/n6S89M36YISNvxHAGhMVTxnwpFN6LEJrh76aUjaH5CXNUylj8Rbp3HoGvepPv/FSC8ZD4A==",
         "dependencies": {
-          "Syncfusion.Blazor.Core": "35.2.12",
-          "Syncfusion.Blazor.Data": "35.2.12",
-          "Syncfusion.Blazor.Navigations": "35.2.12",
-          "Syncfusion.Blazor.Popups": "35.2.12",
-          "Syncfusion.Telemetry": "35.2.12"
+          "Syncfusion.Blazor.Core": "36.1.30",
+          "Syncfusion.Blazor.Data": "36.1.30",
+          "Syncfusion.Blazor.Navigations": "36.1.30",
+          "Syncfusion.Blazor.Popups": "36.1.30",
+          "Syncfusion.Telemetry": "36.1.30"
         }
       },
       "TestableIO.System.IO.Abstractions.Analyzers": {
@@ -364,126 +364,126 @@
       },
       "Syncfusion.Blazor.Buttons": {
         "type": "Transitive",
-        "resolved": "35.2.12",
-        "contentHash": "Rqcbh/P1LxV91fi2sWiK8eL2nkOYiIfucoalwzPDu86v/tvtb9jseNpbRS45aSY2WAQkzoFMBwJ+Q+yUSRMgpA==",
+        "resolved": "36.1.30",
+        "contentHash": "k6NpByofsEjlDyNCBdj8x844AX7T6wlBgTONu3ASRCSKM1p2WhBEQaMZlDz6KUJ39/jQ5uGJFUTBVpVn3bmhhg==",
         "dependencies": {
-          "Syncfusion.Blazor.Core": "35.2.12"
+          "Syncfusion.Blazor.Core": "36.1.30"
         }
       },
       "Syncfusion.Blazor.Core": {
         "type": "Transitive",
-        "resolved": "35.2.12",
-        "contentHash": "vSIQq8uOnJDZrVeuNbpIrJwfWPYdTFbqpnQ2dUhq9Z0WcK7erEMIOOlT4HWp7Ir3920CAXzZQneOsQJbY4gtyg==",
+        "resolved": "36.1.30",
+        "contentHash": "qQOYUugqYTe12gZUk5SA4KoRYdwn8KMETOX13CnJY7A5ZbP8c8jrJCEtkm2ovr4jgdf3Tu2RzYIzXlp5IX2IRA==",
         "dependencies": {
           "Microsoft.AspNetCore.Components.Web": "11.0.0",
-          "Syncfusion.Licensing": "35.2.12"
+          "Syncfusion.Licensing": "36.1.30"
         }
       },
       "Syncfusion.Blazor.Data": {
         "type": "Transitive",
-        "resolved": "35.2.12",
-        "contentHash": "PvxojRmH1wiCr2kHb1mjIo7o8hZqHuL2AGp3mtv6Un1/dickLZyyGiyQ7+WgLlqZgxtF1a6TViuQAxadn09z0g==",
+        "resolved": "36.1.30",
+        "contentHash": "Gb18fGxBq74PIGuyuRRDim725HP72hIzsJ7mgU3xE/M6TKcca45nxCsCCytxcQ2i6UMHhi9Wqq8Rqayrd+JZOA==",
         "dependencies": {
-          "Syncfusion.Blazor.Core": "35.2.12"
+          "Syncfusion.Blazor.Core": "36.1.30"
         }
       },
       "Syncfusion.Blazor.DropDowns": {
         "type": "Transitive",
-        "resolved": "35.2.12",
-        "contentHash": "5YPtFadN09wcEwMeWkxgHzGH0imzVeb9LAM/ulV8vC1+gyDnj7KFD9wrqK2lq3XQ7akK69nCi5keWdcxp6B7Rg==",
+        "resolved": "36.1.30",
+        "contentHash": "5QMYEmb6V1dKbK07j9L6X7/yZHUJkPDjUoV8UkZyQ4sgDYNwMMEwURmYmMXfc67dcdLvZrd5rTecbqft8CKSng==",
         "dependencies": {
-          "Syncfusion.Blazor.Buttons": "35.2.12",
-          "Syncfusion.Blazor.Core": "35.2.12",
-          "Syncfusion.Blazor.Data": "35.2.12",
-          "Syncfusion.Blazor.Inputs": "35.2.12",
-          "Syncfusion.Blazor.Notifications": "35.2.12",
-          "Syncfusion.Blazor.Spinner": "35.2.12"
+          "Syncfusion.Blazor.Buttons": "36.1.30",
+          "Syncfusion.Blazor.Core": "36.1.30",
+          "Syncfusion.Blazor.Data": "36.1.30",
+          "Syncfusion.Blazor.Inputs": "36.1.30",
+          "Syncfusion.Blazor.Notifications": "36.1.30",
+          "Syncfusion.Blazor.Spinner": "36.1.30"
         }
       },
       "Syncfusion.Blazor.Inputs": {
         "type": "Transitive",
-        "resolved": "35.2.12",
-        "contentHash": "0aAKFfLURt3m2tYG5CRMd/jbbJPDYPpS6GCL0deKwGekxii364l9FO+pokSHt0FRjc81zNFicXBLh1t+fGo+VA==",
+        "resolved": "36.1.30",
+        "contentHash": "hsK4jzfttmgs0te4gPFmG36ZTkumL0boshrCPCoF01bhUFRWiz4B1nqIhrOMrER/BR6/Bt/3k7y26iXAfeKF+g==",
         "dependencies": {
-          "Syncfusion.Blazor.Buttons": "35.2.12",
-          "Syncfusion.Blazor.Core": "35.2.12",
-          "Syncfusion.Blazor.Data": "35.2.12",
-          "Syncfusion.Blazor.Popups": "35.2.12",
-          "Syncfusion.Blazor.Spinner": "35.2.12",
-          "Syncfusion.Blazor.SplitButtons": "35.2.12"
+          "Syncfusion.Blazor.Buttons": "36.1.30",
+          "Syncfusion.Blazor.Core": "36.1.30",
+          "Syncfusion.Blazor.Data": "36.1.30",
+          "Syncfusion.Blazor.Popups": "36.1.30",
+          "Syncfusion.Blazor.Spinner": "36.1.30",
+          "Syncfusion.Blazor.SplitButtons": "36.1.30"
         }
       },
       "Syncfusion.Blazor.Lists": {
         "type": "Transitive",
-        "resolved": "35.2.12",
-        "contentHash": "6y0IwwN950+vgdCmw2GZlsleUnj9utywvtqXw/eMZAeOb78Dd54cxuH4pWiO9u7hrpyo2ds+iii1L1a+gNQkSg==",
+        "resolved": "36.1.30",
+        "contentHash": "2cfWiT0M9RVIRef7bsEdeMAnRw427BWtghg6m/8Mid4gRwNWWvJbW3ZDlV8neBU7vWWrf4myQJpuAem9kptGJQ==",
         "dependencies": {
-          "Syncfusion.Blazor.Buttons": "35.2.12",
-          "Syncfusion.Blazor.Core": "35.2.12",
-          "Syncfusion.Blazor.Data": "35.2.12"
+          "Syncfusion.Blazor.Buttons": "36.1.30",
+          "Syncfusion.Blazor.Core": "36.1.30",
+          "Syncfusion.Blazor.Data": "36.1.30"
         }
       },
       "Syncfusion.Blazor.Navigations": {
         "type": "Transitive",
-        "resolved": "35.2.12",
-        "contentHash": "B9P4EEAIHi2mTWEZDzq4xQ06qSx9hpAW0vARvyQvioD+3+bCpPWxqbKXU0erRv3rn7FRtRm+a4MH7xW1SU8kgQ==",
+        "resolved": "36.1.30",
+        "contentHash": "A2c5HrVNFF9vGKHV0QivRUNqiihphn27u0wdjkYdm0JKND7JwVfKmz4DhIuAR3H22V7qwjzKu62zL3uJ/xP31w==",
         "dependencies": {
-          "Syncfusion.Blazor.Buttons": "35.2.12",
-          "Syncfusion.Blazor.Core": "35.2.12",
-          "Syncfusion.Blazor.Data": "35.2.12",
-          "Syncfusion.Blazor.DropDowns": "35.2.12",
-          "Syncfusion.Blazor.Inputs": "35.2.12",
-          "Syncfusion.Blazor.Lists": "35.2.12",
-          "Syncfusion.Blazor.Popups": "35.2.12",
-          "Syncfusion.Blazor.Spinner": "35.2.12"
+          "Syncfusion.Blazor.Buttons": "36.1.30",
+          "Syncfusion.Blazor.Core": "36.1.30",
+          "Syncfusion.Blazor.Data": "36.1.30",
+          "Syncfusion.Blazor.DropDowns": "36.1.30",
+          "Syncfusion.Blazor.Inputs": "36.1.30",
+          "Syncfusion.Blazor.Lists": "36.1.30",
+          "Syncfusion.Blazor.Popups": "36.1.30",
+          "Syncfusion.Blazor.Spinner": "36.1.30"
         }
       },
       "Syncfusion.Blazor.Notifications": {
         "type": "Transitive",
-        "resolved": "35.2.12",
-        "contentHash": "KyJ7wLTS4raNjOBoGlR5TPT/s16oksEjp6GCMLRPIf7nv+KtqXm6hcKxTi2cH0sC41UkxDbcO6y/LMxWtYHaeA==",
+        "resolved": "36.1.30",
+        "contentHash": "cj++e04j83DxPw4bgUyWsLV7Tj9frCEekKwTXnOri39OQ0B+zF4h4IEoHBaGjMmNcPOJQgx0bpv7cWH7FVg98Q==",
         "dependencies": {
-          "Syncfusion.Blazor.Buttons": "35.2.12",
-          "Syncfusion.Blazor.Core": "35.2.12"
+          "Syncfusion.Blazor.Buttons": "36.1.30",
+          "Syncfusion.Blazor.Core": "36.1.30"
         }
       },
       "Syncfusion.Blazor.Popups": {
         "type": "Transitive",
-        "resolved": "35.2.12",
-        "contentHash": "4yOU6ZXTY68mlaqJVi6UI+ZTX88VFbWiJULFLO411BQqwaDKuxgjli8o7NwULiynPwbAVdSpnyRkisDavX9lhw==",
+        "resolved": "36.1.30",
+        "contentHash": "9H/CWgtYbrEaYDgj9F/o3L3hCzAZl8SHEQ4TIxT7FXYAiKh2jScar6TgytEJ0wITXSAlc32+NlkyiTEowUl/UA==",
         "dependencies": {
-          "Syncfusion.Blazor.Buttons": "35.2.12",
-          "Syncfusion.Blazor.Core": "35.2.12"
+          "Syncfusion.Blazor.Buttons": "36.1.30",
+          "Syncfusion.Blazor.Core": "36.1.30"
         }
       },
       "Syncfusion.Blazor.Spinner": {
         "type": "Transitive",
-        "resolved": "35.2.12",
-        "contentHash": "6ZjR1fl7bEYoCiAAMbsvaUxwQCKc+kx1W3Is6JoHIuO+wRQY/q7+156Pe1sXguFa4NGLmzSh8bh1RZpw7fiy9g==",
+        "resolved": "36.1.30",
+        "contentHash": "LumjyKyhyBFC6DAhxQr0e2FIqWdhlxQJNDn/Wi+Tw44rsnTuhm+NSgIg95/4h1u9EmU9bIuLH9cGtwk5YMv4Qw==",
         "dependencies": {
-          "Syncfusion.Blazor.Core": "35.2.12"
+          "Syncfusion.Blazor.Core": "36.1.30"
         }
       },
       "Syncfusion.Blazor.SplitButtons": {
         "type": "Transitive",
-        "resolved": "35.2.12",
-        "contentHash": "VApRzp6XVW1zCaWojWUzSsBxXoh5uKcktwKi0YfD4tn+fOH2Jq1Pl/fbAU6mMiz4/duwyTp6KYrL9tUiQ9wVag==",
+        "resolved": "36.1.30",
+        "contentHash": "+nCzedJZjoJHJRaXPTkRJtTxxQuLzf0w1YA1uT6VvwpUoKFljfFld3SBsAPthKqTZVW917JZtYBfWTJwZz6UAw==",
         "dependencies": {
-          "Syncfusion.Blazor.Buttons": "35.2.12",
-          "Syncfusion.Blazor.Core": "35.2.12",
-          "Syncfusion.Blazor.Popups": "35.2.12",
-          "Syncfusion.Blazor.Spinner": "35.2.12"
+          "Syncfusion.Blazor.Buttons": "36.1.30",
+          "Syncfusion.Blazor.Core": "36.1.30",
+          "Syncfusion.Blazor.Popups": "36.1.30",
+          "Syncfusion.Blazor.Spinner": "36.1.30"
         }
       },
       "Syncfusion.Licensing": {
         "type": "Transitive",
-        "resolved": "35.2.12",
-        "contentHash": "uVxFDMp88M67vDnRhIDxx//+7Nl7OKnx7BFhXMi5vDoTyJWh/OhRjd10KLky7b08Ne0n3Hlhk+AW9j74pgb+9g=="
+        "resolved": "36.1.30",
+        "contentHash": "3KsBSP2QQEgvIBX3QLI+Ue0AhefVzZ689DyL0ia3tcoiRaOt7Hz5hHGjcqM8eMpDHmXla0eq/q9ONnrCSNEx4A=="
       },
       "Syncfusion.Telemetry": {
         "type": "Transitive",
-        "resolved": "35.2.12",
-        "contentHash": "X4XSGAy+cwYDC9pIPb2XApT1jre8FtLybSFHNljn2bTQyppqwVKzjQcTJQHhLbcdRtM2s+DAEuxZGUyUwEe8JQ=="
+        "resolved": "36.1.30",
+        "contentHash": "LXaRHQTHHGvf6XJfY8sNx6mmospSCqcJPZ5GwzI3PD3RiY+o5x3qV1Tda0PKt2FOZ4+SL/xNxk6LWriBcFJo2g=="
       },
       "System.IO.Hashing": {
         "type": "Transitive",
@@ -515,28 +515,28 @@
       "whipstaff.blazor.syncfusion.buttons": {
         "type": "Project",
         "dependencies": {
-          "Syncfusion.Blazor.Buttons": "[35.2.12, )",
+          "Syncfusion.Blazor.Buttons": "[36.1.30, )",
           "Whipstaff.Blazor.Syncfusion.Core": "[1.0.0, )"
         }
       },
       "whipstaff.blazor.syncfusion.core": {
         "type": "Project",
         "dependencies": {
-          "Syncfusion.Blazor.Core": "[35.2.12, )",
+          "Syncfusion.Blazor.Core": "[36.1.30, )",
           "Whipstaff.Blazor": "[1.0.0, )"
         }
       },
       "whipstaff.blazor.syncfusion.data": {
         "type": "Project",
         "dependencies": {
-          "Syncfusion.Blazor.Data": "[35.2.12, )",
+          "Syncfusion.Blazor.Data": "[36.1.30, )",
           "Whipstaff.Blazor.Syncfusion.Core": "[1.0.0, )"
         }
       },
       "whipstaff.blazor.syncfusion.dropdowns": {
         "type": "Project",
         "dependencies": {
-          "Syncfusion.Blazor.DropDowns": "[35.2.12, )",
+          "Syncfusion.Blazor.DropDowns": "[36.1.30, )",
           "Whipstaff.Blazor.Syncfusion.Buttons": "[1.0.0, )",
           "Whipstaff.Blazor.Syncfusion.Core": "[1.0.0, )",
           "Whipstaff.Blazor.Syncfusion.Data": "[1.0.0, )",
@@ -548,7 +548,7 @@
       "whipstaff.blazor.syncfusion.inputs": {
         "type": "Project",
         "dependencies": {
-          "Syncfusion.Blazor.Inputs": "[35.2.12, )",
+          "Syncfusion.Blazor.Inputs": "[36.1.30, )",
           "Whipstaff.Blazor.Syncfusion.Buttons": "[1.0.0, )",
           "Whipstaff.Blazor.Syncfusion.Core": "[1.0.0, )",
           "Whipstaff.Blazor.Syncfusion.Data": "[1.0.0, )",
@@ -560,14 +560,14 @@
       "whipstaff.blazor.syncfusion.lists": {
         "type": "Project",
         "dependencies": {
-          "Syncfusion.Blazor.Lists": "[35.2.12, )",
+          "Syncfusion.Blazor.Lists": "[36.1.30, )",
           "Whipstaff.Blazor.Syncfusion.Core": "[1.0.0, )"
         }
       },
       "whipstaff.blazor.syncfusion.navigations": {
         "type": "Project",
         "dependencies": {
-          "Syncfusion.Blazor.Navigations": "[35.2.12, )",
+          "Syncfusion.Blazor.Navigations": "[36.1.30, )",
           "Whipstaff.Blazor.Syncfusion.Buttons": "[1.0.0, )",
           "Whipstaff.Blazor.Syncfusion.Core": "[1.0.0, )",
           "Whipstaff.Blazor.Syncfusion.Data": "[1.0.0, )",
@@ -581,7 +581,7 @@
       "whipstaff.blazor.syncfusion.notifications": {
         "type": "Project",
         "dependencies": {
-          "Syncfusion.Blazor.Notifications": "[35.2.12, )",
+          "Syncfusion.Blazor.Notifications": "[36.1.30, )",
           "Whipstaff.Blazor.Syncfusion.Buttons": "[1.0.0, )",
           "Whipstaff.Blazor.Syncfusion.Core": "[1.0.0, )"
         }
@@ -589,7 +589,7 @@
       "whipstaff.blazor.syncfusion.popups": {
         "type": "Project",
         "dependencies": {
-          "Syncfusion.Blazor.Popups": "[35.2.12, )",
+          "Syncfusion.Blazor.Popups": "[36.1.30, )",
           "Whipstaff.Blazor.Syncfusion.Buttons": "[1.0.0, )",
           "Whipstaff.Blazor.Syncfusion.Core": "[1.0.0, )"
         }
@@ -597,14 +597,14 @@
       "whipstaff.blazor.syncfusion.spinner": {
         "type": "Project",
         "dependencies": {
-          "Syncfusion.Blazor.Spinner": "[35.2.12, )",
+          "Syncfusion.Blazor.Spinner": "[36.1.30, )",
           "Whipstaff.Blazor.Syncfusion.Core": "[1.0.0, )"
         }
       },
       "whipstaff.blazor.syncfusion.splitbuttons": {
         "type": "Project",
         "dependencies": {
-          "Syncfusion.Blazor.SplitButtons": "[35.2.12, )",
+          "Syncfusion.Blazor.SplitButtons": "[36.1.30, )",
           "Whipstaff.Blazor.Syncfusion.Buttons": "[1.0.0, )",
           "Whipstaff.Blazor.Syncfusion.Core": "[1.0.0, )",
           "Whipstaff.Blazor.Syncfusion.Popups": "[1.0.0, )",
