@@ -6,6 +6,7 @@ using System;
 using System.IO;
 using System.IO.Abstractions;
 using System.Net.Http;
+using System.Threading.Channels;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.TestHost;
 using Microsoft.Playwright;
@@ -134,7 +135,8 @@ namespace Whipstaff.Mermaid.Playwright
         /// <returns>Diagram model.</returns>
         public async Task<GetDiagramResponseModel?> GetDiagramAsync(string markdown)
         {
-            markdown.ThrowIfNullOrWhitespace();
+            ArgumentException.ThrowIfNullOrWhiteSpace(markdown);
+
             var svg = await _page.EvaluateAsync<string>("(diagram) => window.renderMermaid(diagram)", markdown);
 
             const string mermaidElementSelector = "#mermaid-element svg";

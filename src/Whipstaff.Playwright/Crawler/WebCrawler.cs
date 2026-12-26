@@ -153,7 +153,7 @@ namespace Whipstaff.Playwright.Crawler
             IBrowser browser,
             CancellationToken cancellationToken)
         {
-            startUrl.ThrowIfNullOrWhitespace();
+            ArgumentException.ThrowIfNullOrWhiteSpace(startUrl);
             ArgumentNullException.ThrowIfNull(browser);
 
             var baseUrl = new Uri(startUrl).GetLeftPart(UriPartial.Authority); // Base URL for same-origin policy

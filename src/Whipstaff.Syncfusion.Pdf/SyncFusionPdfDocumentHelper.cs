@@ -4,6 +4,7 @@
 
 using System;
 using System.Security.Cryptography.X509Certificates;
+using System.Threading.Channels;
 using Syncfusion.Pdf.Parsing;
 using Syncfusion.Pdf.Security;
 using Whipstaff.Core.PasswordGeneration;
@@ -29,7 +30,7 @@ namespace Whipstaff.Syncfusion.Pdf
             string password)
         {
             ArgumentNullException.ThrowIfNull(pdfDocument);
-            password.ThrowIfNullOrWhitespace();
+            ArgumentException.ThrowIfNullOrWhiteSpace(password);
 
             var security = pdfDocument.Security;
 

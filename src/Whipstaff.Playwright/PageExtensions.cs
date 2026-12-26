@@ -111,7 +111,7 @@ namespace Whipstaff.Playwright
         {
             ArgumentNullException.ThrowIfNull(page);
             ArgumentNullException.ThrowIfNull(fileSystem);
-            outputPath.ThrowIfNullOrWhitespace();
+            ArgumentException.ThrowIfNullOrWhiteSpace(outputPath);
 
             var mhtmlContent = await InternalGetMhtmlAsStringAsync(page);
             await fileSystem.File.WriteAllTextAsync(
