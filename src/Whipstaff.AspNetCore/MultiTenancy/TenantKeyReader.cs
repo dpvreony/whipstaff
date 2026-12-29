@@ -9,10 +9,30 @@ using Microsoft.AspNetCore.Http;
 
 namespace Whipstaff.MultiTenancy.Internal
 {
-    internal static class TenantKeyReader
+    /// <summary>
+    /// Reads and normalizes a tenant key from the request host or authenticated user claims.
+    /// </summary>
+    /// <remarks>Host-based keys must be a single DNS label preceding the configured host domain. Claim-based
+    /// keys are read from the configured tenant ID or email claims; missing, conflicting, or invalid values are
+    /// rejected.</remarks>
+    public static class TenantKeyReader
     {
-        internal static string? Read(HttpContext context, bool hostSource, bool entraSource, string? hostDomain)
+        /// <summary>
+        /// Reads the tenant key from the request host or authenticated identity claims.
+        /// </summary>
+        /// <param name="context">The HTTP context containing the request host and authenticated user claims.</param>
+        /// <param name="hostSource">Whether to read the tenant key from the request host.</param>
+        /// <param name="entraSource">Whether to read the Microsoft Entra tenant ID rather than the email address.</param>
+        /// <param name="hostDomain">The host domain suffix used to identify the tenant key.</param>
+        /// <returns>The tenant key; otherwise, <c>null</c> when a unique valid value cannot be determined.</returns>
+        public static string? Read(
+            HttpContext context,
+            bool hostSource,
+            bool entraSource,
+            string? hostDomain)
         {
+            ArgumentNullException.ThrowIfNull(context);
+
             if (hostSource)
             {
                 var host = context.Request.Host.Host;
@@ -42,7 +62,17 @@ namespace Whipstaff.MultiTenancy.Internal
             return values.Length != 1 || (entraSource && !Guid.TryParse(values[0], out _)) ? null : values[0];
         }
 
-        internal static string Normalize(string value, bool hostSource, bool entraSource)
+        /// <summary>
+        /// Normalizes a value according to the specified tenant source.
+        /// </summary>
+        /// <remarks>The value is trimmed before normalization. When entraSource is true, value must be a
+        /// valid GUID.</remarks>
+        /// <param name="value">The value to normalize.</param>
+        /// <param name="hostSource">Whether the value originates from a host source.</param>
+        /// <param name="entraSource">Whether the value originates from Microsoft Entra ID.</param>
+        /// <returns>A normalized string. Entra ID values are returned as lowercase GUID strings in D format; host values are
+        /// lowercased and all other values are uppercased.</returns>
+        public static string Normalize(string value, bool hostSource, bool entraSource)
         {
             ArgumentException.ThrowIfNullOrWhiteSpace(value);
             value = value.Trim();
