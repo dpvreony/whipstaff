@@ -6,7 +6,7 @@ Gaps found when assessing the `feature/efcore-multitenancy-singledb` branch.
 
 1. **Cross-tenant writes.** The save guard ignored deletes and only checked the in-memory `TenantId`, so an attached entity could take over another tenant's row. It now checks adds, updates and deletes, current and original values, and relies on `TenantId` being a concurrency token.
 2. **No read isolation.** `ApplyTenantIsolation` adds a query filter, which also limits `ExecuteUpdate` and `ExecuteDelete` to the current tenant's rows.
-3. **Guard not connected to tenant resolution.** The Finbuckle, ABP and standalone registrations now supply `ITenantIdentifierProvider<Guid>` and the interceptor. Finbuckle tenant IDs must be GUIDs for this.
+3. **Guard not connected to tenant resolution.** The Finbuckle, ABP and standalone registrations now supply `ITenantIdentifierProvider<T>` (`int` for standalone, `Guid` otherwise) and the interceptor. Finbuckle tenant IDs must be GUIDs for this.
 4. **No membership check.** `UseStandaloneTenantMembershipValidation` and `UseLookupTenantMembershipValidation` reject signed in users who do not belong to the resolved tenant.
 5. **Anonymous requests rejected before sign in.** Standalone Entra ID and email resolution now issues the default challenge, and endpoints can opt out with `SkipTenantResolution`.
 6. **`preferred_username` not read.** It is now used when an Entra ID identity has no email claim.
