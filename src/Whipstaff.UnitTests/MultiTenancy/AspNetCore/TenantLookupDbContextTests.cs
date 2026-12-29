@@ -36,7 +36,7 @@ namespace Whipstaff.UnitTests.MultiTenancy.AspNetCore
                 await environment.SeedAsync(TenantLookupSource.EmailDomain, "example.com");
                 await environment.AddLookupAsync(TenantLookupSource.EmailDomain, "example.org");
                 await using var database = environment.Factory.CreateDbContext();
-                var otherId = Guid.NewGuid();
+                const int otherId = 2;
                 _ = database.Tenants.Add(new Tenant { Id = otherId, Name = "Other", IsActive = true });
                 _ = database.Lookups.Add(new TenantLookup { Source = TenantLookupSource.EmailDomain, Value = TenantLookup.Normalize(TenantLookupSource.EmailDomain, "@EXAMPLE.com"), TenantId = otherId });
 
@@ -62,6 +62,47 @@ namespace Whipstaff.UnitTests.MultiTenancy.AspNetCore
                 _ = database.Lookups.Add(new TenantLookup { Source = source, Value = value, TenantId = TenantResolutionTestEnvironment.TenantId });
 
                 _ = await Assert.ThrowsAsync<InvalidOperationException>(() => database.SaveChangesAsync(TestContext.Current.CancellationToken));
+            }
+
+            /// <summary>The creation time of an existing record is held at its original value.</summary>
+            /// <returns>The test task.</returns>
+            [Fact]
+            public async Task HoldsCreatedAtOriginalValueAsync()
+            {
+                await using var environment = new TenantResolutionTestEnvironment(TenantLookupSource.Email, LoggerFactory);
+                await environment.SeedAsync(TenantLookupSource.Email, "user@example.com");
+                await using var database = environment.Factory.CreateDbContext();
+                var lookup = await database.Lookups.SingleAsync(TestContext.Current.CancellationToken);
+
+                var original = lookup.Created;
+
+                lookup.Created = original.AddDays(-1);
+                _ = await database.SaveChangesAsync(TestContext.Current.CancellationToken);
+
+                Assert.Equal(original, lookup.Created);
+                var stored = await database.Lookups.AsNoTracking().SingleAsync(TestContext.Current.CancellationToken);
+                Assert.Equal(original, stored.Created);
+            }
+
+            /// <summary>Updating a detached record without its creation time keeps the stored one.</summary>
+            /// <returns>The test task.</returns>
+            [Fact]
+            public async Task DetachedUpdateKeepsCreatedAsync()
+            {
+                await using var environment = new TenantResolutionTestEnvironment(TenantLookupSource.Email, LoggerFactory);
+                await environment.SeedAsync(TenantLookupSource.Email, "user@example.com");
+                var ct = TestContext.Current.CancellationToken;
+                await using var database = environment.Factory.CreateDbContext();
+                var original = await database.Lookups.AsNoTracking().SingleAsync(ct);
+
+                await using var update = environment.Factory.CreateDbContext();
+                _ = update.Lookups.Update(new TenantLookup { Id = original.Id, Source = original.Source, Value = "OTHER@EXAMPLE.COM", TenantId = original.TenantId });
+                _ = await update.SaveChangesAsync(ct);
+
+                var stored = await database.Lookups.AsNoTracking().SingleAsync(ct);
+                Assert.Equal("OTHER@EXAMPLE.COM", stored.Value);
+                Assert.Equal(original.Created, stored.Created);
+                Assert.True(stored.Modified > original.Modified);
             }
         }
 

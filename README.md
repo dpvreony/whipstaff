@@ -36,14 +36,13 @@ app.UseAuthentication();
 app.UseAuthorization();
 ```
 
-Create and apply provider-specific EF Core migrations for `TenantLookupDbContext`. Provision `Tenants` and `Lookups` through a trusted administrative process. Each active tenant has a GUID `Id`, a `Name`, and any number of lookup rows; `(Source, Value)` is unique and `TenantId` is a foreign key. Always normalize keys when provisioning:
+Create and apply provider-specific EF Core migrations for `TenantLookupDbContext`. Provision `Tenants` and `Lookups` through a trusted administrative process. Each active tenant has an `int` `Id`, a `Name`, and any number of lookup rows; `(Source, Value)` is unique and `TenantId` is a foreign key. In all the lookup databases, this library's tables have integer primary keys (`long` for the verification attempt log) and `Created` and `Modified` columns, which `SaveChanges` sets. An update never changes `Created`. Each table has an `IEntityTypeConfiguration` class, applied by a `TenantLookupModelCreator`. For provider-specific changes, register your own `IModelCreator<TenantLookupDbContext>` (from `Whipstaff.EntityFramework`); you can derive from the configuration classes and apply them in it. Always normalize keys when provisioning:
 
 ```csharp
-var id = Guid.NewGuid();
-lookupDb.Tenants.Add(new Tenant { Id = id, Name = "Customer" });
+var tenant = new Tenant { Name = "Customer" };
 lookupDb.Lookups.Add(new TenantLookup
 {
-    TenantId = id,
+    Tenant = tenant,
     Source = TenantLookupSource.HostPrefix,
     Value = TenantLookup.Normalize(TenantLookupSource.HostPrefix, "customer"),
 });
@@ -234,24 +233,24 @@ This is **not enabled automatically**. Add it after tenant resolution, `UseAuthe
 
 ## Tenant data isolation
 
-For a database shared by several tenants, all three integrations above register `ITenantIdentifierProvider<Guid>` and `TenantGuardSaveChangesInterceptor<Guid>`. Finbuckle tenant `Id` values must be GUIDs to use them. Isolation is opt-in per `DbContext`:
+For a database shared by several tenants, each integration registers `ITenantIdentifierProvider<T>` and `TenantGuardSaveChangesInterceptor<T>`. `T` is `int` for the standalone integration, and `Guid` for ABP and Finbuckle, so Finbuckle tenant `Id` values must be GUIDs to use them. The examples below are for the standalone integration; for the others use `Guid` and `IGuidTenantId`. Isolation is opt-in per `DbContext`:
 
-1. Implement `IGuidTenantId` on every tenant owned entity, including child entities.
-2. Implement `ITenantIdentifierProvider<Guid>` on the `DbContext` and call `ApplyTenantIsolation(this)` at the **end** of `OnModelCreating`.
+1. Implement `IIntTenantId` on every tenant owned entity, including child entities.
+2. Implement `ITenantIdentifierProvider<int>` on the `DbContext` and call `ApplyTenantIsolation(this)` at the **end** of `OnModelCreating`.
 3. Add the interceptor to the context.
 
 ```csharp
 using Microsoft.EntityFrameworkCore;
 using Whipstaff.EntityFramework.MultiTenancy.SingleDatabase;
 
-public sealed class AppDbContext : DbContext, ITenantIdentifierProvider<Guid>
+public sealed class AppDbContext : DbContext, ITenantIdentifierProvider<int>
 {
-    private readonly ITenantIdentifierProvider<Guid> _tenant;
+    private readonly ITenantIdentifierProvider<int> _tenant;
 
-    public AppDbContext(DbContextOptions<AppDbContext> options, ITenantIdentifierProvider<Guid> tenant)
+    public AppDbContext(DbContextOptions<AppDbContext> options, ITenantIdentifierProvider<int> tenant)
         : base(options) => _tenant = tenant;
 
-    public Guid TenantId => _tenant.TenantId;
+    public int TenantId => _tenant.TenantId;
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -262,12 +261,12 @@ public sealed class AppDbContext : DbContext, ITenantIdentifierProvider<Guid>
 
 builder.Services.AddDbContext<AppDbContext>((services, options) => options
     .UseSqlServer(connectionString)
-    .AddInterceptors(services.GetRequiredService<TenantGuardSaveChangesInterceptor<Guid>>()));
+    .AddInterceptors(services.GetRequiredService<TenantGuardSaveChangesInterceptor<int>>()));
 ```
 
 Queries only return the current tenant's rows. `SaveChanges` rejects adding, changing or deleting another tenant's rows, and `TenantId` becomes a concurrency token so an attached entity carrying another tenant's key fails with `DbUpdateConcurrencyException`. Querying or saving tenant entities without a resolved tenant throws. Do not use `DbContext` pooling with these scoped services.
 
-This is not a database security boundary. `IgnoreQueryFilters`, raw SQL, database cascade deletes and entities without `IGuidTenantId` are not protected; `ExecuteUpdate` is filtered to the current tenant's rows but can still assign them another `TenantId`; foreign keys to another tenant's rows are not validated. See the [known issues](multi-tenancy-known-issues.md).
+This is not a database security boundary. `IgnoreQueryFilters`, raw SQL, database cascade deletes and entities without `ITenantId<T>` are not protected; `ExecuteUpdate` is filtered to the current tenant's rows but can still assign them another `TenantId`; foreign keys to another tenant's rows are not validated. See the [known issues](multi-tenancy-known-issues.md).
 
 ## Build & test
 To build everything from the solution root:

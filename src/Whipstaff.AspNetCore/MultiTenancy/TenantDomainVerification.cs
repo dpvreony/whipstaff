@@ -4,14 +4,15 @@
 
 using System;
 using System.Collections.Generic;
+using Whipstaff.Core.Entities;
 
 namespace Whipstaff.MultiTenancy
 {
     /// <summary>The verification state of an email domain pinned to a tenant. All times are UTC.</summary>
-    public sealed class TenantDomainVerification
+    public sealed class TenantDomainVerification : IIntId, IModifiable
     {
-        /// <summary>Gets or sets the identifier.</summary>
-        public Guid Id { get; set; }
+        /// <inheritdoc />
+        public int Id { get; set; }
 
         /// <summary>Gets or sets the normalized domain.</summary>
         public required string Domain { get; set; }
@@ -25,8 +26,11 @@ namespace Whipstaff.MultiTenancy
         /// <summary>Gets or sets the outcome of the latest attempt.</summary>
         public DomainVerificationStatus Status { get; set; }
 
-        /// <summary>Gets or sets when the domain was pinned.</summary>
-        public DateTime CreatedUtc { get; set; }
+        /// <inheritdoc />
+        public DateTimeOffset Created { get; set; }
+
+        /// <inheritdoc />
+        public DateTimeOffset Modified { get; set; }
 
         /// <summary>Gets or sets when the latest attempt was recorded.</summary>
         public DateTime? LastAttemptUtc { get; set; }

@@ -97,7 +97,7 @@ namespace Whipstaff.UnitTests.MultiTenancy.AspNetCore
                     context.User = new ClaimsPrincipal(new ClaimsIdentity(new[] { new Claim(claimType, requestValue) }, "test"));
                 }
 
-                Guid? seenId = null;
+                int? seenId = null;
                 string? seenName = null;
                 await environment.RunAsync(context, httpContext =>
                 {
@@ -452,7 +452,7 @@ namespace Whipstaff.UnitTests.MultiTenancy.AspNetCore
                 context.Request.Headers["X-Forwarded-Host"] = "customer.example.com";
                 var options = new ForwardedHeadersOptions { ForwardedHeaders = ForwardedHeaders.XForwardedHost };
                 options.KnownProxies.Add(IPAddress.Parse("192.0.2.10"));
-                Guid? resolved = null;
+                int? resolved = null;
                 var pipeline = environment.BuildPipeline(httpContext =>
                 {
                     resolved = httpContext.RequestServices.GetRequiredService<CurrentTenant>().Id;

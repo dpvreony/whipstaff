@@ -15,7 +15,7 @@ namespace Whipstaff.MultiTenancy.AspNetCore
 {
     internal sealed class TenantMembershipMiddleware
     {
-        private static readonly Action<ILogger, Guid, Exception?> NotMember = LoggerMessage.Define<Guid>(
+        private static readonly Action<ILogger, int, Exception?> NotMember = LoggerMessage.Define<int>(
             LogLevel.Warning, new EventId(3, nameof(NotMember)), "Access denied: the user does not belong to tenant {TenantId}.");
 
         private readonly RequestDelegate _next;

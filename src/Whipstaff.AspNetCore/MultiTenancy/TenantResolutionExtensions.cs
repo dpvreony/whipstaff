@@ -15,6 +15,7 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
+using Whipstaff.EntityFramework.ModelCreation;
 using Whipstaff.EntityFramework.MultiTenancy.SingleDatabase;
 using Whipstaff.MultiTenancy;
 using Whipstaff.MultiTenancy.Internal;
@@ -50,6 +51,7 @@ namespace Whipstaff.AspNetCore.MultiTenancy
             }
 
             _ = services.AddDbContext<TenantLookupDbContext>(configureDatabase);
+            services.TryAddSingleton<Func<IModelCreator<TenantLookupDbContext>>>(_ => () => new TenantLookupModelCreator());
             services.TryAddScoped<IDomainVerificationDbContext>(provider => provider.GetRequiredService<TenantLookupDbContext>());
             services.TryAddSingleton(TimeProvider.System);
             services.TryAddScoped<ITenantIdentifierProvider<Guid>, FinbuckleTenantIdentifierProvider>();

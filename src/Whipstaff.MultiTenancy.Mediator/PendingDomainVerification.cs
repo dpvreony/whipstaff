@@ -14,7 +14,7 @@ namespace Whipstaff.MultiTenancy.Mediator
     /// <param name="IsOnboarding">True if the domain has never passed; false if this is a periodic re-check.</param>
     /// <param name="LastAttemptUtc">When the last attempt was recorded.</param>
     public sealed record PendingDomainVerification(
-        Guid VerificationId,
+        int VerificationId,
         string Domain,
         string TenantId,
         string Token,

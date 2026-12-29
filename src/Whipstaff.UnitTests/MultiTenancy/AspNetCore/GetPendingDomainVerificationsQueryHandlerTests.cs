@@ -3,6 +3,7 @@
 // See the LICENSE file in the project root for full license information.
 
 using System;
+using System.Globalization;
 using System.Threading.Tasks;
 using Microsoft.Extensions.Options;
 using NetTestRegimentation.XUnit.Logging;
@@ -42,7 +43,7 @@ namespace Whipstaff.UnitTests.MultiTenancy.AspNetCore
                 var pending = Assert.Single(await queryHandler.Handle(new GetPendingDomainVerificationsQuery(), ct));
 
                 Assert.Equal("example.com", pending.Domain);
-                Assert.Equal(TenantResolutionTestEnvironment.TenantId.ToString("D"), pending.TenantId);
+                Assert.Equal(TenantResolutionTestEnvironment.TenantId.ToString(CultureInfo.InvariantCulture), pending.TenantId);
                 Assert.True(pending.IsOnboarding);
                 Assert.Equal(32, pending.Token.Length);
             }

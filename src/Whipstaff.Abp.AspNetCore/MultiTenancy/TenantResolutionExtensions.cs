@@ -7,6 +7,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using Volo.Abp.MultiTenancy;
+using Whipstaff.EntityFramework.ModelCreation;
 using Whipstaff.EntityFramework.MultiTenancy.SingleDatabase;
 using Whipstaff.MultiTenancy;
 
@@ -32,6 +33,7 @@ namespace Whipstaff.Abp.AspNetCore.MultiTenancy
             var contributor = new LookupTenantResolveContributor(source, hostDomain);
             _ = services.AddHttpContextAccessor();
             _ = services.AddDbContext<TenantLookupDbContext>(configureDatabase);
+            services.TryAddSingleton<Func<IModelCreator<TenantLookupDbContext>>>(_ => () => new TenantLookupModelCreator());
             services.TryAddScoped<IDomainVerificationDbContext>(provider => provider.GetRequiredService<TenantLookupDbContext>());
             services.TryAddSingleton(TimeProvider.System);
             services.TryAddScoped<ITenantIdentifierProvider<Guid>, AbpTenantIdentifierProvider>();

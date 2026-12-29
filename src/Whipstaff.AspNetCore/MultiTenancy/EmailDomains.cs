@@ -5,6 +5,7 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
+using System.Linq;
 
 namespace Whipstaff.MultiTenancy
 {
@@ -87,6 +88,16 @@ namespace Whipstaff.MultiTenancy
             }
 
             return result;
+        }
+
+        /// <summary>Gets the seed rows. Negative IDs cannot collide with generated ones.</summary>
+        /// <returns>The rows for <see cref="DefaultBlocked"/>.</returns>
+        public static BlockedEmailDomain[] DefaultBlockedSeed()
+        {
+            var seeded = new DateTimeOffset(2026, 1, 1, 0, 0, 0, TimeSpan.Zero);
+            return DefaultBlocked
+                .Select((domain, index) => new BlockedEmailDomain { Id = -(index + 1), Domain = domain, Created = seeded, Modified = seeded })
+                .ToArray();
         }
     }
 }

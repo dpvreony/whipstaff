@@ -7,6 +7,7 @@ using Microsoft.AspNetCore.Builder;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
+using Whipstaff.EntityFramework.ModelCreation;
 using Whipstaff.EntityFramework.MultiTenancy.SingleDatabase;
 
 namespace Whipstaff.MultiTenancy.AspNetCore
@@ -31,11 +32,12 @@ namespace Whipstaff.MultiTenancy.AspNetCore
             TenantResolutionOptions.Validate(source, hostDomain);
 
             _ = services.AddDbContext<TenantLookupDbContext>(configureDatabase);
+            services.TryAddSingleton<Func<IModelCreator<TenantLookupDbContext>>>(_ => () => new TenantLookupModelCreator());
             services.TryAddScoped<IDomainVerificationDbContext>(provider => provider.GetRequiredService<TenantLookupDbContext>());
             services.TryAddSingleton(TimeProvider.System);
             _ = services.AddScoped<CurrentTenant>();
-            services.TryAddScoped<ITenantIdentifierProvider<Guid>, CurrentTenantIdentifierProvider>();
-            services.TryAddScoped<TenantGuardSaveChangesInterceptor<Guid>>();
+            services.TryAddScoped<ITenantIdentifierProvider<int>, CurrentTenantIdentifierProvider>();
+            services.TryAddScoped<TenantGuardSaveChangesInterceptor<int>>();
             _ = services.Configure<TenantResolutionOptions>(options =>
             {
                 options.Source = source;

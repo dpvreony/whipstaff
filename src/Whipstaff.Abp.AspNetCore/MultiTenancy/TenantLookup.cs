@@ -3,14 +3,24 @@
 // See the LICENSE file in the project root for full license information.
 
 using System;
+using Whipstaff.Core.Entities;
 using Whipstaff.MultiTenancy;
 using Whipstaff.MultiTenancy.Internal;
 
 namespace Whipstaff.Abp.AspNetCore.MultiTenancy
 {
     /// <summary>A lookup key associated with an ABP tenant ID.</summary>
-    public sealed class TenantLookup
+    public sealed class TenantLookup : IIntId, IModifiable
     {
+        /// <inheritdoc />
+        public int Id { get; set; }
+
+        /// <inheritdoc />
+        public DateTimeOffset Created { get; set; }
+
+        /// <inheritdoc />
+        public DateTimeOffset Modified { get; set; }
+
         /// <summary>Gets or sets the lookup source.</summary>
         public TenantLookupSource Source { get; set; }
 

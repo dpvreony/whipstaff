@@ -2,7 +2,6 @@
 // This file is licensed to you under the MIT license.
 // See the LICENSE file in the project root for full license information.
 
-using System;
 using global::Mediator;
 
 namespace Whipstaff.MultiTenancy.Mediator
@@ -11,5 +10,5 @@ namespace Whipstaff.MultiTenancy.Mediator
     /// <param name="VerificationId">The identifier from the pending query.</param>
     /// <param name="Passed">Whether the check passed.</param>
     /// <param name="Detail">Optional diagnostic text.</param>
-    public sealed record RecordDomainVerificationAttemptCommand(Guid VerificationId, bool Passed, string? Detail = null) : ICommand<bool>;
+    public sealed record RecordDomainVerificationAttemptCommand(int VerificationId, bool Passed, string? Detail = null) : ICommand<bool>;
 }

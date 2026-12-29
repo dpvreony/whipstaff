@@ -68,9 +68,8 @@ namespace Whipstaff.MultiTenancy.Mediator
             _ = await _dbContext.DomainVerificationAttempts.AddAsync(
                 new DomainVerificationAttempt
                 {
-                    Id = Guid.NewGuid(),
                     VerificationId = verification.Id,
-                    AttemptedUtc = now,
+                    Created = new DateTimeOffset(now, TimeSpan.Zero),
                     Passed = command.Passed,
                     Detail = detail?.Length > 1000 ? detail[..1000] : detail,
                 },

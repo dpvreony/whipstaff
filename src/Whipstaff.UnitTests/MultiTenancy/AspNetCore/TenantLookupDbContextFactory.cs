@@ -26,7 +26,7 @@ namespace Whipstaff.UnitTests.MultiTenancy.AspNetCore
         /// <inheritdoc />
         protected override TenantLookupDbContext GetDbContext(DbContextOptions<TenantLookupDbContext> dbContextOptions)
         {
-            return new TenantLookupDbContext(dbContextOptions);
+            return new TenantLookupDbContext(dbContextOptions, () => new TenantLookupModelCreator());
         }
     }
 }

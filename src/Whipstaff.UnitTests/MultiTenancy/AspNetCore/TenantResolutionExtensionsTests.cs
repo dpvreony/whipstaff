@@ -36,14 +36,14 @@ namespace Whipstaff.UnitTests.MultiTenancy.AspNetCore
                 _ = services.AddStandaloneTenantResolution(_ => { }, TenantLookupSource.Email);
                 using var provider = services.BuildServiceProvider();
                 using var scope = provider.CreateScope();
-                var identifier = scope.ServiceProvider.GetRequiredService<ITenantIdentifierProvider<Guid>>();
+                var identifier = scope.ServiceProvider.GetRequiredService<ITenantIdentifierProvider<int>>();
                 _ = Assert.Throws<InvalidOperationException>(() => identifier.TenantId);
 
-                var tenantId = Guid.NewGuid();
+                var tenantId = 42;
                 scope.ServiceProvider.GetRequiredService<CurrentTenant>().Id = tenantId;
 
                 Assert.Equal(tenantId, identifier.TenantId);
-                Assert.NotNull(scope.ServiceProvider.GetRequiredService<TenantGuardSaveChangesInterceptor<Guid>>());
+                Assert.NotNull(scope.ServiceProvider.GetRequiredService<TenantGuardSaveChangesInterceptor<int>>());
             }
 
             /// <summary>Rejects invalid source and host configuration.</summary>

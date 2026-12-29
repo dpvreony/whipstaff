@@ -11,6 +11,7 @@ using Finbuckle.MultiTenant.EntityFrameworkCore.Stores;
 using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
+using Whipstaff.EntityFramework.ModelCreation;
 using Whipstaff.MultiTenancy;
 using Whipstaff.MultiTenancy.Internal;
 
@@ -19,11 +20,18 @@ namespace Whipstaff.AspNetCore.MultiTenancy
     /// <summary>A database containing tenants and their resolution keys, independent of tenant databases.</summary>
     public sealed class TenantLookupDbContext : EFCoreStoreDbContext<TenantInfo>, IDomainVerificationDbContext
     {
+        private readonly Func<IModelCreator<TenantLookupDbContext>> _modelCreatorFunc;
+
         /// <summary>Initializes a new instance of the <see cref="TenantLookupDbContext"/> class.</summary>
         /// <param name="options">Database options.</param>
-        public TenantLookupDbContext(DbContextOptions<TenantLookupDbContext> options)
+        /// <param name="modelCreatorFunc">Builds the database model, allowing provider specific changes.</param>
+        public TenantLookupDbContext(
+            DbContextOptions<TenantLookupDbContext> options,
+            Func<IModelCreator<TenantLookupDbContext>> modelCreatorFunc)
             : base(options)
         {
+            ArgumentNullException.ThrowIfNull(modelCreatorFunc);
+            _modelCreatorFunc = modelCreatorFunc;
         }
 
         /// <summary>Gets the tenant resolution keys.</summary>
@@ -111,6 +119,7 @@ namespace Whipstaff.AspNetCore.MultiTenancy
             _ = optionsBuilder.AddInterceptors(new DomainVerificationSaveChangesInterceptor(entity => entity is TenantLookup { Source: TenantLookupSource.EmailDomain } lookup
                 ? (lookup.Value, lookup.TenantId)
                 : null));
+            _ = optionsBuilder.AddInterceptors(new EntityTimestampSaveChangesInterceptor());
         }
 
         /// <inheritdoc />
@@ -118,20 +127,7 @@ namespace Whipstaff.AspNetCore.MultiTenancy
         {
             ArgumentNullException.ThrowIfNull(modelBuilder);
             base.OnModelCreating(modelBuilder);
-            _ = modelBuilder.ApplyDomainVerification();
-            _ = modelBuilder.Entity<BlockedEmailDomain>().HasKey(x => x.Domain);
-            _ = modelBuilder.Entity<BlockedEmailDomain>().Property(x => x.Domain).HasMaxLength(253);
-            _ = modelBuilder.Entity<BlockedEmailDomain>().HasData(EmailDomains.DefaultBlocked.Select(domain => new BlockedEmailDomain { Domain = domain }));
-            _ = modelBuilder.Entity<TenantInfo>().Property(x => x.Id).HasMaxLength(128);
-            _ = modelBuilder.Entity<TenantInfo>().Property(x => x.Identifier).HasMaxLength(128);
-            _ = modelBuilder.Entity<TenantLookup>().HasKey(x => new { x.Source, x.Value });
-            _ = modelBuilder.Entity<TenantLookup>().Property(x => x.Value).HasMaxLength(320);
-            _ = modelBuilder.Entity<TenantLookup>().Property(x => x.TenantId).HasMaxLength(128);
-            _ = modelBuilder.Entity<TenantLookup>()
-                .HasOne(x => x.Tenant)
-                .WithMany()
-                .HasForeignKey(x => x.TenantId)
-                .OnDelete(DeleteBehavior.Cascade);
+            _modelCreatorFunc().CreateModel(modelBuilder);
         }
 
         private Task<bool> IsDirectoryOfTenantAsync(string directory, string tenantId, CancellationToken cancellationToken)

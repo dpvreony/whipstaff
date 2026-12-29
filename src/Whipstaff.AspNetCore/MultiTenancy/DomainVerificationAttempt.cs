@@ -3,20 +3,24 @@
 // See the LICENSE file in the project root for full license information.
 
 using System;
+using Whipstaff.Core.Entities;
 
 namespace Whipstaff.MultiTenancy
 {
     /// <summary>A logged run of a domain verification check.</summary>
-    public sealed class DomainVerificationAttempt
+    public sealed class DomainVerificationAttempt : ILongId, IModifiable
     {
-        /// <summary>Gets or sets the identifier.</summary>
-        public Guid Id { get; set; }
+        /// <inheritdoc />
+        public long Id { get; set; }
 
         /// <summary>Gets or sets the verification which was checked.</summary>
-        public Guid VerificationId { get; set; }
+        public int VerificationId { get; set; }
 
-        /// <summary>Gets or sets when the result was recorded, in UTC.</summary>
-        public DateTime AttemptedUtc { get; set; }
+        /// <inheritdoc />
+        public DateTimeOffset Created { get; set; }
+
+        /// <inheritdoc />
+        public DateTimeOffset Modified { get; set; }
 
         /// <summary>Gets or sets a value indicating whether the check passed.</summary>
         public bool Passed { get; set; }

@@ -3,6 +3,7 @@
 // See the LICENSE file in the project root for full license information.
 
 using System;
+using System.Globalization;
 using System.Linq;
 using System.Threading.Tasks;
 using Microsoft.EntityFrameworkCore;
@@ -52,7 +53,7 @@ namespace Whipstaff.UnitTests.MultiTenancy.AspNetCore
                 Assert.Equal(DomainVerificationStatus.Failed, verification.Status);
                 Assert.True(verification.LastVerifiedUtc < verification.LastAttemptUtc);
                 Assert.Equal(verification.LastAttemptUtc + TimeSpan.FromHours(1), verification.NextCheckDueUtc);
-                Assert.Equal([true, false], verification.Attempts.OrderBy(x => x.AttemptedUtc).Select(x => x.Passed));
+                Assert.Equal([true, false], verification.Attempts.OrderBy(x => x.Created).Select(x => x.Passed));
                 Assert.Equal(1000, verification.Attempts.Max(x => x.Detail?.Length));
             }
 
@@ -90,16 +91,39 @@ namespace Whipstaff.UnitTests.MultiTenancy.AspNetCore
                 var ct = TestContext.Current.CancellationToken;
                 var pending = Assert.Single(await queryHandler.Handle(new GetPendingDomainVerificationsQuery(), ct));
                 _ = await commandHandler.Handle(new RecordDomainVerificationAttemptCommand(pending.VerificationId, true), ct);
-                var otherId = Guid.NewGuid();
+                const int otherId = 2;
                 _ = await database.Tenants.AddAsync(new Tenant { Id = otherId, Name = "Other", IsActive = true }, ct);
                 (await database.Lookups.SingleAsync(x => x.Source == TenantLookupSource.EmailDomain, ct)).TenantId = otherId;
                 _ = await database.SaveChangesAsync(ct);
 
                 Assert.False(await commandHandler.Handle(new RecordDomainVerificationAttemptCommand(pending.VerificationId, true), ct));
                 var replacement = Assert.Single(await queryHandler.Handle(new GetPendingDomainVerificationsQuery(), ct));
-                Assert.Equal(otherId.ToString("D"), replacement.TenantId);
+                Assert.Equal(otherId.ToString(CultureInfo.InvariantCulture), replacement.TenantId);
                 Assert.True(replacement.IsOnboarding);
                 Assert.NotEqual(pending.Token, replacement.Token);
+            }
+
+            /// <summary>Renaming a pinned domain replaces its record, and the database stamps the times.</summary>
+            /// <returns>The test task.</returns>
+            [Fact]
+            public async Task ReplacesRecordWhenDomainIsRenamedAsync()
+            {
+                await using var environment = new TenantResolutionTestEnvironment(TenantLookupSource.EmailDomain, LoggerFactory);
+                await environment.SeedAsync(TenantLookupSource.EmailDomain, "example.com");
+                await using var database = environment.Factory.CreateDbContext();
+                var ct = TestContext.Current.CancellationToken;
+                var lookup = await database.Lookups.SingleAsync(x => x.Source == TenantLookupSource.EmailDomain, ct);
+                var created = lookup.Created;
+
+                lookup.Value = "example.org";
+                _ = await database.SaveChangesAsync(ct);
+
+                var verification = await database.DomainVerifications.SingleAsync(ct);
+                Assert.Equal("example.org", verification.Domain);
+                Assert.True(verification.Id > 0);
+                Assert.NotEqual(default, verification.Created);
+                Assert.Equal(created, lookup.Created);
+                Assert.True(lookup.Modified > created);
             }
         }
     }

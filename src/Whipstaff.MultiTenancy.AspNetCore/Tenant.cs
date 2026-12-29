@@ -3,14 +3,21 @@
 // See the LICENSE file in the project root for full license information.
 
 using System;
+using Whipstaff.Core.Entities;
 
 namespace Whipstaff.MultiTenancy.AspNetCore
 {
     /// <summary>A tenant stored in the host lookup database.</summary>
-    public sealed class Tenant
+    public sealed class Tenant : IIntId, IModifiable
     {
-        /// <summary>Gets or sets the stable tenant ID.</summary>
-        public Guid Id { get; set; }
+        /// <inheritdoc />
+        public int Id { get; set; }
+
+        /// <inheritdoc />
+        public DateTimeOffset Created { get; set; }
+
+        /// <inheritdoc />
+        public DateTimeOffset Modified { get; set; }
 
         /// <summary>Gets or sets the tenant's display name.</summary>
         public required string Name { get; set; }

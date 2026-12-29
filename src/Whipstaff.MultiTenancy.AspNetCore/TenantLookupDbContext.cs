@@ -3,12 +3,14 @@
 // See the LICENSE file in the project root for full license information.
 
 using System;
+using System.Globalization;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
+using Whipstaff.EntityFramework.ModelCreation;
 using Whipstaff.MultiTenancy;
 using Whipstaff.MultiTenancy.Internal;
 
@@ -17,11 +19,18 @@ namespace Whipstaff.MultiTenancy.AspNetCore
     /// <summary>A host-level database containing tenants and their lookup keys.</summary>
     public sealed class TenantLookupDbContext : DbContext, IDomainVerificationDbContext
     {
+        private readonly Func<IModelCreator<TenantLookupDbContext>> _modelCreatorFunc;
+
         /// <summary>Initializes a new instance of the <see cref="TenantLookupDbContext"/> class.</summary>
         /// <param name="options">Database options.</param>
-        public TenantLookupDbContext(DbContextOptions<TenantLookupDbContext> options)
+        /// <param name="modelCreatorFunc">Builds the database model, allowing provider specific changes.</param>
+        public TenantLookupDbContext(
+            DbContextOptions<TenantLookupDbContext> options,
+            Func<IModelCreator<TenantLookupDbContext>> modelCreatorFunc)
             : base(options)
         {
+            ArgumentNullException.ThrowIfNull(modelCreatorFunc);
+            _modelCreatorFunc = modelCreatorFunc;
         }
 
         /// <summary>Gets the tenants.</summary>
@@ -43,7 +52,7 @@ namespace Whipstaff.MultiTenancy.AspNetCore
         public IQueryable<string> PinnedEmailDomains => Lookups.Where(x => x.Source == TenantLookupSource.EmailDomain).Select(x => x.Value);
 
         /// <summary>Decides whether the user's email claim may be used for the tenant it matched.</summary>
-        internal async Task<bool> IsEmailTrustedAsync(HttpContext context, string email, Guid tenantId, CancellationToken cancellationToken)
+        internal async Task<bool> IsEmailTrustedAsync(HttpContext context, string email, int tenantId, CancellationToken cancellationToken)
         {
             var domain = EmailDomains.FromAddress(email);
             if (domain == null)
@@ -97,7 +106,7 @@ namespace Whipstaff.MultiTenancy.AspNetCore
                 return await IsDirectoryOfTenantAsync(normalized, tenantId, cancellationToken).ConfigureAwait(false);
             }
 
-            registration.LogRegistered(normalized, tenantId.ToString("D"), domain);
+            registration.LogRegistered(normalized, tenantId.ToString(CultureInfo.InvariantCulture), domain);
             return true;
         }
 
@@ -110,8 +119,9 @@ namespace Whipstaff.MultiTenancy.AspNetCore
                 ? (lookup.Value, lookup.Source == TenantLookupSource.EmailDomain)
                 : null));
             _ = optionsBuilder.AddInterceptors(new DomainVerificationSaveChangesInterceptor(entity => entity is TenantLookup { Source: TenantLookupSource.EmailDomain } lookup
-                ? (lookup.Value, lookup.TenantId.ToString("D"))
+                ? (lookup.Value, lookup.TenantId.ToString(CultureInfo.InvariantCulture))
                 : null));
+            _ = optionsBuilder.AddInterceptors(new EntityTimestampSaveChangesInterceptor());
         }
 
         /// <inheritdoc />
@@ -119,18 +129,10 @@ namespace Whipstaff.MultiTenancy.AspNetCore
         {
             ArgumentNullException.ThrowIfNull(modelBuilder);
             base.OnModelCreating(modelBuilder);
-            _ = modelBuilder.ApplyDomainVerification();
-            _ = modelBuilder.Entity<BlockedEmailDomain>().HasKey(x => x.Domain);
-            _ = modelBuilder.Entity<BlockedEmailDomain>().Property(x => x.Domain).HasMaxLength(253);
-            _ = modelBuilder.Entity<BlockedEmailDomain>().HasData(EmailDomains.DefaultBlocked.Select(domain => new BlockedEmailDomain { Domain = domain }));
-            _ = modelBuilder.Entity<Tenant>().HasKey(x => x.Id);
-            _ = modelBuilder.Entity<Tenant>().Property(x => x.Name).HasMaxLength(256).IsRequired();
-            _ = modelBuilder.Entity<TenantLookup>().HasKey(x => new { x.Source, x.Value });
-            _ = modelBuilder.Entity<TenantLookup>().Property(x => x.Value).HasMaxLength(320);
-            _ = modelBuilder.Entity<TenantLookup>().HasOne(x => x.Tenant).WithMany().HasForeignKey(x => x.TenantId).OnDelete(DeleteBehavior.Cascade);
+            _modelCreatorFunc().CreateModel(modelBuilder);
         }
 
-        private Task<bool> IsDirectoryOfTenantAsync(string directory, Guid tenantId, CancellationToken cancellationToken)
+        private Task<bool> IsDirectoryOfTenantAsync(string directory, int tenantId, CancellationToken cancellationToken)
         {
             return Lookups.AnyAsync(x => x.Source == TenantLookupSource.EntraTenantId && x.Value == directory && x.TenantId == tenantId, cancellationToken);
         }

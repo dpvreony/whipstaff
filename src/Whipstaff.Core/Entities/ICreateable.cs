@@ -12,8 +12,8 @@ namespace Whipstaff.Core.Entities
     public interface ICreateable
     {
         /// <summary>
-        /// Gets when the entity was created.
+        /// Gets or sets when the entity was created.
         /// </summary>
-        DateTimeOffset Created { get; }
+        DateTimeOffset Created { get; set; }
     }
 }

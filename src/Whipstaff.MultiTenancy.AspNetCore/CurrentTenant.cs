@@ -10,7 +10,7 @@ namespace Whipstaff.MultiTenancy.AspNetCore
     public sealed class CurrentTenant
     {
         /// <summary>Gets the resolved tenant ID, or null outside tenant middleware.</summary>
-        public Guid? Id { get; internal set; }
+        public int? Id { get; internal set; }
 
         /// <summary>Gets the resolved tenant display name, or null outside tenant middleware.</summary>
         public string? Name { get; internal set; }

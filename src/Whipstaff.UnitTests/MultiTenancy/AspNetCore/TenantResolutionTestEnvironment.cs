@@ -44,7 +44,7 @@ namespace Whipstaff.UnitTests.MultiTenancy.AspNetCore
         }
 
         /// <summary>Gets the tenant ID used by seeded data.</summary>
-        public static Guid TenantId { get; } = Guid.Parse("e43f729c-dc7b-4e84-9fd8-682b3d01d93e");
+        public static int TenantId { get; } = 1;
 
         /// <summary>Gets the lookup database factory.</summary>
         public TenantLookupDbContextFactory Factory { get; }

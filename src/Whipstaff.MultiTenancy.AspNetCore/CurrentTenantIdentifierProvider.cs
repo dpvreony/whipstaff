@@ -7,7 +7,7 @@ using Whipstaff.EntityFramework.MultiTenancy.SingleDatabase;
 
 namespace Whipstaff.MultiTenancy.AspNetCore
 {
-    internal sealed class CurrentTenantIdentifierProvider : ITenantIdentifierProvider<Guid>
+    internal sealed class CurrentTenantIdentifierProvider : ITenantIdentifierProvider<int>
     {
         private readonly CurrentTenant _currentTenant;
 
@@ -16,6 +16,6 @@ namespace Whipstaff.MultiTenancy.AspNetCore
             _currentTenant = currentTenant;
         }
 
-        public Guid TenantId => _currentTenant.Id ?? throw new InvalidOperationException("No tenant has been resolved.");
+        public int TenantId => _currentTenant.Id ?? throw new InvalidOperationException("No tenant has been resolved.");
     }
 }

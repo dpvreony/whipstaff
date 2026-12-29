@@ -3,14 +3,24 @@
 // See the LICENSE file in the project root for full license information.
 
 using System;
+using Whipstaff.Core.Entities;
 using Whipstaff.MultiTenancy;
 using Whipstaff.MultiTenancy.Internal;
 
 namespace Whipstaff.MultiTenancy.AspNetCore
 {
     /// <summary>A unique lookup key associated with a tenant.</summary>
-    public sealed class TenantLookup
+    public sealed class TenantLookup : IIntId, IModifiable
     {
+        /// <inheritdoc />
+        public int Id { get; set; }
+
+        /// <inheritdoc />
+        public DateTimeOffset Created { get; set; }
+
+        /// <inheritdoc />
+        public DateTimeOffset Modified { get; set; }
+
         /// <summary>Gets or sets the lookup source.</summary>
         public TenantLookupSource Source { get; set; }
 
@@ -18,7 +28,7 @@ namespace Whipstaff.MultiTenancy.AspNetCore
         public required string Value { get; set; }
 
         /// <summary>Gets or sets the associated tenant ID.</summary>
-        public Guid TenantId { get; set; }
+        public int TenantId { get; set; }
 
         /// <summary>Gets or sets the associated tenant.</summary>
         public Tenant Tenant { get; set; } = null!;

@@ -8,7 +8,6 @@ using System.Security.Cryptography;
 using System.Threading;
 using System.Threading.Tasks;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore.ChangeTracking;
 using Microsoft.EntityFrameworkCore.Diagnostics;
 
 namespace Whipstaff.MultiTenancy
@@ -31,11 +30,17 @@ namespace Whipstaff.MultiTenancy
         {
             ArgumentNullException.ThrowIfNull(eventData);
             var context = eventData.Context!;
-            foreach (var entry in GetPinChanges(context))
+            foreach (var change in GetPinChanges(context))
             {
-                var pin = _domainPin(entry.Entity)!.Value;
-                var existing = context.Set<TenantDomainVerification>().SingleOrDefault(x => x.Domain == pin.Domain);
-                Apply(context, entry.State, pin, existing);
+                if (change.Before is { } before && before.Domain != change.After?.Domain)
+                {
+                    Remove(context, context.Set<TenantDomainVerification>().SingleOrDefault(x => x.Domain == before.Domain));
+                }
+
+                if (change.After is { } after)
+                {
+                    Replace(context, change, context.Set<TenantDomainVerification>().SingleOrDefault(x => x.Domain == after.Domain));
+                }
             }
 
             return result;
@@ -49,59 +54,68 @@ namespace Whipstaff.MultiTenancy
         {
             ArgumentNullException.ThrowIfNull(eventData);
             var context = eventData.Context!;
-            foreach (var entry in GetPinChanges(context))
+            foreach (var change in GetPinChanges(context))
             {
-                var pin = _domainPin(entry.Entity)!.Value;
-                var existing = await context.Set<TenantDomainVerification>()
-                    .SingleOrDefaultAsync(x => x.Domain == pin.Domain, cancellationToken)
-                    .ConfigureAwait(false);
-                Apply(context, entry.State, pin, existing);
+                if (change.Before is { } before && before.Domain != change.After?.Domain)
+                {
+                    var old = await context.Set<TenantDomainVerification>()
+                        .SingleOrDefaultAsync(x => x.Domain == before.Domain, cancellationToken)
+                        .ConfigureAwait(false);
+                    Remove(context, old);
+                }
+
+                if (change.After is { } after)
+                {
+                    var current = await context.Set<TenantDomainVerification>()
+                        .SingleOrDefaultAsync(x => x.Domain == after.Domain, cancellationToken)
+                        .ConfigureAwait(false);
+                    Replace(context, change, current);
+                }
             }
 
             return result;
         }
 
-        private static void Apply(
-            DbContext context,
-            EntityState state,
-            (string Domain, string TenantId) pin,
-            TenantDomainVerification? existing)
+        private static void Remove(DbContext context, TenantDomainVerification? verification)
         {
-            if (state == EntityState.Modified && existing?.TenantId == pin.TenantId)
+            if (verification != null)
+            {
+                _ = context.Remove(verification);
+            }
+        }
+
+        private static void Replace(DbContext context, PinChange change, TenantDomainVerification? existing)
+        {
+            var after = change.After!.Value;
+            if (change.State == EntityState.Modified && change.Before == change.After && existing?.TenantId == after.TenantId)
             {
                 return;
             }
 
             // A new or moved pin starts again, so an earlier result can never verify it.
-            if (existing != null)
-            {
-                _ = context.Remove(existing);
-            }
-
-            if (state == EntityState.Deleted)
-            {
-                return;
-            }
-
-            var now = DateTime.UtcNow;
+            Remove(context, existing);
             _ = context.Add(new TenantDomainVerification
             {
-                Id = Guid.NewGuid(),
-                Domain = pin.Domain,
-                TenantId = pin.TenantId,
+                Domain = after.Domain,
+                TenantId = after.TenantId,
                 Token = RandomNumberGenerator.GetHexString(32, true),
                 Status = DomainVerificationStatus.Pending,
-                CreatedUtc = now,
-                NextCheckDueUtc = now,
+                NextCheckDueUtc = DateTime.UtcNow,
             });
         }
 
-        private EntityEntry[] GetPinChanges(DbContext context)
+        private PinChange[] GetPinChanges(DbContext context)
         {
             return context.ChangeTracker.Entries()
-                .Where(entry => entry.State is EntityState.Added or EntityState.Modified or EntityState.Deleted
-                    && _domainPin(entry.Entity) != null)
+                .Where(entry => entry.State is EntityState.Added or EntityState.Modified or EntityState.Deleted)
+                .Select(entry => new PinChange(
+                    entry.State,
+                    entry.State == EntityState.Added ? null : _domainPin(entry.OriginalValues.ToObject()),
+                    entry.State == EntityState.Deleted ? null : _domainPin(entry.Entity)))
+                .Where(change => change.Before != null || change.After != null)
                 .ToArray();
         }
+
+        private readonly record struct PinChange(EntityState State, (string Domain, string TenantId)? Before, (string Domain, string TenantId)? After);
     }
 }
