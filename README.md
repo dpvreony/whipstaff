@@ -18,7 +18,7 @@ This repository is organized as a multi-project .NET solution (Whipstaff.sln) co
 
 ## Standalone tenant lookup
 
-`Whipstaff.MultiTenancy.AspNetCore` resolves tenants without Finbuckle or ABP. Select one source: `EntraTenantId`, `Email`, or `HostPrefix`. There is no fallback between sources. Install an EF Core provider and configure the host-level lookup database, for example:
+`Whipstaff.MultiTenancy.AspNetCore` resolves tenants without using Finbuckle or ABP, although it references `Whipstaff.AspNetCore` for shared key reading and so brings in that package's dependencies. Select one source: `EntraTenantId`, `Email`, or `HostPrefix`. There is no fallback between sources. Install an EF Core provider and configure the host-level lookup database, for example:
 
 ```csharp
 using Microsoft.EntityFrameworkCore;
@@ -50,9 +50,17 @@ lookupDb.Lookups.Add(new TenantLookup
 await lookupDb.SaveChangesAsync();
 ```
 
-Downstream request-scoped services can inject `CurrentTenant` and read its `Id` and `Name`. They are null outside the tenant middleware's downstream pipeline. Missing, invalid, unknown, and inactive tenants receive 404 without invoking the remaining pipeline; database errors propagate. Apply middleware only to tenant-bound branches if health checks or other endpoints need to bypass it. It does not authorize users: applications must independently verify tenant membership. For EF Core data, see [Tenant data isolation](#tenant-data-isolation).
+Downstream request-scoped services can inject `CurrentTenant` and read its `Id` and `Name`. They are null outside the tenant middleware's downstream pipeline. Missing, invalid, unknown, and inactive tenants receive 404 without invoking the remaining pipeline; database errors propagate. With Entra ID or email lookup, an anonymous request is instead sent the default authentication challenge, if one is configured.
 
-For Entra or email lookups, authenticate **before** `UseStandaloneTenantResolution()` using a tenant-independent scheme that validates issuer, signature and audience. Only authenticated `tid` or mapped Microsoft tenant ID claims, and `email` or mapped email claims, are accepted; missing or conflicting claims do not resolve. Email claims can be missing, mutable, or unverified and are not proof of identity or authorization. Prefer stable Entra IDs.
+Endpoints which must work without a tenant, such as sign in pages and health checks, can opt out with `[SkipTenantResolution]` or `.SkipTenantResolution()`; `CurrentTenant` is null there. If you call `UseRouting()` yourself, call it before the tenant middleware.
+
+```csharp
+app.MapHealthChecks("/health").SkipTenantResolution();
+```
+
+Resolution does not authorize users: see [Tenant membership](#tenant-membership). For EF Core data, see [Tenant data isolation](#tenant-data-isolation).
+
+For Entra or email lookups, authenticate **before** `UseStandaloneTenantResolution()` using a tenant-independent scheme that validates issuer, signature and audience. Only authenticated `tid` or mapped Microsoft tenant ID claims, and `email` or mapped email claims, are accepted; missing or conflicting claims do not resolve. When an Entra ID identity (one with `tid`) has no email claim, an email shaped `preferred_username` is used. Email claims and `preferred_username` can be missing, mutable, or unverified and are not proof of identity or authorization. Prefer stable Entra IDs.
 
 For host lookups, only one prefix label under the configured parent domain is accepted. The middleware reads `Request.Host`, never raw `X-Forwarded-Host`. Behind a proxy or WAF configure forwarded-header middleware with explicit known proxies or networks, allowed hosts, and an appropriate forward limit; ensure the edge overwrites untrusted forwarded headers and block direct access. Configure host filtering and enforce tenant authorization separately. See [ASP.NET Core proxy configuration](https://learn.microsoft.com/aspnet/core/host-and-deploy/proxy-load-balancer).
 
@@ -94,9 +102,9 @@ lookupDb.Lookups.Add(new TenantLookup
 await lookupDb.SaveChangesAsync();
 ```
 
-For Entra ID or email resolution, configure an authentication scheme that validates the token issuer, audience and signature, and put `UseAuthentication()` **before** `UseMultiTenant()` so authenticated claims are available. The resolver accepts `tid` or the mapped Microsoft tenant ID claim, and `email` or the mapped email claim; missing, conflicting, or unauthenticated claims do not resolve. This ordering requires authentication that does not itself depend on the tenant being resolved. Email claims may be absent, mutable or not verified; they must not be used as proof of identity or authorization. Prefer stable Entra tenant IDs when possible.
+For Entra ID or email resolution, configure an authentication scheme that validates the token issuer, audience and signature, and put `UseAuthentication()` **before** `UseMultiTenant()` so authenticated claims are available. The resolver accepts `tid` or the mapped Microsoft tenant ID claim, and `email` or the mapped email claim; missing, conflicting, or unauthenticated claims do not resolve. When an Entra ID identity has no email claim, an email shaped `preferred_username` is used. This ordering requires authentication that does not itself depend on the tenant being resolved. Email claims may be absent, mutable or not verified; they must not be used as proof of identity or authorization. Prefer stable Entra tenant IDs when possible.
 
-For hostname resolution, the host must be exactly one label under the configured parent domain. The resolver reads `Request.Host`, never raw `X-Forwarded-Host`. Behind a proxy or WAF, configure ASP.NET Core forwarded headers with explicit known proxy addresses or networks, an appropriate forward limit and allowed hosts, and run it before tenant resolution. Ensure the edge overwrites untrusted forwarded headers and direct access to the application is restricted. Also configure host filtering at the edge/application. A hostname selects a tenant; it does not authorize a user for that tenant. Applications must reject unresolved tenants where required and independently enforce tenant membership and authorization for every request.
+For hostname resolution, the host must be exactly one label under the configured parent domain. The resolver reads `Request.Host`, never raw `X-Forwarded-Host`. Behind a proxy or WAF, configure ASP.NET Core forwarded headers with explicit known proxy addresses or networks, an appropriate forward limit and allowed hosts, and run it before tenant resolution. Ensure the edge overwrites untrusted forwarded headers and direct access to the application is restricted. Also configure host filtering at the edge/application. A hostname selects a tenant; it does not authorize a user for that tenant. Applications must reject unresolved tenants where required and enforce authorization for every request; see [Tenant membership](#tenant-membership).
 
 See [Finbuckle stores](https://www.finbuckle.com/Docs/v10.2.0/Stores) and [ASP.NET Core proxy configuration](https://learn.microsoft.com/aspnet/core/host-and-deploy/proxy-load-balancer) for provider and proxy setup.
 
@@ -145,6 +153,19 @@ await lookupDb.SaveChangesAsync();
 Registration replaces ABP's existing tenant contributors and disables `FallbackTenant`, so query-string, route, header and cookie resolution do not apply. An authenticated ABP user's existing tenant ID takes precedence. An authenticated ABP host user remains a host user with hostname resolution; with Entra ID or email resolution, an authenticated host user **without** an ABP tenant claim can instead resolve to the mapped tenant. Enable those identity mappings only when that behavior is intended. An unmatched key resolves to ABP's host context, not an HTTP error: explicitly deny unresolved requests on tenant-only endpoints. Ensure later option configuration does not re-enable fallback or add other contributors. The identity, email, host, proxy and independent tenant-authorization precautions described above apply equally to ABP.
 
 See [ABP multi-tenancy](https://abp.io/docs/10.7/framework/architecture/multi-tenancy) and the [ABP tenant management module](https://abp.io/docs/10.7/modules/tenant-management).
+
+## Tenant membership
+
+With hostname resolution, a user of one tenant can request another tenant's host. The standalone and Finbuckle integrations can reject that with 403. Choose the claim which proves membership, `EntraTenantId` or `Email`, and provision lookup rows of that source for each tenant alongside its host rows.
+
+```csharp
+app.UseAuthentication();
+app.UseAuthorization();
+app.UseStandaloneTenantMembershipValidation(TenantLookupSource.EntraTenantId);
+// Finbuckle: app.UseLookupTenantMembershipValidation(TenantLookupSource.EntraTenantId);
+```
+
+This is **not enabled automatically**. Add it after tenant resolution, `UseAuthentication()` and `UseAuthorization()`, so that users authenticated by an endpoint's own scheme are checked too. Anonymous requests and requests without a tenant pass through, so still require authorization on protected endpoints. A signed in user with a missing or unmapped claim is rejected. Each `(Source, Value)` key belongs to one tenant, so a directory or email address cannot be a member of several. Prefer `EntraTenantId`: email claims can be set by another directory's administrator.
 
 ## Tenant data isolation
 

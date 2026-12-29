@@ -10,6 +10,7 @@ using Finbuckle.MultiTenant.Abstractions;
 using Finbuckle.MultiTenant.AspNetCore.Extensions;
 using Finbuckle.MultiTenant.EntityFrameworkCore.Extensions;
 using Finbuckle.MultiTenant.Extensions;
+using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
@@ -53,6 +54,26 @@ namespace Whipstaff.AspNetCore.MultiTenancy
             return services.AddMultiTenant<TenantInfo>()
                 .WithHttpContextStrategy(context => ResolveIdentifierAsync(context, source, hostDomain))
                 .WithEFCoreStore<TenantLookupDbContext, TenantInfo>();
+        }
+
+        /// <summary>
+        /// Rejects authenticated users who do not belong to the resolved tenant with a 403 status. Add this after
+        /// <c>UseMultiTenant</c>, authentication and authorization.
+        /// </summary>
+        /// <param name="app">The application builder.</param>
+        /// <param name="membershipSource">The claim whose lookup rows define membership: Entra tenant ID or email.</param>
+        /// <returns>The original application builder.</returns>
+        public static IApplicationBuilder UseLookupTenantMembershipValidation(
+            this IApplicationBuilder app,
+            TenantLookupSource membershipSource)
+        {
+            ArgumentNullException.ThrowIfNull(app);
+            if (membershipSource is not (TenantLookupSource.EntraTenantId or TenantLookupSource.Email))
+            {
+                throw new ArgumentOutOfRangeException(nameof(membershipSource));
+            }
+
+            return app.UseMiddleware<TenantMembershipMiddleware>(membershipSource);
         }
 
         private static async Task<string?> ResolveIdentifierAsync(HttpContext context, TenantLookupSource source, string? hostDomain)

@@ -27,7 +27,8 @@ namespace Whipstaff.UnitTests.MultiTenancy.AspNetCore
         /// </summary>
         /// <param name="source">The lookup source.</param>
         /// <param name="loggerFactory">The logger factory.</param>
-        public TenantResolutionTestEnvironment(TenantLookupSource source, ILoggerFactory loggerFactory)
+        /// <param name="configureServices">Registers additional services.</param>
+        public TenantResolutionTestEnvironment(TenantLookupSource source, ILoggerFactory loggerFactory, Action<IServiceCollection>? configureServices = null)
         {
             _connection = new SqliteConnection("Data Source=:memory:");
             _connection.Open();
@@ -36,6 +37,7 @@ namespace Whipstaff.UnitTests.MultiTenancy.AspNetCore
             _ = services.AddSingleton(loggerFactory);
             _ = services.AddLogging();
             _ = services.AddStandaloneTenantResolution(options => options.UseSqlite(_connection), source, "example.com");
+            configureServices?.Invoke(services);
             _provider = services.BuildServiceProvider();
             _scope = _provider.CreateAsyncScope();
             CurrentTenant = _scope.ServiceProvider.GetRequiredService<CurrentTenant>();
@@ -71,6 +73,19 @@ namespace Whipstaff.UnitTests.MultiTenancy.AspNetCore
         {
             var app = new ApplicationBuilder(_provider);
             _ = app.UseStandaloneTenantResolution();
+            app.Run(next);
+            return app.Build();
+        }
+
+        /// <summary>Builds a pipeline with tenant resolution and membership validation.</summary>
+        /// <param name="membershipSource">The claim defining membership.</param>
+        /// <param name="next">The terminal delegate.</param>
+        /// <returns>The pipeline.</returns>
+        public RequestDelegate BuildMembershipPipeline(TenantLookupSource membershipSource, RequestDelegate next)
+        {
+            var app = new ApplicationBuilder(_provider);
+            _ = app.UseStandaloneTenantResolution();
+            _ = app.UseStandaloneTenantMembershipValidation(membershipSource);
             app.Run(next);
             return app.Build();
         }

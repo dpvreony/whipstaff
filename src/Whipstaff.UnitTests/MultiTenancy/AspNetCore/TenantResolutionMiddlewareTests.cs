@@ -109,6 +109,118 @@ namespace Whipstaff.UnitTests.MultiTenancy.AspNetCore
                 Assert.Null(environment.CurrentTenant.Name);
             }
 
+            /// <summary>Anonymous requests are challenged when the tenant depends on who signs in.</summary>
+            /// <returns>The test task.</returns>
+            [Fact]
+            public async Task ChallengesAnonymousRequestAsync()
+            {
+                await using var environment = new TenantResolutionTestEnvironment(
+                    TenantLookupSource.Email,
+                    LoggerFactory,
+                    services => _ = services.AddAuthentication("cookie").AddCookie("cookie"));
+                var context = environment.CreateContext();
+                var invoked = false;
+
+                await environment.RunAsync(context, _ =>
+                {
+                    invoked = true;
+                    return Task.CompletedTask;
+                });
+
+                Assert.False(invoked);
+                Assert.Equal(StatusCodes.Status302Found, context.Response.StatusCode);
+            }
+
+            /// <summary>Endpoints can opt out of needing a tenant.</summary>
+            /// <returns>The test task.</returns>
+            [Fact]
+            public async Task SkipsMarkedEndpointAsync()
+            {
+                await using var environment = new TenantResolutionTestEnvironment(TenantLookupSource.Email, LoggerFactory);
+                var context = environment.CreateContext();
+                context.SetEndpoint(new Endpoint(null, new EndpointMetadataCollection(new SkipTenantResolutionAttribute()), "health"));
+                var invoked = false;
+
+                await environment.RunAsync(context, _ =>
+                {
+                    invoked = true;
+                    return Task.CompletedTask;
+                });
+
+                Assert.True(invoked);
+                Assert.Null(environment.CurrentTenant.Id);
+            }
+
+            /// <summary>Signed in users can only use a tenant they belong to.</summary>
+            /// <param name="email">The user's email, or null for an anonymous request.</param>
+            /// <param name="expectedStatus">The expected response status.</param>
+            /// <returns>The test task.</returns>
+            [Theory]
+            [InlineData("member@example.com", StatusCodes.Status200OK)]
+            [InlineData("outsider@example.com", StatusCodes.Status403Forbidden)]
+            [InlineData("", StatusCodes.Status403Forbidden)]
+            [InlineData(null, StatusCodes.Status200OK)]
+            public async Task ValidatesMembershipAsync(string? email, int expectedStatus)
+            {
+                await using var environment = new TenantResolutionTestEnvironment(TenantLookupSource.HostPrefix, LoggerFactory);
+                await environment.SeedAsync(TenantLookupSource.HostPrefix, "customer");
+                await using (var database = environment.Factory.CreateDbContext())
+                {
+                    _ = database.Lookups.Add(new TenantLookup
+                    {
+                        Source = TenantLookupSource.Email,
+                        Value = TenantLookup.Normalize(TenantLookupSource.Email, "member@example.com"),
+                        TenantId = TenantResolutionTestEnvironment.TenantId,
+                    });
+                    _ = await database.SaveChangesAsync(TestContext.Current.CancellationToken);
+                }
+
+                var context = environment.CreateContext();
+                context.Request.Host = new HostString("customer.example.com");
+                if (email != null)
+                {
+                    context.User = new ClaimsPrincipal(new ClaimsIdentity(new[] { new Claim("email", email) }, "test"));
+                }
+
+                await environment.BuildMembershipPipeline(TenantLookupSource.Email, _ => Task.CompletedTask)(context);
+
+                Assert.Equal(expectedStatus, context.Response.StatusCode);
+            }
+
+            /// <summary>Falls back to an email shaped preferred username from an Entra ID identity only.</summary>
+            /// <param name="preferredUsername">The preferred_username claim.</param>
+            /// <param name="email">The email claim, if any.</param>
+            /// <param name="fromEntra">Whether the identity has an Entra tenant ID.</param>
+            /// <param name="expectedStatus">The expected response status.</param>
+            /// <returns>The test task.</returns>
+            [Theory]
+            [InlineData("user@example.com", null, true, StatusCodes.Status200OK)]
+            [InlineData("other@example.com", "user@example.com", true, StatusCodes.Status200OK)]
+            [InlineData("user@example.com", "other@example.com", true, StatusCodes.Status404NotFound)]
+            [InlineData("user@example.com", null, false, StatusCodes.Status404NotFound)]
+            public async Task ReadsPreferredUsernameAsync(string preferredUsername, string? email, bool fromEntra, int expectedStatus)
+            {
+                await using var environment = new TenantResolutionTestEnvironment(TenantLookupSource.Email, LoggerFactory);
+                await environment.SeedAsync(TenantLookupSource.Email, "user@example.com");
+                var identity = new ClaimsIdentity(new[] { new Claim("preferred_username", preferredUsername) }, "test");
+                if (email != null)
+                {
+                    identity.AddClaim(new Claim("email", email));
+                }
+
+                if (fromEntra)
+                {
+                    identity.AddClaim(new Claim("tid", "e8d07018-b993-4415-a986-293492239457"));
+                }
+
+                var context = environment.CreateContext();
+                context.User = new ClaimsPrincipal(identity);
+
+                await environment.RunAsync(context, _ => Task.CompletedTask);
+
+                Assert.Equal(expectedStatus, context.Response.StatusCode);
+            }
+
             /// <summary>Untrusted or conflicting claims cannot select a tenant.</summary>
             /// <param name="authenticated">Whether the identity is authenticated.</param>
             /// <param name="conflicting">Whether the identity contains conflicting claims.</param>

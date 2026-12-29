@@ -22,6 +22,55 @@ namespace Whipstaff.UnitTests.Features.MultiTenancy
     /// <summary>Unit Tests for the Finbuckle tenant resolution extensions.</summary>
     public static class TenantResolutionExtensionsTests
     {
+        /// <summary>Unit Tests for the UseLookupTenantMembershipValidation method.</summary>
+        public sealed class UseLookupTenantMembershipValidationMethod : TestWithLoggingBase
+        {
+            /// <summary>
+            /// Initializes a new instance of the <see cref="UseLookupTenantMembershipValidationMethod"/> class.
+            /// </summary>
+            /// <param name="output">XUnit test output helper instance.</param>
+            public UseLookupTenantMembershipValidationMethod(ITestOutputHelper output)
+                : base(output)
+            {
+            }
+
+            /// <summary>Signed in users can only use a tenant they belong to.</summary>
+            /// <param name="entraId">The user's Entra tenant ID.</param>
+            /// <param name="expectedStatus">The expected response status.</param>
+            /// <returns>The test task.</returns>
+            [Theory]
+            [InlineData("e8d07018-b993-4415-a986-293492239457", StatusCodes.Status200OK)]
+            [InlineData("9232d548-f503-4635-a6bf-6c185db7e46f", StatusCodes.Status403Forbidden)]
+            public async Task ValidatesMembershipAsync(string entraId, int expectedStatus)
+            {
+                await using var environment = new TenantResolutionTestEnvironment(TenantLookupSource.HostPrefix, LoggerFactory);
+                await environment.Factory.SeedAsync(TenantLookupSource.EntraTenantId, "e8d07018-b993-4415-a986-293492239457");
+                environment.RequestServices.GetRequiredService<IMultiTenantContextSetter>().MultiTenantContext =
+                    new MultiTenantContext<TenantInfo>(new TenantInfo { Id = "tenant-1", Identifier = "canonical" });
+                var context = new DefaultHttpContext
+                {
+                    RequestServices = environment.RequestServices,
+                    User = new ClaimsPrincipal(new ClaimsIdentity(new[] { new Claim("tid", entraId) }, "test")),
+                };
+                var app = new ApplicationBuilder(environment.RequestServices);
+                _ = app.UseLookupTenantMembershipValidation(TenantLookupSource.EntraTenantId);
+                app.Run(_ => Task.CompletedTask);
+
+                await app.Build()(context);
+
+                Assert.Equal(expectedStatus, context.Response.StatusCode);
+            }
+
+            /// <summary>Host names do not prove membership.</summary>
+            [Fact]
+            public void RejectsHostPrefixSource()
+            {
+                var app = new ApplicationBuilder(new ServiceCollection().BuildServiceProvider());
+
+                _ = Assert.Throws<ArgumentOutOfRangeException>(() => app.UseLookupTenantMembershipValidation(TenantLookupSource.HostPrefix));
+            }
+        }
+
         /// <summary>Unit Tests for the AddLookupTenantResolution method.</summary>
         public sealed class AddLookupTenantResolutionMethod : TestWithLoggingBase
         {

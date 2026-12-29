@@ -5,8 +5,10 @@
 using System;
 using System.Linq;
 using System.Threading.Tasks;
+using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using Whipstaff.MultiTenancy.Internal;
@@ -51,9 +53,20 @@ namespace Whipstaff.MultiTenancy.AspNetCore
             ArgumentNullException.ThrowIfNull(context);
             ArgumentNullException.ThrowIfNull(database);
             ArgumentNullException.ThrowIfNull(currentTenant);
+            if (context.GetEndpoint()?.Metadata.GetMetadata<SkipTenantResolutionAttribute>() != null)
+            {
+                await _next(context).ConfigureAwait(false);
+                return;
+            }
+
             var value = TenantKeyReader.Read(context, _options.Source == TenantLookupSource.HostPrefix, _options.Source == TenantLookupSource.EntraTenantId, _options.HostDomain);
             if (value == null)
             {
+                if (await TryChallengeAsync(context).ConfigureAwait(false))
+                {
+                    return;
+                }
+
                 MissingKey(_logger, _options.Source, null);
                 context.Response.StatusCode = StatusCodes.Status404NotFound;
                 return;
@@ -85,6 +98,23 @@ namespace Whipstaff.MultiTenancy.AspNetCore
                 currentTenant.Id = previousId;
                 currentTenant.Name = previousName;
             }
+        }
+
+        private async Task<bool> TryChallengeAsync(HttpContext context)
+        {
+            if (_options.Source == TenantLookupSource.HostPrefix || context.User.Identities.Any(identity => identity.IsAuthenticated))
+            {
+                return false;
+            }
+
+            var schemes = context.RequestServices.GetService<IAuthenticationSchemeProvider>();
+            if (schemes == null || await schemes.GetDefaultChallengeSchemeAsync().ConfigureAwait(false) == null)
+            {
+                return false;
+            }
+
+            await context.ChallengeAsync().ConfigureAwait(false);
+            return true;
         }
     }
 }

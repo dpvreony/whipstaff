@@ -14,9 +14,12 @@ namespace Whipstaff.MultiTenancy.Internal
     /// </summary>
     /// <remarks>Host-based keys must be a single DNS label preceding the configured host domain. Claim-based
     /// keys are read from the configured tenant ID or email claims; missing, conflicting, or invalid values are
-    /// rejected.</remarks>
+    /// rejected. Where an Entra ID identity has no email claim, an email shaped <c>preferred_username</c> is used.</remarks>
     public static class TenantKeyReader
     {
+        private static readonly string[] EntraTenantIdClaimTypes = ["tid", "http://schemas.microsoft.com/identity/claims/tenantid"];
+        private static readonly string[] EmailClaimTypes = ["email", ClaimTypes.Email];
+
         /// <summary>
         /// Reads the tenant key from the request host or authenticated identity claims.
         /// </summary>
@@ -48,17 +51,17 @@ namespace Whipstaff.MultiTenancy.Internal
                     : prefix;
             }
 
-            var claimTypes = entraSource
-                ? new[] { "tid", "http://schemas.microsoft.com/identity/claims/tenantid" }
-                : new[] { "email", ClaimTypes.Email };
-            var values = context.User.Identities
-                .Where(identity => identity.IsAuthenticated)
-                .SelectMany(identity => identity.Claims)
-                .Where(claim => claimTypes.Contains(claim.Type, StringComparer.Ordinal) && !string.IsNullOrWhiteSpace(claim.Value))
-                .Select(claim => claim.Value.Trim())
-                .Distinct(StringComparer.OrdinalIgnoreCase)
-                .Take(2)
-                .ToArray();
+            var identities = context.User.Identities.Where(identity => identity.IsAuthenticated).ToArray();
+            var values = ReadClaims(identities, entraSource ? EntraTenantIdClaimTypes : EmailClaimTypes);
+            if (!entraSource && values.Length == 0)
+            {
+                // Other identity providers may let users choose preferred_username, so only trust it from Entra ID.
+                var entraIdentities = identities.Where(identity => ReadClaims([identity], EntraTenantIdClaimTypes).Length > 0).ToArray();
+                values = ReadClaims(entraIdentities, ["preferred_username"])
+                    .Where(value => value.IndexOf('@', StringComparison.Ordinal) > 0 && value[^1] != '@')
+                    .ToArray();
+            }
+
             return values.Length != 1 || (entraSource && !Guid.TryParse(values[0], out _)) ? null : values[0];
         }
 
@@ -82,6 +85,17 @@ namespace Whipstaff.MultiTenancy.Internal
             }
 
             return hostSource ? value.ToLowerInvariant() : value.ToUpperInvariant();
+        }
+
+        private static string[] ReadClaims(ClaimsIdentity[] identities, string[] claimTypes)
+        {
+            return identities
+                .SelectMany(identity => identity.Claims)
+                .Where(claim => claimTypes.Contains(claim.Type, StringComparer.Ordinal) && !string.IsNullOrWhiteSpace(claim.Value))
+                .Select(claim => claim.Value.Trim())
+                .Distinct(StringComparer.OrdinalIgnoreCase)
+                .Take(2)
+                .ToArray();
         }
     }
 }

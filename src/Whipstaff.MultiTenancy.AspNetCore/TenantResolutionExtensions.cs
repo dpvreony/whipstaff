@@ -50,5 +50,37 @@ namespace Whipstaff.MultiTenancy.AspNetCore
             ArgumentNullException.ThrowIfNull(app);
             return app.UseMiddleware<TenantResolutionMiddleware>();
         }
+
+        /// <summary>
+        /// Rejects authenticated users who do not belong to the resolved tenant with a 403 status. Add this after
+        /// tenant resolution, authentication and authorization.
+        /// </summary>
+        /// <param name="app">The application builder.</param>
+        /// <param name="membershipSource">The claim whose lookup rows define membership: Entra tenant ID or email.</param>
+        /// <returns>The original application builder.</returns>
+        public static IApplicationBuilder UseStandaloneTenantMembershipValidation(
+            this IApplicationBuilder app,
+            TenantLookupSource membershipSource)
+        {
+            ArgumentNullException.ThrowIfNull(app);
+            if (membershipSource is not (TenantLookupSource.EntraTenantId or TenantLookupSource.Email))
+            {
+                throw new ArgumentOutOfRangeException(nameof(membershipSource));
+            }
+
+            return app.UseMiddleware<TenantMembershipMiddleware>(membershipSource);
+        }
+
+        /// <summary>Lets an endpoint run without a tenant. Routing must run before tenant resolution.</summary>
+        /// <typeparam name="TBuilder">The endpoint builder type.</typeparam>
+        /// <param name="builder">The endpoint builder.</param>
+        /// <returns>The original endpoint builder.</returns>
+        public static TBuilder SkipTenantResolution<TBuilder>(this TBuilder builder)
+            where TBuilder : IEndpointConventionBuilder
+        {
+            ArgumentNullException.ThrowIfNull(builder);
+            builder.Add(endpoint => endpoint.Metadata.Add(new SkipTenantResolutionAttribute()));
+            return builder;
+        }
     }
 }
