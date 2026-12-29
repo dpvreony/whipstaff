@@ -4,6 +4,7 @@
 
 using System;
 using Finbuckle.MultiTenant.Abstractions;
+using Whipstaff.MultiTenancy;
 using Whipstaff.MultiTenancy.Internal;
 
 namespace Whipstaff.AspNetCore.MultiTenancy
@@ -33,6 +34,11 @@ namespace Whipstaff.AspNetCore.MultiTenancy
             if (!Enum.IsDefined(source) || source == TenantLookupSource.None)
             {
                 throw new ArgumentOutOfRangeException(nameof(source));
+            }
+
+            if (source == TenantLookupSource.EmailDomain)
+            {
+                return EmailDomains.Normalize(value);
             }
 
             return TenantKeyReader.Normalize(value, source == TenantLookupSource.HostPrefix, source == TenantLookupSource.EntraTenantId);

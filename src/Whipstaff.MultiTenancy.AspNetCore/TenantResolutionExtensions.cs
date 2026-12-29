@@ -56,14 +56,14 @@ namespace Whipstaff.MultiTenancy.AspNetCore
         /// tenant resolution, authentication and authorization.
         /// </summary>
         /// <param name="app">The application builder.</param>
-        /// <param name="membershipSource">The claim whose lookup rows define membership: Entra tenant ID or email.</param>
+        /// <param name="membershipSource">The claim whose lookup rows define membership: Entra tenant ID, email or email domain.</param>
         /// <returns>The original application builder.</returns>
         public static IApplicationBuilder UseStandaloneTenantMembershipValidation(
             this IApplicationBuilder app,
             TenantLookupSource membershipSource)
         {
             ArgumentNullException.ThrowIfNull(app);
-            if (membershipSource is not (TenantLookupSource.EntraTenantId or TenantLookupSource.Email))
+            if (membershipSource is not (TenantLookupSource.EntraTenantId or TenantLookupSource.Email or TenantLookupSource.EmailDomain))
             {
                 throw new ArgumentOutOfRangeException(nameof(membershipSource));
             }

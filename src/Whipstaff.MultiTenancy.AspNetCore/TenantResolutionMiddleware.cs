@@ -11,6 +11,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
+using Whipstaff.MultiTenancy;
 using Whipstaff.MultiTenancy.Internal;
 
 namespace Whipstaff.MultiTenancy.AspNetCore
@@ -72,13 +73,17 @@ namespace Whipstaff.MultiTenancy.AspNetCore
                 return;
             }
 
-            var normalized = TenantLookup.Normalize(_options.Source, value);
+            // An unusable email address becomes an empty key, which matches no row.
+            var key = _options.Source == TenantLookupSource.EmailDomain ? EmailDomains.FromAddress(value) : value;
+            var normalized = key == null ? string.Empty : TenantLookup.Normalize(_options.Source, key);
             var tenant = await database.Lookups.AsNoTracking()
                 .Where(x => x.Source == _options.Source && x.Value == normalized && x.Tenant.IsActive)
                 .Select(x => new { x.Tenant.Id, x.Tenant.Name })
                 .SingleOrDefaultAsync(context.RequestAborted)
                 .ConfigureAwait(false);
-            if (tenant == null)
+            if (tenant == null ||
+                (_options.Source is TenantLookupSource.Email or TenantLookupSource.EmailDomain &&
+                 !await database.IsEmailTrustedAsync(context, value, tenant.Id, context.RequestAborted).ConfigureAwait(false)))
             {
                 MissingTenant(_logger, _options.Source, null);
                 context.Response.StatusCode = StatusCodes.Status404NotFound;

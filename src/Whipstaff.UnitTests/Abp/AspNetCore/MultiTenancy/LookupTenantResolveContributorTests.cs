@@ -14,6 +14,7 @@ using Microsoft.Extensions.Options;
 using NetTestRegimentation.XUnit.Logging;
 using Volo.Abp.Security.Claims;
 using Whipstaff.Abp.AspNetCore.MultiTenancy;
+using Whipstaff.MultiTenancy;
 using Xunit;
 
 namespace Whipstaff.UnitTests.Abp.AspNetCore.MultiTenancy
@@ -52,6 +53,45 @@ namespace Whipstaff.UnitTests.Abp.AspNetCore.MultiTenancy
                 environment.HttpContext.User = new ClaimsPrincipal(new ClaimsIdentity(claims, authenticated ? "test" : null));
                 var result = await environment.Resolver.ResolveTenantIdOrNameAsync();
                 Assert.Null(result.TenantIdOrName);
+            }
+
+            /// <summary>Email domains only resolve when the user's directory also belongs to the tenant.</summary>
+            /// <param name="directory">The tid claim.</param>
+            /// <param name="resolves">Whether the tenant resolves.</param>
+            /// <returns>The test task.</returns>
+            [Theory]
+            [InlineData("e8d07018-b993-4415-a986-293492239457", true)]
+            [InlineData("9232d548-f503-4635-a6bf-6c185db7e46f", false)]
+            public async Task ResolvesPinnedEmailDomainAsync(string directory, bool resolves)
+            {
+                await using var environment = new TenantResolutionTestEnvironment(TenantLookupSource.EmailDomain, LoggerFactory);
+                await environment.SeedAsync(TenantLookupSource.EmailDomain, "example.com");
+                await environment.SeedAsync(TenantLookupSource.EntraTenantId, "e8d07018-b993-4415-a986-293492239457");
+                environment.HttpContext.User = TenantResolutionTestEnvironment.Principal(new Claim("email", "user@Example.com"), new Claim("tid", directory));
+
+                var result = await environment.Resolver.ResolveTenantIdOrNameAsync();
+
+                Assert.Equal(resolves ? TenantResolutionTestEnvironment.TenantId.ToString("D") : null, result.TenantIdOrName);
+            }
+
+            /// <summary>A verified owner of a pinned domain has its directory registered.</summary>
+            /// <returns>The test task.</returns>
+            [Fact]
+            public async Task AutoRegistersDirectoryAsync()
+            {
+                await using var environment = new TenantResolutionTestEnvironment(
+                    TenantLookupSource.EmailDomain,
+                    LoggerFactory,
+                    services => _ = services.AddEntraDirectoryAutoRegistration());
+                await environment.SeedAsync(TenantLookupSource.EmailDomain, "example.com");
+                environment.HttpContext.User = TenantResolutionTestEnvironment.Principal(
+                    new Claim("email", "user@example.com"),
+                    new Claim("tid", "e8d07018-b993-4415-a986-293492239457"),
+                    new Claim("xms_edov", "true"));
+
+                var result = await environment.Resolver.ResolveTenantIdOrNameAsync();
+
+                Assert.Equal(TenantResolutionTestEnvironment.TenantId.ToString("D"), result.TenantIdOrName);
             }
 
             /// <summary>Existing ABP tenant claims have priority over external lookup keys.</summary>

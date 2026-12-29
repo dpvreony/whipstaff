@@ -18,7 +18,7 @@ This repository is organized as a multi-project .NET solution (Whipstaff.sln) co
 
 ## Standalone tenant lookup
 
-`Whipstaff.MultiTenancy.AspNetCore` resolves tenants without using Finbuckle or ABP, although it references `Whipstaff.AspNetCore` for shared key reading and so brings in that package's dependencies. Select one source: `EntraTenantId`, `Email`, or `HostPrefix`. There is no fallback between sources. Install an EF Core provider and configure the host-level lookup database, for example:
+`Whipstaff.MultiTenancy.AspNetCore` resolves tenants without using Finbuckle or ABP, although it references `Whipstaff.AspNetCore` for shared key reading and so brings in that package's dependencies. Select one source: `EntraTenantId`, `Email`, `EmailDomain`, or `HostPrefix`. There is no fallback between sources. See [Email domain pinning](#email-domain-pinning) for both email sources. Install an EF Core provider and configure the host-level lookup database, for example:
 
 ```csharp
 using Microsoft.EntityFrameworkCore;
@@ -66,7 +66,7 @@ For host lookups, only one prefix label under the configured parent domain is ac
 
 ## Tenant lookup with Finbuckle
 
-`Whipstaff.AspNetCore.MultiTenancy` provides a Finbuckle EF Core store and lookup table for resolving tenants by an authenticated Microsoft Entra tenant ID (`tid`), an authenticated email claim, or a hostname prefix. Choose one `TenantLookupSource` per registration; there is no automatic fallback between sources. For example, with an EF Core SQL Server provider installed:
+`Whipstaff.AspNetCore.MultiTenancy` provides a Finbuckle EF Core store and lookup table for resolving tenants by an authenticated Microsoft Entra tenant ID (`tid`), an authenticated email claim or [its domain](#email-domain-pinning), or a hostname prefix. Choose one `TenantLookupSource` per registration; there is no automatic fallback between sources. For example, with an EF Core SQL Server provider installed:
 
 ```csharp
 using Finbuckle.MultiTenant.AspNetCore.Extensions;
@@ -110,7 +110,7 @@ See [Finbuckle stores](https://www.finbuckle.com/Docs/v10.2.0/Stores) and [ASP.N
 
 ## Tenant lookup with ABP Framework
 
-`Whipstaff.Abp.AspNetCore` provides an independent ABP Framework integration for the same three lookup sources. It does not require the Finbuckle package. In an ABP application module that depends on `AbpAspNetCoreMultiTenancyModule`, configure ABP multi-tenancy and register **one** source in `ConfigureServices`, with a provider for the independent, host-level lookup database:
+`Whipstaff.Abp.AspNetCore` provides an independent ABP Framework integration for the same lookup sources. It does not require the Finbuckle package. In an ABP application module that depends on `AbpAspNetCoreMultiTenancyModule`, configure ABP multi-tenancy and register **one** source in `ConfigureServices`, with a provider for the independent, host-level lookup database:
 
 ```csharp
 using Microsoft.EntityFrameworkCore;
@@ -154,9 +154,62 @@ Registration replaces ABP's existing tenant contributors and disables `FallbackT
 
 See [ABP multi-tenancy](https://abp.io/docs/10.7/framework/architecture/multi-tenancy) and the [ABP tenant management module](https://abp.io/docs/10.7/modules/tenant-management).
 
+## Email domain pinning
+
+The `EmailDomain` source maps the domain of the user's email claim to a tenant, in all three integrations. A tenant can have any number of domains, and a domain can belong to only one tenant. Domains match exactly, so pin each subdomain you need.
+
+```csharp
+foreach (var domain in new[] { "contoso.com", "contoso.co.uk" })
+{
+    lookupDb.Lookups.Add(new TenantLookup
+    {
+        TenantId = id,
+        Source = TenantLookupSource.EmailDomain,
+        Value = TenantLookup.Normalize(TenantLookupSource.EmailDomain, domain),
+    });
+}
+
+// The directory the tenant's Entra users sign in from.
+lookupDb.Lookups.Add(new TenantLookup
+{
+    TenantId = id,
+    Source = TenantLookupSource.EntraTenantId,
+    Value = TenantLookup.Normalize(TenantLookupSource.EntraTenantId, entraDirectoryId),
+});
+await lookupDb.SaveChangesAsync();
+```
+
+**Entra ID users need a directory row.** Another directory's administrator can set any email claim. So when an identity has a `tid` claim, `Email` and `EmailDomain` matches (for resolution and membership) are only accepted if the matched tenant also has an `EntraTenantId` row for that directory. You can add the row yourself, or enable [auto registration](#entra-id-directory-auto-registration). Identities without `tid` come from other providers, whose email claims are trusted as they are: only use providers which verify email addresses.
+
+**Public domains are blocked.** The `BlockedEmailDomains` table applies to every tenant and to both email sources. A blocked domain also blocks its subdomains. It is seeded with common public providers, such as `gmail.com` and `hotmail.com` (see `EmailDomains.DefaultBlocked`). That list is not exhaustive, so add to it as needed:
+
+```csharp
+lookupDb.BlockedEmailDomains.Add(new BlockedEmailDomain { Domain = EmailDomains.Normalize("example.net") });
+await lookupDb.SaveChangesAsync();
+```
+
+`BlockedEmailDomain` and `EmailDomains` are in the `Whipstaff.MultiTenancy` namespace. Saving a blocked or unnormalized email value throws `InvalidOperationException`. Blocking a domain which is already in use stops it working immediately. Raw SQL and `ExecuteUpdate` bypass these save checks, although the block list is still applied to each request. Existing lookup databases need a new migration.
+
+### Entra ID directory auto registration
+
+Instead of provisioning each tenant's directory row, you can have it added on first use. Pin the tenant's email domains as above, then opt in (all three integrations):
+
+```csharp
+services.AddEntraDirectoryAutoRegistration();
+```
+
+In the Entra app registration, add the `email` and `xms_edov` optional claims to the token your application validates. Adding `acct` is also recommended. The directory is registered only when all of these are true:
+
+- the lookup or membership source is `Email` or `EmailDomain`, and the matched tenant pins the domain with an `EmailDomain` row;
+- the domain is not blocked, and the directory does not already belong to another tenant;
+- there is one authenticated identity, with `xms_edov` true for its `email` claim;
+- it is not a personal Microsoft account or a guest (`acct` is `1`, or `idp` names another provider).
+
+Anything else is rejected as before. `xms_edov` matters: without it, any directory's administrator could claim a pinned domain and register their own directory. A tenant can gain several directories, one for each that verifiably owns one of its domains. Each registration is logged as a warning. Removing a domain does not remove directory rows already registered from it, so delete those too. The application needs write access to the lookup database in this mode.
+
 ## Tenant membership
 
-With hostname resolution, a user of one tenant can request another tenant's host. The standalone and Finbuckle integrations can reject that with 403. Choose the claim which proves membership, `EntraTenantId` or `Email`, and provision lookup rows of that source for each tenant alongside its host rows.
+With hostname resolution, a user of one tenant can request another tenant's host. The standalone and Finbuckle integrations can reject that with 403. Choose the claim which proves membership, `EntraTenantId`, `Email` or `EmailDomain`, and provision lookup rows of that source for each tenant alongside its host rows.
 
 ```csharp
 app.UseAuthentication();
@@ -165,7 +218,7 @@ app.UseStandaloneTenantMembershipValidation(TenantLookupSource.EntraTenantId);
 // Finbuckle: app.UseLookupTenantMembershipValidation(TenantLookupSource.EntraTenantId);
 ```
 
-This is **not enabled automatically**. Add it after tenant resolution, `UseAuthentication()` and `UseAuthorization()`, so that users authenticated by an endpoint's own scheme are checked too. Anonymous requests and requests without a tenant pass through, so still require authorization on protected endpoints. A signed in user with a missing or unmapped claim is rejected. Each `(Source, Value)` key belongs to one tenant, so a directory or email address cannot be a member of several. Prefer `EntraTenantId`: email claims can be set by another directory's administrator.
+This is **not enabled automatically**. Add it after tenant resolution, `UseAuthentication()` and `UseAuthorization()`, so that users authenticated by an endpoint's own scheme are checked too. Anonymous requests and requests without a tenant pass through, so still require authorization on protected endpoints. A signed in user with a missing or unmapped claim is rejected. Each `(Source, Value)` key belongs to one tenant, so a directory or email address cannot be a member of several. Prefer `EntraTenantId`: email claims are mutable. The email options follow the [domain pinning](#email-domain-pinning) rules.
 
 ## Tenant data isolation
 

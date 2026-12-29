@@ -3,6 +3,7 @@
 // See the LICENSE file in the project root for full license information.
 
 using System;
+using Whipstaff.MultiTenancy;
 using Whipstaff.MultiTenancy.Internal;
 
 namespace Whipstaff.MultiTenancy.AspNetCore
@@ -32,6 +33,11 @@ namespace Whipstaff.MultiTenancy.AspNetCore
             if (!Enum.IsDefined(source) || source == TenantLookupSource.None)
             {
                 throw new ArgumentOutOfRangeException(nameof(source));
+            }
+
+            if (source == TenantLookupSource.EmailDomain)
+            {
+                return EmailDomains.Normalize(value);
             }
 
             return TenantKeyReader.Normalize(value, source == TenantLookupSource.HostPrefix, source == TenantLookupSource.EntraTenantId);

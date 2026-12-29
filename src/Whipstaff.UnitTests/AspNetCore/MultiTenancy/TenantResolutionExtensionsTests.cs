@@ -15,6 +15,7 @@ using Microsoft.Extensions.Options;
 using NetTestRegimentation.XUnit.Logging;
 using Whipstaff.AspNetCore.MultiTenancy;
 using Whipstaff.EntityFramework.MultiTenancy.SingleDatabase;
+using Whipstaff.MultiTenancy;
 using Xunit;
 
 namespace Whipstaff.UnitTests.Features.MultiTenancy
@@ -133,6 +134,55 @@ namespace Whipstaff.UnitTests.Features.MultiTenancy
                 var result = await environment.Resolver.ResolveAsync(context);
                 Assert.Equal("tenant-1", result.TenantInfo?.Id);
                 Assert.Equal("canonical", result.TenantInfo?.Identifier);
+            }
+
+            /// <summary>Email domains only resolve when the user's directory also belongs to the tenant.</summary>
+            /// <param name="directory">The tid claim.</param>
+            /// <param name="expectedId">The expected tenant ID, if any.</param>
+            /// <returns>The test task.</returns>
+            [Theory]
+            [InlineData("e8d07018-b993-4415-a986-293492239457", "tenant-1")]
+            [InlineData("9232d548-f503-4635-a6bf-6c185db7e46f", null)]
+            public async Task ResolvesPinnedEmailDomainAsync(string directory, string? expectedId)
+            {
+                await using var environment = new TenantResolutionTestEnvironment(TenantLookupSource.EmailDomain, LoggerFactory);
+                await environment.Factory.SeedAsync(TenantLookupSource.EmailDomain, "example.com");
+                await using (var database = environment.Factory.CreateDbContext())
+                {
+                    _ = database.Lookups.Add(new TenantLookup { Source = TenantLookupSource.EntraTenantId, Value = TenantLookup.Normalize(TenantLookupSource.EntraTenantId, "e8d07018-b993-4415-a986-293492239457"), TenantId = "tenant-1" });
+                    _ = await database.SaveChangesAsync(TestContext.Current.CancellationToken);
+                }
+
+                var context = new DefaultHttpContext
+                {
+                    RequestServices = environment.RequestServices,
+                    User = new ClaimsPrincipal(new ClaimsIdentity(new[] { new Claim("email", "user@Example.com"), new Claim("tid", directory) }, "test")),
+                };
+
+                var result = await environment.Resolver.ResolveAsync(context);
+
+                Assert.Equal(expectedId, result.TenantInfo?.Id);
+            }
+
+            /// <summary>A verified owner of a pinned domain has its directory registered.</summary>
+            /// <returns>The test task.</returns>
+            [Fact]
+            public async Task AutoRegistersDirectoryAsync()
+            {
+                await using var environment = new TenantResolutionTestEnvironment(
+                    TenantLookupSource.EmailDomain,
+                    LoggerFactory,
+                    services => _ = services.AddEntraDirectoryAutoRegistration());
+                await environment.Factory.SeedAsync(TenantLookupSource.EmailDomain, "example.com");
+                var context = new DefaultHttpContext
+                {
+                    RequestServices = environment.RequestServices,
+                    User = new ClaimsPrincipal(new ClaimsIdentity(new[] { new Claim("email", "user@example.com"), new Claim("tid", "e8d07018-b993-4415-a986-293492239457"), new Claim("xms_edov", "true") }, "test")),
+                };
+
+                var result = await environment.Resolver.ResolveAsync(context);
+
+                Assert.Equal("tenant-1", result.TenantInfo?.Id);
             }
 
             /// <summary>Rejects claims from unauthenticated identities.</summary>

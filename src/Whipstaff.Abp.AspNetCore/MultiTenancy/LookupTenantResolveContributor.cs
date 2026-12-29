@@ -10,6 +10,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Volo.Abp.MultiTenancy;
 using Volo.Abp.Users;
+using Whipstaff.MultiTenancy;
 using Whipstaff.MultiTenancy.Internal;
 
 namespace Whipstaff.Abp.AspNetCore.MultiTenancy
@@ -67,15 +68,23 @@ namespace Whipstaff.Abp.AspNetCore.MultiTenancy
             if (httpContext != null)
             {
                 var value = TenantKeyReader.Read(httpContext, _source == TenantLookupSource.HostPrefix, _source == TenantLookupSource.EntraTenantId, _hostDomain);
-                if (value != null)
+                var key = value != null && _source == TenantLookupSource.EmailDomain ? EmailDomains.FromAddress(value) : value;
+                if (value != null && key != null)
                 {
-                    var normalized = TenantLookup.Normalize(_source, value);
+                    var normalized = TenantLookup.Normalize(_source, key);
                     var database = context.ServiceProvider.GetRequiredService<TenantLookupDbContext>();
                     var tenantId = await database.Lookups.AsNoTracking()
                         .Where(lookup => lookup.Source == _source && lookup.Value == normalized)
                         .Select(lookup => (Guid?)lookup.TenantId)
                         .SingleOrDefaultAsync(httpContext.RequestAborted)
                         .ConfigureAwait(false);
+                    if (tenantId != null &&
+                        _source is TenantLookupSource.Email or TenantLookupSource.EmailDomain &&
+                        !await database.IsEmailTrustedAsync(httpContext, value, tenantId.Value, httpContext.RequestAborted).ConfigureAwait(false))
+                    {
+                        tenantId = null;
+                    }
+
                     context.TenantIdOrName = tenantId?.ToString("D");
                 }
             }

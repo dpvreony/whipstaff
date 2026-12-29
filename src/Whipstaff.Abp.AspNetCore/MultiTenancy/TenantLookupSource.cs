@@ -18,5 +18,8 @@ namespace Whipstaff.Abp.AspNetCore.MultiTenancy
 
         /// <summary>The first label of an allowed request hostname.</summary>
         HostPrefix = 3,
+
+        /// <summary>The domain of the authenticated user's email claim.</summary>
+        EmailDomain = 4,
     }
 }

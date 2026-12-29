@@ -25,7 +25,8 @@ namespace Whipstaff.UnitTests.Features.MultiTenancy
         /// </summary>
         /// <param name="source">The lookup source.</param>
         /// <param name="loggerFactory">The logger factory.</param>
-        public TenantResolutionTestEnvironment(TenantLookupSource source, ILoggerFactory loggerFactory)
+        /// <param name="configureServices">Registers additional services.</param>
+        public TenantResolutionTestEnvironment(TenantLookupSource source, ILoggerFactory loggerFactory, Action<IServiceCollection>? configureServices = null)
         {
             _connection = new SqliteConnection("Data Source=:memory:");
             _connection.Open();
@@ -34,6 +35,7 @@ namespace Whipstaff.UnitTests.Features.MultiTenancy
             _ = services.AddSingleton(loggerFactory);
             _ = services.AddLogging();
             _ = services.AddLookupTenantResolution(options => options.UseSqlite(_connection), source, "example.com");
+            configureServices?.Invoke(services);
             _provider = services.BuildServiceProvider();
             _scope = _provider.CreateAsyncScope();
             Resolver = _scope.ServiceProvider.GetRequiredService<ITenantResolver<TenantInfo>>();

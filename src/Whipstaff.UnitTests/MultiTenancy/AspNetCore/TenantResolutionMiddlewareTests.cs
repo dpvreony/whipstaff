@@ -3,6 +3,7 @@
 // See the LICENSE file in the project root for full license information.
 
 using System;
+using System.Linq;
 using System.Net;
 using System.Security.Claims;
 using System.Threading.Tasks;
@@ -15,6 +16,7 @@ using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using NetTestRegimentation;
 using NetTestRegimentation.XUnit.Logging;
+using Whipstaff.MultiTenancy;
 using Whipstaff.MultiTenancy.AspNetCore;
 using Xunit;
 
@@ -58,6 +60,8 @@ namespace Whipstaff.UnitTests.MultiTenancy.AspNetCore
         /// <summary>Unit Tests for the InvokeAsync method.</summary>
         public sealed class InvokeAsyncMethod : TestWithLoggingBase
         {
+            private const string Directory = "e8d07018-b993-4415-a986-293492239457";
+
             /// <summary>
             /// Initializes a new instance of the <see cref="InvokeAsyncMethod"/> class.
             /// </summary>
@@ -187,6 +191,160 @@ namespace Whipstaff.UnitTests.MultiTenancy.AspNetCore
                 Assert.Equal(expectedStatus, context.Response.StatusCode);
             }
 
+            /// <summary>Email claims only select a tenant whose pinned domain and directory match.</summary>
+            /// <param name="source">The lookup source.</param>
+            /// <param name="email">The email claim.</param>
+            /// <param name="directory">The tid claim, if any.</param>
+            /// <param name="expectedStatus">The expected response status.</param>
+            /// <returns>The test task.</returns>
+            [Theory]
+            [InlineData(TenantLookupSource.EmailDomain, "anyone@Example.COM.", null, StatusCodes.Status200OK)]
+            [InlineData(TenantLookupSource.EmailDomain, "anyone@example.org", null, StatusCodes.Status200OK)]
+            [InlineData(TenantLookupSource.EmailDomain, "anyone@sub.example.com", null, StatusCodes.Status404NotFound)]
+            [InlineData(TenantLookupSource.EmailDomain, "not-an-email", null, StatusCodes.Status404NotFound)]
+            [InlineData(TenantLookupSource.EmailDomain, "anyone@example.com", "e8d07018-b993-4415-a986-293492239457", StatusCodes.Status200OK)]
+            [InlineData(TenantLookupSource.EmailDomain, "anyone@example.com", "9232d548-f503-4635-a6bf-6c185db7e46f", StatusCodes.Status404NotFound)]
+            [InlineData(TenantLookupSource.EmailDomain, "anyone@example.com", "invalid", StatusCodes.Status404NotFound)]
+            [InlineData(TenantLookupSource.Email, "user@example.com", "9232d548-f503-4635-a6bf-6c185db7e46f", StatusCodes.Status404NotFound)]
+            public async Task PinsEmailToDomainAndDirectoryAsync(TenantLookupSource source, string email, string? directory, int expectedStatus)
+            {
+                await using var environment = new TenantResolutionTestEnvironment(source, LoggerFactory);
+                await environment.SeedAsync(source, source == TenantLookupSource.Email ? "user@example.com" : "example.com");
+                await environment.AddLookupAsync(TenantLookupSource.EmailDomain, "example.org");
+                await environment.AddLookupAsync(TenantLookupSource.EntraTenantId, "e8d07018-b993-4415-a986-293492239457");
+                var identity = new ClaimsIdentity(new[] { new Claim("email", email) }, "test");
+                if (directory != null)
+                {
+                    identity.AddClaim(new Claim("tid", directory));
+                }
+
+                var context = environment.CreateContext();
+                context.User = new ClaimsPrincipal(identity);
+
+                await environment.RunAsync(context, _ => Task.CompletedTask);
+
+                Assert.Equal(expectedStatus, context.Response.StatusCode);
+            }
+
+            /// <summary>A verified owner of a pinned domain has its directory registered, when enabled.</summary>
+            /// <param name="enabled">Whether auto registration is enabled.</param>
+            /// <param name="claimType">An additional claim type.</param>
+            /// <param name="claimValue">The additional claim value.</param>
+            /// <param name="directory">The tid claim.</param>
+            /// <param name="expectedStatus">The expected response status.</param>
+            /// <returns>The test task.</returns>
+            [Theory]
+            [InlineData(true, "xms_edov", "true", Directory, StatusCodes.Status200OK)]
+            [InlineData(true, "xms_edov", "1", Directory, StatusCodes.Status200OK)]
+            [InlineData(false, "xms_edov", "true", Directory, StatusCodes.Status404NotFound)]
+            [InlineData(true, "xms_edov", "false", Directory, StatusCodes.Status404NotFound)]
+            [InlineData(true, "other", "true", Directory, StatusCodes.Status404NotFound)]
+            [InlineData(true, "xms_edov", "true", "9188040d-6c67-4c5b-b112-36a304b66dad", StatusCodes.Status404NotFound)]
+            public async Task AutoRegistersDirectoryAsync(bool enabled, string claimType, string claimValue, string directory, int expectedStatus)
+            {
+                await using var environment = new TenantResolutionTestEnvironment(
+                    TenantLookupSource.EmailDomain,
+                    LoggerFactory,
+                    enabled ? services => _ = services.AddEntraDirectoryAutoRegistration() : null);
+                await environment.SeedAsync(TenantLookupSource.EmailDomain, "example.com");
+                var context = environment.CreateContext();
+                context.User = new ClaimsPrincipal(new ClaimsIdentity(new[] { new Claim("email", "user@example.com"), new Claim("tid", directory), new Claim(claimType, claimValue) }, "test"));
+
+                await environment.RunAsync(context, _ => Task.CompletedTask);
+
+                Assert.Equal(expectedStatus, context.Response.StatusCode);
+                await using var database = environment.Factory.CreateDbContext();
+                Assert.Equal(expectedStatus == StatusCodes.Status200OK, database.Lookups.Any(x => x.Source == TenantLookupSource.EntraTenantId));
+            }
+
+            /// <summary>Guests do not register the directory which hosts them.</summary>
+            /// <param name="claimType">The claim identifying a guest.</param>
+            /// <param name="claimValue">The claim value.</param>
+            /// <returns>The test task.</returns>
+            [Theory]
+            [InlineData("acct", "1")]
+            [InlineData("idp", "live.com")]
+            [InlineData("idp", "https://sts.windows.net/9232d548-f503-4635-a6bf-6c185db7e46f/")]
+            [InlineData("http://schemas.microsoft.com/identity/claims/identityprovider", "google.com")]
+            public async Task DoesNotAutoRegisterForGuestAsync(string claimType, string claimValue)
+            {
+                await using var environment = new TenantResolutionTestEnvironment(
+                    TenantLookupSource.EmailDomain,
+                    LoggerFactory,
+                    services => _ = services.AddEntraDirectoryAutoRegistration());
+                await environment.SeedAsync(TenantLookupSource.EmailDomain, "example.com");
+                var context = environment.CreateContext();
+                context.User = new ClaimsPrincipal(new ClaimsIdentity(new[] { new Claim("email", "user@example.com"), new Claim("tid", Directory), new Claim("xms_edov", "true"), new Claim(claimType, claimValue) }, "test"));
+
+                await environment.RunAsync(context, _ => Task.CompletedTask);
+
+                Assert.Equal(StatusCodes.Status404NotFound, context.Response.StatusCode);
+            }
+
+            /// <summary>An exact email address match does not register a directory unless the domain is pinned.</summary>
+            /// <returns>The test task.</returns>
+            [Fact]
+            public async Task DoesNotAutoRegisterUnpinnedDomainAsync()
+            {
+                await using var environment = new TenantResolutionTestEnvironment(
+                    TenantLookupSource.Email,
+                    LoggerFactory,
+                    services => _ = services.AddEntraDirectoryAutoRegistration());
+                await environment.SeedAsync(TenantLookupSource.Email, "user@example.com");
+                var context = environment.CreateContext();
+                context.User = new ClaimsPrincipal(new ClaimsIdentity(new[] { new Claim("email", "user@example.com"), new Claim("tid", Directory), new Claim("xms_edov", "true") }, "test"));
+
+                await environment.RunAsync(context, _ => Task.CompletedTask);
+
+                Assert.Equal(StatusCodes.Status404NotFound, context.Response.StatusCode);
+            }
+
+            /// <summary>Domains blocked after they were pinned stop working for resolution.</summary>
+            /// <param name="source">The lookup source.</param>
+            /// <returns>The test task.</returns>
+            [Theory]
+            [InlineData(TenantLookupSource.Email)]
+            [InlineData(TenantLookupSource.EmailDomain)]
+            public async Task RejectsBlockedDomainAsync(TenantLookupSource source)
+            {
+                await using var environment = new TenantResolutionTestEnvironment(source, LoggerFactory);
+                await environment.SeedAsync(source, source == TenantLookupSource.Email ? "user@mail.example.com" : "mail.example.com");
+                await using (var database = environment.Factory.CreateDbContext())
+                {
+                    _ = database.BlockedEmailDomains.Add(new BlockedEmailDomain { Domain = "example.com" });
+                    _ = await database.SaveChangesAsync(TestContext.Current.CancellationToken);
+                }
+
+                var context = environment.CreateContext();
+                context.User = new ClaimsPrincipal(new ClaimsIdentity(new[] { new Claim("email", "user@mail.example.com") }, "test"));
+
+                await environment.RunAsync(context, _ => Task.CompletedTask);
+
+                Assert.Equal(StatusCodes.Status404NotFound, context.Response.StatusCode);
+            }
+
+            /// <summary>Domain based membership also requires the user's directory to belong to the tenant.</summary>
+            /// <param name="directory">The tid claim.</param>
+            /// <param name="expectedStatus">The expected response status.</param>
+            /// <returns>The test task.</returns>
+            [Theory]
+            [InlineData("e8d07018-b993-4415-a986-293492239457", StatusCodes.Status200OK)]
+            [InlineData("9232d548-f503-4635-a6bf-6c185db7e46f", StatusCodes.Status403Forbidden)]
+            public async Task ValidatesDomainMembershipAsync(string directory, int expectedStatus)
+            {
+                await using var environment = new TenantResolutionTestEnvironment(TenantLookupSource.HostPrefix, LoggerFactory);
+                await environment.SeedAsync(TenantLookupSource.HostPrefix, "customer");
+                await environment.AddLookupAsync(TenantLookupSource.EmailDomain, "example.com");
+                await environment.AddLookupAsync(TenantLookupSource.EntraTenantId, "e8d07018-b993-4415-a986-293492239457");
+                var context = environment.CreateContext();
+                context.Request.Host = new HostString("customer.example.com");
+                context.User = new ClaimsPrincipal(new ClaimsIdentity(new[] { new Claim("email", "user@example.com"), new Claim("tid", directory) }, "test"));
+
+                await environment.BuildMembershipPipeline(TenantLookupSource.EmailDomain, _ => Task.CompletedTask)(context);
+
+                Assert.Equal(expectedStatus, context.Response.StatusCode);
+            }
+
             /// <summary>Falls back to an email shaped preferred username from an Entra ID identity only.</summary>
             /// <param name="preferredUsername">The preferred_username claim.</param>
             /// <param name="email">The email claim, if any.</param>
@@ -202,6 +360,7 @@ namespace Whipstaff.UnitTests.MultiTenancy.AspNetCore
             {
                 await using var environment = new TenantResolutionTestEnvironment(TenantLookupSource.Email, LoggerFactory);
                 await environment.SeedAsync(TenantLookupSource.Email, "user@example.com");
+                await environment.AddLookupAsync(TenantLookupSource.EntraTenantId, "e8d07018-b993-4415-a986-293492239457");
                 var identity = new ClaimsIdentity(new[] { new Claim("preferred_username", preferredUsername) }, "test");
                 if (email != null)
                 {

@@ -10,9 +10,8 @@ Gaps found when assessing the `feature/efcore-multitenancy-singledb` branch.
 4. **No membership check.** `UseStandaloneTenantMembershipValidation` and `UseLookupTenantMembershipValidation` reject signed in users who do not belong to the resolved tenant.
 5. **Anonymous requests rejected before sign in.** Standalone Entra ID and email resolution now issues the default challenge, and endpoints can opt out with `SkipTenantResolution`.
 6. **`preferred_username` not read.** It is now used when an Entra ID identity has no email claim.
-
-<!-- Separate lists so that issue numbers are preserved. -->
-
+7. **Email spoofing from another directory.** An Entra ID identity's email or email domain is only accepted when the matched tenant also has an `EntraTenantId` row for the identity's directory.
+8. **No domain matching.** The `EmailDomain` source pins any number of domains to a tenant, a domain can belong to only one tenant, and the global `BlockedEmailDomains` table blocks public providers.
 9. **Duplicate `TenantKeyReader` (CS0433).** The standalone package now references `Whipstaff.AspNetCore` instead of linking the source file.
 
 Also fixed: `SavingChangesAsync` no longer uses a `DbContext` from another thread through `Task.Run`, and the standalone package now targets .NET 11 / EF Core 11 like the other projects.
@@ -32,12 +31,20 @@ Also fixed: `SavingChangesAsync` no longer uses a `DbContext` from another threa
 - The challenge uses the default scheme only. Endpoints with their own authentication scheme are not yet authenticated when resolution runs.
 - `preferred_username` is mutable, like the email claim.
 
+## Remaining limits of fixes 7-8
+
+- Identities without a `tid` claim are trusted for their email claim; `email_verified` is not checked.
+- Domain ownership is not verified; provisioning must do that.
+- The default block list is not exhaustive.
+- Subdomains must be pinned individually.
+- Raw SQL and `ExecuteUpdate` bypass the save checks on lookup rows.
+
+## Limits of Entra ID directory auto registration
+
+- It relies on Entra ID's `xms_edov` and `idp` claims, and has only been tested with constructed claims, not real tokens.
+- Removing a pinned domain does not remove directories registered from it.
+
 ## Open
-
-### Security
-
-7. Another directory's administrator can set the email claim, so email lookup can be spoofed in multi-tenant Entra applications.
-8. Email lookup matches exact addresses only, with no domain matching.
 
 ### Design and packaging
 

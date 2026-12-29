@@ -32,7 +32,8 @@ namespace Whipstaff.UnitTests.Abp.AspNetCore.MultiTenancy
         /// </summary>
         /// <param name="source">The lookup source.</param>
         /// <param name="loggerFactory">The logger factory.</param>
-        public TenantResolutionTestEnvironment(TenantLookupSource source, ILoggerFactory loggerFactory)
+        /// <param name="configureServices">Registers additional services.</param>
+        public TenantResolutionTestEnvironment(TenantLookupSource source, ILoggerFactory loggerFactory, Action<IServiceCollection>? configureServices = null)
         {
             _connection = new SqliteConnection("Data Source=:memory:");
             _connection.Open();
@@ -48,9 +49,10 @@ namespace Whipstaff.UnitTests.Abp.AspNetCore.MultiTenancy
             });
             _ = services.AddTransient<ICurrentUser, CurrentUser>();
             _ = services.AddTransient<ICurrentPrincipalAccessor, HttpContextCurrentPrincipalAccessor>();
+            configureServices?.Invoke(services);
             _provider = services.BuildServiceProvider();
             _accessor = _provider.GetRequiredService<IHttpContextAccessor>();
-            HttpContext = new DefaultHttpContext();
+            HttpContext = new DefaultHttpContext { RequestServices = _provider };
             _accessor.HttpContext = HttpContext;
             Resolver = new TenantResolver(_provider.GetRequiredService<IOptions<AbpTenantResolveOptions>>(), _provider);
         }

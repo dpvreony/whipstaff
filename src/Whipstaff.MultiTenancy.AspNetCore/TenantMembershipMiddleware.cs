@@ -8,6 +8,7 @@ using System.Threading.Tasks;
 using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
+using Whipstaff.MultiTenancy;
 using Whipstaff.MultiTenancy.Internal;
 
 namespace Whipstaff.MultiTenancy.AspNetCore
@@ -34,10 +35,16 @@ namespace Whipstaff.MultiTenancy.AspNetCore
             if (tenantId != null && context.User.Identities.Any(identity => identity.IsAuthenticated))
             {
                 var value = TenantKeyReader.Read(context, false, _source == TenantLookupSource.EntraTenantId, null);
-                var normalized = value == null ? null : TenantLookup.Normalize(_source, value);
+                var key = value != null && _source == TenantLookupSource.EmailDomain ? EmailDomains.FromAddress(value) : value;
+                var normalized = key == null ? null : TenantLookup.Normalize(_source, key);
                 var isMember = normalized != null && await database.Lookups
                     .AnyAsync(x => x.Source == _source && x.Value == normalized && x.TenantId == tenantId, context.RequestAborted)
                     .ConfigureAwait(false);
+                if (isMember && _source != TenantLookupSource.EntraTenantId)
+                {
+                    isMember = await database.IsEmailTrustedAsync(context, value!, tenantId.Value, context.RequestAborted).ConfigureAwait(false);
+                }
+
                 if (!isMember)
                 {
                     NotMember(_logger, tenantId.Value, null);

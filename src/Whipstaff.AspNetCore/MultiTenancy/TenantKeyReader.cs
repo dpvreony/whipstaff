@@ -19,6 +19,10 @@ namespace Whipstaff.MultiTenancy.Internal
     {
         private static readonly string[] EntraTenantIdClaimTypes = ["tid", "http://schemas.microsoft.com/identity/claims/tenantid"];
         private static readonly string[] EmailClaimTypes = ["email", ClaimTypes.Email];
+        private static readonly string[] IdentityProviderClaimTypes = ["idp", "http://schemas.microsoft.com/identity/claims/identityprovider"];
+
+        // The directory which every personal Microsoft account signs in from.
+        private static readonly Guid PersonalAccountDirectory = new("9188040d-6c67-4c5b-b112-36a304b66dad");
 
         /// <summary>
         /// Reads the tenant key from the request host or authenticated identity claims.
@@ -63,6 +67,51 @@ namespace Whipstaff.MultiTenancy.Internal
             }
 
             return values.Length != 1 || (entraSource && !Guid.TryParse(values[0], out _)) ? null : values[0];
+        }
+
+        /// <summary>Gets whether any authenticated identity carries a Microsoft Entra tenant ID claim.</summary>
+        /// <param name="context">The HTTP context containing the authenticated user claims.</param>
+        /// <returns>True if a tenant ID claim is present, even if it is invalid or conflicting.</returns>
+        public static bool HasEntraTenantId(HttpContext context)
+        {
+            ArgumentNullException.ThrowIfNull(context);
+            return ReadClaims(context.User.Identities.Where(identity => identity.IsAuthenticated).ToArray(), EntraTenantIdClaimTypes).Length > 0;
+        }
+
+        /// <summary>Gets whether the claims show that the user's Entra ID directory owns the domain of their email claim.</summary>
+        /// <remarks>Requires a single authenticated identity for a work or school account which is a member of
+        /// its directory, with the <c>xms_edov</c> optional claim set.</remarks>
+        /// <param name="context">The HTTP context containing the authenticated user claims.</param>
+        /// <param name="email">The email address, which must come from an email claim.</param>
+        /// <returns>True if the directory can be trusted for the email domain.</returns>
+        public static bool IsEmailDomainOwnerDirectory(HttpContext context, string email)
+        {
+            ArgumentNullException.ThrowIfNull(context);
+            ArgumentNullException.ThrowIfNull(email);
+
+            var identities = context.User.Identities.Where(identity => identity.IsAuthenticated).ToArray();
+            if (identities.Length != 1)
+            {
+                return false;
+            }
+
+            var directories = ReadClaims(identities, EntraTenantIdClaimTypes);
+            if (directories.Length != 1 || !Guid.TryParse(directories[0], out var directory) || directory == PersonalAccountDirectory)
+            {
+                return false;
+            }
+
+            var emails = ReadClaims(identities, EmailClaimTypes);
+            var verified = ReadClaims(identities, ["xms_edov"]);
+
+            // xms_edov is also set for some guests, whose directory does not own the domain.
+            var issuer = $"https://sts.windows.net/{directory:D}/";
+            return emails.Length == 1
+                && string.Equals(emails[0], email, StringComparison.OrdinalIgnoreCase)
+                && verified.Length == 1
+                && (verified[0] == "1" || string.Equals(verified[0], bool.TrueString, StringComparison.OrdinalIgnoreCase))
+                && ReadClaims(identities, ["acct"]).All(value => value == "0")
+                && ReadClaims(identities, IdentityProviderClaimTypes).All(value => string.Equals(value, issuer, StringComparison.OrdinalIgnoreCase));
         }
 
         /// <summary>

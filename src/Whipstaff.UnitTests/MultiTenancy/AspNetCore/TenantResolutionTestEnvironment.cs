@@ -112,6 +112,17 @@ namespace Whipstaff.UnitTests.MultiTenancy.AspNetCore
             _ = await database.SaveChangesAsync(TestContext.Current.CancellationToken);
         }
 
+        /// <summary>Adds a further lookup entry for the seeded tenant.</summary>
+        /// <param name="source">The lookup source.</param>
+        /// <param name="value">The lookup value.</param>
+        /// <returns>The seeding task.</returns>
+        public async Task AddLookupAsync(TenantLookupSource source, string value)
+        {
+            await using var database = Factory.CreateDbContext();
+            _ = database.Lookups.Add(new TenantLookup { Source = source, Value = TenantLookup.Normalize(source, value), TenantId = TenantId });
+            _ = await database.SaveChangesAsync(TestContext.Current.CancellationToken);
+        }
+
         /// <inheritdoc />
         public async ValueTask DisposeAsync()
         {
