@@ -50,7 +50,7 @@ lookupDb.Lookups.Add(new TenantLookup
 await lookupDb.SaveChangesAsync();
 ```
 
-Downstream request-scoped services can inject `CurrentTenant` and read its `Id` and `Name`. They are null outside the tenant middleware's downstream pipeline. Missing, invalid, unknown, and inactive tenants receive 404 without invoking the remaining pipeline; database errors propagate. Apply middleware only to tenant-bound branches if health checks or other endpoints need to bypass it. It does not authorize users or apply tenant filters: applications must independently verify tenant membership and enforce isolation in every data operation.
+Downstream request-scoped services can inject `CurrentTenant` and read its `Id` and `Name`. They are null outside the tenant middleware's downstream pipeline. Missing, invalid, unknown, and inactive tenants receive 404 without invoking the remaining pipeline; database errors propagate. Apply middleware only to tenant-bound branches if health checks or other endpoints need to bypass it. It does not authorize users: applications must independently verify tenant membership. For EF Core data, see [Tenant data isolation](#tenant-data-isolation).
 
 For Entra or email lookups, authenticate **before** `UseStandaloneTenantResolution()` using a tenant-independent scheme that validates issuer, signature and audience. Only authenticated `tid` or mapped Microsoft tenant ID claims, and `email` or mapped email claims, are accepted; missing or conflicting claims do not resolve. Email claims can be missing, mutable, or unverified and are not proof of identity or authorization. Prefer stable Entra IDs.
 
@@ -84,10 +84,10 @@ For example, provision a tenant and a host lookup in a scoped administrative ope
 ```csharp
 using Finbuckle.MultiTenant.Abstractions;
 
-lookupDb.TenantInfo.Add(new TenantInfo { Id = "tenant-1", Identifier = "tenant-1" });
+lookupDb.TenantInfo.Add(new TenantInfo { Id = "0f4b6c1e-8d0a-4f55-9b43-6a1a2f3c9d10", Identifier = "customer" });
 lookupDb.Lookups.Add(new TenantLookup
 {
-    TenantId = "tenant-1",
+    TenantId = "0f4b6c1e-8d0a-4f55-9b43-6a1a2f3c9d10",
     Source = TenantLookupSource.HostPrefix,
     Value = TenantLookup.Normalize(TenantLookupSource.HostPrefix, "customer"),
 });
@@ -145,6 +145,43 @@ await lookupDb.SaveChangesAsync();
 Registration replaces ABP's existing tenant contributors and disables `FallbackTenant`, so query-string, route, header and cookie resolution do not apply. An authenticated ABP user's existing tenant ID takes precedence. An authenticated ABP host user remains a host user with hostname resolution; with Entra ID or email resolution, an authenticated host user **without** an ABP tenant claim can instead resolve to the mapped tenant. Enable those identity mappings only when that behavior is intended. An unmatched key resolves to ABP's host context, not an HTTP error: explicitly deny unresolved requests on tenant-only endpoints. Ensure later option configuration does not re-enable fallback or add other contributors. The identity, email, host, proxy and independent tenant-authorization precautions described above apply equally to ABP.
 
 See [ABP multi-tenancy](https://abp.io/docs/10.7/framework/architecture/multi-tenancy) and the [ABP tenant management module](https://abp.io/docs/10.7/modules/tenant-management).
+
+## Tenant data isolation
+
+For a database shared by several tenants, all three integrations above register `ITenantIdentifierProvider<Guid>` and `TenantGuardSaveChangesInterceptor<Guid>`. Finbuckle tenant `Id` values must be GUIDs to use them. Isolation is opt-in per `DbContext`:
+
+1. Implement `IGuidTenantId` on every tenant owned entity, including child entities.
+2. Implement `ITenantIdentifierProvider<Guid>` on the `DbContext` and call `ApplyTenantIsolation(this)` at the **end** of `OnModelCreating`.
+3. Add the interceptor to the context.
+
+```csharp
+using Microsoft.EntityFrameworkCore;
+using Whipstaff.EntityFramework.MultiTenancy.SingleDatabase;
+
+public sealed class AppDbContext : DbContext, ITenantIdentifierProvider<Guid>
+{
+    private readonly ITenantIdentifierProvider<Guid> _tenant;
+
+    public AppDbContext(DbContextOptions<AppDbContext> options, ITenantIdentifierProvider<Guid> tenant)
+        : base(options) => _tenant = tenant;
+
+    public Guid TenantId => _tenant.TenantId;
+
+    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    {
+        // Configure all entities first.
+        modelBuilder.ApplyTenantIsolation(this);
+    }
+}
+
+builder.Services.AddDbContext<AppDbContext>((services, options) => options
+    .UseSqlServer(connectionString)
+    .AddInterceptors(services.GetRequiredService<TenantGuardSaveChangesInterceptor<Guid>>()));
+```
+
+Queries only return the current tenant's rows. `SaveChanges` rejects adding, changing or deleting another tenant's rows, and `TenantId` becomes a concurrency token so an attached entity carrying another tenant's key fails with `DbUpdateConcurrencyException`. Querying or saving tenant entities without a resolved tenant throws. Do not use `DbContext` pooling with these scoped services.
+
+This is not a database security boundary. `IgnoreQueryFilters`, raw SQL, database cascade deletes and entities without `IGuidTenantId` are not protected; `ExecuteUpdate` is filtered to the current tenant's rows but can still assign them another `TenantId`; foreign keys to another tenant's rows are not validated. See the [known issues](multi-tenancy-known-issues.md).
 
 ## Build & test
 To build everything from the solution root:

@@ -2,15 +2,19 @@
 // This file is licensed to you under the MIT license.
 // See the LICENSE file in the project root for full license information.
 
+using System;
 using System.Net;
 using System.Security.Claims;
 using System.Threading.Tasks;
+using Finbuckle.MultiTenant.Abstractions;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.HttpOverrides;
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
 using NetTestRegimentation.XUnit.Logging;
 using Whipstaff.AspNetCore.MultiTenancy;
+using Whipstaff.EntityFramework.MultiTenancy.SingleDatabase;
 using Xunit;
 
 namespace Whipstaff.UnitTests.Features.MultiTenancy
@@ -28,6 +32,27 @@ namespace Whipstaff.UnitTests.Features.MultiTenancy
             public AddLookupTenantResolutionMethod(ITestOutputHelper output)
                 : base(output)
             {
+            }
+
+            /// <summary>The tenant guard receives the tenant resolved for the request.</summary>
+            [Fact]
+            public void SuppliesResolvedTenantToIsolation()
+            {
+                var services = new ServiceCollection();
+                _ = services.AddSingleton(LoggerFactory);
+                _ = services.AddLogging();
+                _ = services.AddLookupTenantResolution(_ => { }, TenantLookupSource.Email);
+                using var provider = services.BuildServiceProvider();
+                using var scope = provider.CreateScope();
+                var identifier = scope.ServiceProvider.GetRequiredService<ITenantIdentifierProvider<Guid>>();
+                _ = Assert.Throws<InvalidOperationException>(() => identifier.TenantId);
+
+                var tenantId = Guid.NewGuid();
+                scope.ServiceProvider.GetRequiredService<IMultiTenantContextSetter>().MultiTenantContext =
+                    new MultiTenantContext<TenantInfo>(new TenantInfo { Id = tenantId.ToString(), Identifier = "canonical" });
+
+                Assert.Equal(tenantId, identifier.TenantId);
+                Assert.NotNull(scope.ServiceProvider.GetRequiredService<TenantGuardSaveChangesInterceptor<Guid>>());
             }
 
             /// <summary>Resolves each supported lookup source to the canonical tenant.</summary>

@@ -13,6 +13,8 @@ using Finbuckle.MultiTenant.Extensions;
 using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
+using Whipstaff.EntityFramework.MultiTenancy.SingleDatabase;
 using Whipstaff.MultiTenancy.Internal;
 
 namespace Whipstaff.AspNetCore.MultiTenancy
@@ -46,6 +48,8 @@ namespace Whipstaff.AspNetCore.MultiTenancy
             }
 
             _ = services.AddDbContext<TenantLookupDbContext>(configureDatabase);
+            services.TryAddScoped<ITenantIdentifierProvider<Guid>, FinbuckleTenantIdentifierProvider>();
+            services.TryAddScoped<TenantGuardSaveChangesInterceptor<Guid>>();
             return services.AddMultiTenant<TenantInfo>()
                 .WithHttpContextStrategy(context => ResolveIdentifierAsync(context, source, hostDomain))
                 .WithEFCoreStore<TenantLookupDbContext, TenantInfo>();

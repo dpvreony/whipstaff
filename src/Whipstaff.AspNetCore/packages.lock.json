@@ -822,6 +822,14 @@
           "Whipstaff.Runtime": "[1.0.0, )"
         }
       },
+      "whipstaff.entityframework": {
+        "type": "Project",
+        "dependencies": {
+          "Microsoft.EntityFrameworkCore": "[11.0.1, )",
+          "Whipstaff.Core": "[1.0.0, )",
+          "Whipstaff.Runtime": "[1.0.0, )"
+        }
+      },
       "whipstaff.mediator": {
         "type": "Project",
         "dependencies": {

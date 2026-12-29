@@ -15,6 +15,7 @@ using Volo.Abp.MultiTenancy;
 using Volo.Abp.MultiTenancy.ConfigurationStore;
 using Volo.Abp.MultiTenancy.Localization;
 using Whipstaff.Abp.AspNetCore.MultiTenancy;
+using Whipstaff.EntityFramework.MultiTenancy.SingleDatabase;
 using Xunit;
 
 namespace Whipstaff.UnitTests.Abp.AspNetCore.MultiTenancy
@@ -32,6 +33,27 @@ namespace Whipstaff.UnitTests.Abp.AspNetCore.MultiTenancy
             public AddAbpLookupTenantResolutionMethod(ITestOutputHelper output)
                 : base(output)
             {
+            }
+
+            /// <summary>The tenant guard receives ABP's current tenant.</summary>
+            [Fact]
+            public void SuppliesCurrentTenantToIsolation()
+            {
+                var services = new ServiceCollection();
+                _ = services.AddSingleton(LoggerFactory);
+                _ = services.AddLogging();
+                _ = services.AddSingleton<ICurrentTenant>(new CurrentTenant(AsyncLocalCurrentTenantAccessor.Instance));
+                _ = services.AddAbpLookupTenantResolution(_ => { }, TenantLookupSource.Email);
+                using var provider = services.BuildServiceProvider();
+                using var scope = provider.CreateScope();
+                var identifier = scope.ServiceProvider.GetRequiredService<ITenantIdentifierProvider<Guid>>();
+                _ = Assert.Throws<InvalidOperationException>(() => identifier.TenantId);
+
+                var tenantId = Guid.NewGuid();
+                using var change = scope.ServiceProvider.GetRequiredService<ICurrentTenant>().Change(tenantId);
+
+                Assert.Equal(tenantId, identifier.TenantId);
+                Assert.NotNull(scope.ServiceProvider.GetRequiredService<TenantGuardSaveChangesInterceptor<Guid>>());
             }
 
             /// <summary>Resolves each supported source to an ABP tenant ID.</summary>

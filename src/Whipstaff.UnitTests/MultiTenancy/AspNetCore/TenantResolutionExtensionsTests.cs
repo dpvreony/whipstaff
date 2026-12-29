@@ -5,6 +5,7 @@
 using System;
 using Microsoft.Extensions.DependencyInjection;
 using NetTestRegimentation.XUnit.Logging;
+using Whipstaff.EntityFramework.MultiTenancy.SingleDatabase;
 using Whipstaff.MultiTenancy.AspNetCore;
 using Xunit;
 
@@ -23,6 +24,26 @@ namespace Whipstaff.UnitTests.MultiTenancy.AspNetCore
             public AddStandaloneTenantResolutionMethod(ITestOutputHelper output)
                 : base(output)
             {
+            }
+
+            /// <summary>The tenant guard receives the tenant resolved for the request.</summary>
+            [Fact]
+            public void SuppliesResolvedTenantToIsolation()
+            {
+                var services = new ServiceCollection();
+                _ = services.AddSingleton(LoggerFactory);
+                _ = services.AddLogging();
+                _ = services.AddStandaloneTenantResolution(_ => { }, TenantLookupSource.Email);
+                using var provider = services.BuildServiceProvider();
+                using var scope = provider.CreateScope();
+                var identifier = scope.ServiceProvider.GetRequiredService<ITenantIdentifierProvider<Guid>>();
+                _ = Assert.Throws<InvalidOperationException>(() => identifier.TenantId);
+
+                var tenantId = Guid.NewGuid();
+                scope.ServiceProvider.GetRequiredService<CurrentTenant>().Id = tenantId;
+
+                Assert.Equal(tenantId, identifier.TenantId);
+                Assert.NotNull(scope.ServiceProvider.GetRequiredService<TenantGuardSaveChangesInterceptor<Guid>>());
             }
 
             /// <summary>Rejects invalid source and host configuration.</summary>

@@ -39,34 +39,7 @@ namespace Whipstaff.EntityFramework.MultiTenancy.SingleDatabase
         public override InterceptionResult<int> SavingChanges(DbContextEventData eventData, InterceptionResult<int> result)
         {
             ArgumentNullException.ThrowIfNull(eventData);
-
-            if (eventData.Context == null)
-            {
-                return result;
-            }
-
-            var changes = eventData.Context.ChangeTracker.Entries();
-
-            foreach (var entityEntry in changes)
-            {
-                if (entityEntry.State is not EntityState.Added
-                    and not EntityState.Modified)
-                {
-                    continue;
-                }
-
-                if (entityEntry.Entity is not ITenantId<TTenantType> tenantEntity)
-                {
-                    continue;
-                }
-
-                if (!tenantEntity.TenantId.Equals(_tenantIdentifierProvider.TenantId))
-                {
-                    LogTenantMismatch(_logger, tenantEntity.TenantId, _tenantIdentifierProvider.TenantId);
-                    throw new InvalidOperationException("Tenant ID mismatch.");
-                }
-            }
-
+            Guard(eventData.Context);
             return result;
         }
 
@@ -76,12 +49,10 @@ namespace Whipstaff.EntityFramework.MultiTenancy.SingleDatabase
             InterceptionResult<int> result,
             CancellationToken cancellationToken = default)
         {
-            return new ValueTask<InterceptionResult<int>>(
-                Task.Run(
-                    () => SavingChanges(
-                        eventData,
-                        result),
-                    cancellationToken));
+            cancellationToken.ThrowIfCancellationRequested();
+
+            // A DbContext is not thread safe, so the change tracker is inspected on the calling thread.
+            return new ValueTask<InterceptionResult<int>>(SavingChanges(eventData, result));
         }
 
         [LoggerMessage(
@@ -92,5 +63,49 @@ namespace Whipstaff.EntityFramework.MultiTenancy.SingleDatabase
             ILogger logger,
             TTenantType entityTenantId,
             TTenantType providerTenantId);
+
+        private void Guard(DbContext? context)
+        {
+            if (context == null)
+            {
+                return;
+            }
+
+            foreach (var entry in context.ChangeTracker.Entries())
+            {
+                if (entry.State is not (EntityState.Added or EntityState.Modified or EntityState.Deleted)
+                    || entry.Entity is not ITenantId<TTenantType>)
+                {
+                    continue;
+                }
+
+                var tenantId = _tenantIdentifierProvider.TenantId;
+                if (tenantId.Equals(default(TTenantType)))
+                {
+                    throw new InvalidOperationException("No tenant has been set.");
+                }
+
+                var property = entry.Property(nameof(ITenantId<TTenantType>.TenantId));
+                if (!property.Metadata.IsConcurrencyToken)
+                {
+                    throw new InvalidOperationException($"Tenant isolation is not configured. Call {nameof(TenantIsolationModelBuilderExtensions.ApplyTenantIsolation)} in OnModelCreating.");
+                }
+
+                Verify((TTenantType)property.CurrentValue!, tenantId);
+                if (entry.State != EntityState.Added)
+                {
+                    Verify((TTenantType)property.OriginalValue!, tenantId);
+                }
+            }
+        }
+
+        private void Verify(TTenantType entityTenantId, TTenantType providerTenantId)
+        {
+            if (!entityTenantId.Equals(providerTenantId))
+            {
+                LogTenantMismatch(_logger, entityTenantId, providerTenantId);
+                throw new InvalidOperationException("Tenant ID mismatch.");
+            }
+        }
     }
 }

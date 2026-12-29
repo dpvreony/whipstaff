@@ -5,7 +5,9 @@
 using System;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 using Volo.Abp.MultiTenancy;
+using Whipstaff.EntityFramework.MultiTenancy.SingleDatabase;
 
 namespace Whipstaff.Abp.AspNetCore.MultiTenancy
 {
@@ -29,6 +31,8 @@ namespace Whipstaff.Abp.AspNetCore.MultiTenancy
             var contributor = new LookupTenantResolveContributor(source, hostDomain);
             _ = services.AddHttpContextAccessor();
             _ = services.AddDbContext<TenantLookupDbContext>(configureDatabase);
+            services.TryAddScoped<ITenantIdentifierProvider<Guid>, AbpTenantIdentifierProvider>();
+            services.TryAddScoped<TenantGuardSaveChangesInterceptor<Guid>>();
             _ = services.PostConfigure<AbpTenantResolveOptions>(options =>
             {
                 options.TenantResolvers.Clear();

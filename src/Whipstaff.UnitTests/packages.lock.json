@@ -3131,6 +3131,7 @@
           "System.Data.SqlClient": "[4.9.1, )",
           "System.IdentityModel.Tokens.Jwt": "[8.26.0, )",
           "Whipstaff.Core": "[1.0.0, )",
+          "Whipstaff.EntityFramework": "[1.0.0, )",
           "Whipstaff.Mediator": "[1.0.0, )",
           "Whipstaff.Runtime": "[1.0.0, )"
         }
@@ -3295,7 +3296,8 @@
       "whipstaff.multitenancy.aspnetcore": {
         "type": "Project",
         "dependencies": {
-          "Microsoft.EntityFrameworkCore": "[10.0.15, )"
+          "Microsoft.EntityFrameworkCore": "[11.0.1, )",
+          "Whipstaff.EntityFramework": "[1.0.0, )"
         }
       },
       "whipstaff.nodatime": {
