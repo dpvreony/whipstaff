@@ -7,7 +7,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using Whipstaff.MultiTenancy;
 
-namespace Whipstaff.AspNetCore.MultiTenancy
+namespace Whipstaff.Finbuckle.AspNetCore.MultiTenancy
 {
     /// <summary>Entity type configuration for <see cref="TenantLookup"/>. Derive to make provider specific changes.</summary>
     public class TenantLookupConfiguration : CreateableEntityTypeConfiguration<TenantLookup>

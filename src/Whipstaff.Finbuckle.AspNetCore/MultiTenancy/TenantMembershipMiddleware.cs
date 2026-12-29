@@ -12,7 +12,7 @@ using Microsoft.Extensions.Logging;
 using Whipstaff.MultiTenancy;
 using Whipstaff.MultiTenancy.Internal;
 
-namespace Whipstaff.AspNetCore.MultiTenancy
+namespace Whipstaff.Finbuckle.AspNetCore.MultiTenancy
 {
     internal sealed class TenantMembershipMiddleware
     {

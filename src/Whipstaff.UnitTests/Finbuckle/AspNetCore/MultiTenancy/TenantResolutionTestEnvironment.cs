@@ -9,9 +9,9 @@ using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
-using Whipstaff.AspNetCore.MultiTenancy;
+using Whipstaff.Finbuckle.AspNetCore.MultiTenancy;
 
-namespace Whipstaff.UnitTests.Features.MultiTenancy
+namespace Whipstaff.UnitTests.Finbuckle.AspNetCore.MultiTenancy
 {
     /// <summary>A request scope with Finbuckle tenant resolution registered.</summary>
     internal sealed class TenantResolutionTestEnvironment : IAsyncDisposable

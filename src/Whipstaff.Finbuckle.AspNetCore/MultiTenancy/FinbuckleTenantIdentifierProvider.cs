@@ -6,7 +6,7 @@ using System;
 using Finbuckle.MultiTenant.Abstractions;
 using Whipstaff.EntityFramework.MultiTenancy.SingleDatabase;
 
-namespace Whipstaff.AspNetCore.MultiTenancy
+namespace Whipstaff.Finbuckle.AspNetCore.MultiTenancy
 {
     internal sealed class FinbuckleTenantIdentifierProvider : ITenantIdentifierProvider<Guid>
     {

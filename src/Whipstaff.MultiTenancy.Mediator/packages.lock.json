@@ -153,42 +153,6 @@
           "Microsoft.Extensions.Logging": "10.0.0"
         }
       },
-      "Finbuckle.MultiTenant": {
-        "type": "Transitive",
-        "resolved": "10.2.0",
-        "contentHash": "KgTaLc3I4LecseTTJEufIcTsHtVXTJ3vV5IkGuqNcR1UmNzyQj3C5Xb9EgRtZw8SN/F6bh1qxjgscSoJjDk8qg==",
-        "dependencies": {
-          "Finbuckle.MultiTenant.Abstractions": "10.2.0",
-          "Microsoft.Extensions.Configuration": "10.0.15",
-          "Microsoft.Extensions.DependencyInjection": "10.0.15",
-          "Microsoft.Extensions.Http": "10.0.15",
-          "Microsoft.Extensions.Logging": "10.0.15",
-          "Microsoft.Extensions.Options.ConfigurationExtensions": "10.0.15"
-        }
-      },
-      "Finbuckle.MultiTenant.Abstractions": {
-        "type": "Transitive",
-        "resolved": "10.2.0",
-        "contentHash": "COx11f0QcUrZbztT5E791sT3uqHVmPyIPe2Q/xe16XdFKWQ7aLI+ISF5d2yEv12Eq5CQ31CtvyW5nTyRMHLxlw=="
-      },
-      "Finbuckle.MultiTenant.AspNetCore": {
-        "type": "Transitive",
-        "resolved": "10.2.0",
-        "contentHash": "Ug6pjmhjlVi6YA9dsqrwceFGnehCTGohDF5mXs91s+CawDsXvQqXFbu//nKEyydpPbAOnixGgbsoE3MxSMrGKg==",
-        "dependencies": {
-          "Finbuckle.MultiTenant": "10.2.0",
-          "Microsoft.AspNetCore.Authentication.OpenIdConnect": "10.0.15"
-        }
-      },
-      "Finbuckle.MultiTenant.EntityFrameworkCore": {
-        "type": "Transitive",
-        "resolved": "10.2.0",
-        "contentHash": "BapgCtlC549/YThF/KVsPd/U9IQnanw7kJVVb1+Wz1aGqKd421IoUEZNPmbdBT8FKRGe3WT/rwUTxoSjMqe/Gg==",
-        "dependencies": {
-          "Finbuckle.MultiTenant": "10.2.0",
-          "Microsoft.EntityFrameworkCore.Relational": "10.0.15"
-        }
-      },
       "InclusivenessAnalyzer": {
         "type": "Transitive",
         "resolved": "1.3.0",
@@ -300,14 +264,6 @@
         "contentHash": "798Dudr4tkujslk1w+XcXOcCErmVsk+nhp+QCHLa3lcgi25vkAxBmzPUeQlRJVCNL/1f4x/YF+vQZ8RSuTXWCw==",
         "dependencies": {
           "Microsoft.ApplicationInsights": "2.23.0"
-        }
-      },
-      "Microsoft.AspNetCore.Authentication.OpenIdConnect": {
-        "type": "Transitive",
-        "resolved": "10.0.15",
-        "contentHash": "e+YnssZ13Vs9wMi4Jvw+nA46oh+0I3bZKASmASHX4x2IQh4Ns9ilcNw30YC1lnyMLF6mIF4Fe7U0Mn0WJbr3Hg==",
-        "dependencies": {
-          "Microsoft.IdentityModel.Protocols.OpenIdConnect": "8.19.2"
         }
       },
       "Microsoft.AspNetCore.Hosting": {
@@ -500,16 +456,6 @@
         "resolved": "11.0.1",
         "contentHash": "JffDZoavcwcIl5y4iCO48wCiko8ZHwSITVL5R5iWHgxB0ltO5udC73zDOur7Cz7f8sWg951FUqqC1lR6PrTOyA=="
       },
-      "Microsoft.EntityFrameworkCore.Relational": {
-        "type": "Transitive",
-        "resolved": "10.0.15",
-        "contentHash": "8rEj7IN4+cW1fXkENqCsHeqDrty3izIvWIw6YlXA3sYLPpie1S1MMAWrF3/QjPSI9AWL3sXT6tQqBeNeX6QWEw==",
-        "dependencies": {
-          "Microsoft.EntityFrameworkCore": "10.0.15",
-          "Microsoft.Extensions.Caching.Memory": "10.0.15",
-          "Microsoft.Extensions.Logging": "10.0.15"
-        }
-      },
       "Microsoft.Extensions.ApiDescription.Server": {
         "type": "Transitive",
         "resolved": "11.0.0",
@@ -574,15 +520,6 @@
         "resolved": "3.1.32",
         "contentHash": "oDv3wt+Q5cmaSfOQ3Cdu6dF6sn/x5gzWdNpOq4ajBwCMWYBr6CchncDvB9pF83ORlbDuX32MsVLOPGPxW4Lx4g=="
       },
-      "Microsoft.Extensions.Diagnostics": {
-        "type": "Transitive",
-        "resolved": "10.0.15",
-        "contentHash": "+FK6gPJDZ+8abQ7WAXUSxK7jgwhATzHlt3TCiO/paVwx9I8VsdHHoapugUUZNHr0Re2UFDoxpPpCp5kp6TX5iQ==",
-        "dependencies": {
-          "Microsoft.Extensions.Configuration": "10.0.15",
-          "Microsoft.Extensions.Options.ConfigurationExtensions": "10.0.15"
-        }
-      },
       "Microsoft.Extensions.FileProviders.Physical": {
         "type": "Transitive",
         "resolved": "9.0.8",
@@ -595,15 +532,6 @@
         "type": "Transitive",
         "resolved": "9.0.8",
         "contentHash": "96Ub5LmwYfIGVoXkbe4kjs+ivK6fLBTwKJAOMfUNV0R+AkZRItlgROFqXEWMUlXBTPM1/kKu26Ueu5As6RDzJA=="
-      },
-      "Microsoft.Extensions.Http": {
-        "type": "Transitive",
-        "resolved": "10.0.15",
-        "contentHash": "ha8VdL1mvHkRUbRyXBfhMwCfbl02YQvCzZe72jQRFrvrRCbW2riFha52Vb84j8YpAcn/ld/B/2oQAsDj9gvbyg==",
-        "dependencies": {
-          "Microsoft.Extensions.Diagnostics": "10.0.15",
-          "Microsoft.Extensions.Logging": "10.0.15"
-        }
       },
       "Microsoft.Extensions.Logging": {
         "type": "Transitive",
@@ -698,23 +626,6 @@
         "contentHash": "YKU97vK+DG59A7TpzjhN0Yj0tqAexWr+ugic4QNmtG1klEp2kVjaTTNUzm/D0G1PJxO7n2to1aX+Pj+YPuNdZA==",
         "dependencies": {
           "Microsoft.IdentityModel.Abstractions": "8.26.0"
-        }
-      },
-      "Microsoft.IdentityModel.Protocols": {
-        "type": "Transitive",
-        "resolved": "8.19.2",
-        "contentHash": "sGxSsSrZXNmca6D+jHH2rVRyo2nNRd/g4H9CFbPmLLq0xgoH1U0orLWE5minfijw7+zq49tBs7txenbfAErRoQ==",
-        "dependencies": {
-          "Microsoft.IdentityModel.Tokens": "8.19.2"
-        }
-      },
-      "Microsoft.IdentityModel.Protocols.OpenIdConnect": {
-        "type": "Transitive",
-        "resolved": "8.19.2",
-        "contentHash": "1XOcyY36cVymzE3qKdzKaUEZ4Pzt7ZpSa14JZoPPK1NLFUkQDs85TCqpV6XDo0YjFXj6nVK00AfOHppjghjhtw==",
-        "dependencies": {
-          "Microsoft.IdentityModel.Protocols": "8.19.2",
-          "System.IdentityModel.Tokens.Jwt": "8.19.2"
         }
       },
       "Microsoft.IdentityModel.Tokens": {
@@ -1017,8 +928,6 @@
           "DynamicData": "[9.5.0, )",
           "Exceptionless.AspNetCore": "[6.2.0, )",
           "Exceptionless.Extensions.Logging": "[6.2.0, )",
-          "Finbuckle.MultiTenant.AspNetCore": "[10.2.0, )",
-          "Finbuckle.MultiTenant.EntityFrameworkCore": "[10.2.0, )",
           "Microsoft.ApplicationInsights.AspNetCore": "[2.23.0, )",
           "Microsoft.ApplicationInsights.Profiler.AspNetCore": "[3.0.2, )",
           "Microsoft.AspNetCore.MiddlewareAnalysis": "[11.0.1, )",

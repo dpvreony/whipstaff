@@ -57,7 +57,7 @@ Also fixed: `SavingChangesAsync` no longer uses a `DbContext` from another threa
 
 ### Design and packaging
 
-10. The ABP and standalone packages reference all of `Whipstaff.AspNetCore`, including Finbuckle and Exceptionless. A small shared project would avoid this.
+10. The integration packages reference all of `Whipstaff.AspNetCore`, including unrelated dependencies such as Exceptionless. A small shared project would avoid this.
 
 ### Tests and documentation
 

@@ -20,7 +20,7 @@ using Whipstaff.EntityFramework.MultiTenancy.SingleDatabase;
 using Whipstaff.MultiTenancy;
 using Whipstaff.MultiTenancy.Internal;
 
-namespace Whipstaff.AspNetCore.MultiTenancy
+namespace Whipstaff.Finbuckle.AspNetCore.MultiTenancy
 {
     /// <summary>Registers lookup-backed Finbuckle tenant resolution.</summary>
     public static class TenantResolutionExtensions

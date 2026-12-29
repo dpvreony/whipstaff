@@ -7,11 +7,11 @@ using Finbuckle.MultiTenant.Abstractions;
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
-using Whipstaff.AspNetCore.MultiTenancy;
+using Whipstaff.Finbuckle.AspNetCore.MultiTenancy;
 using Whipstaff.Testing.EntityFramework;
 using Xunit;
 
-namespace Whipstaff.UnitTests.Features.MultiTenancy
+namespace Whipstaff.UnitTests.Finbuckle.AspNetCore.MultiTenancy
 {
     /// <summary>Creates and seeds the Finbuckle tenant lookup database.</summary>
     internal sealed class TenantLookupDbContextFactory : AbstractDbContextFactory<TenantLookupDbContext>

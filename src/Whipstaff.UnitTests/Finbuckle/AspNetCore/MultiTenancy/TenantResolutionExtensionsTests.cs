@@ -13,12 +13,12 @@ using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
 using NetTestRegimentation.XUnit.Logging;
-using Whipstaff.AspNetCore.MultiTenancy;
 using Whipstaff.EntityFramework.MultiTenancy.SingleDatabase;
+using Whipstaff.Finbuckle.AspNetCore.MultiTenancy;
 using Whipstaff.MultiTenancy;
 using Xunit;
 
-namespace Whipstaff.UnitTests.Features.MultiTenancy
+namespace Whipstaff.UnitTests.Finbuckle.AspNetCore.MultiTenancy
 {
     /// <summary>Unit Tests for the Finbuckle tenant resolution extensions.</summary>
     public static class TenantResolutionExtensionsTests

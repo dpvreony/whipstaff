@@ -65,12 +65,12 @@ For host lookups, only one prefix label under the configured parent domain is ac
 
 ## Tenant lookup with Finbuckle
 
-`Whipstaff.AspNetCore.MultiTenancy` provides a Finbuckle EF Core store and lookup table for resolving tenants by an authenticated Microsoft Entra tenant ID (`tid`), an authenticated email claim or [its domain](#email-domain-pinning), or a hostname prefix. Choose one `TenantLookupSource` per registration; there is no automatic fallback between sources. For example, with an EF Core SQL Server provider installed:
+`Whipstaff.Finbuckle.AspNetCore` provides a Finbuckle EF Core store and lookup table for resolving tenants by an authenticated Microsoft Entra tenant ID (`tid`), an authenticated email claim or [its domain](#email-domain-pinning), or a hostname prefix. Choose one `TenantLookupSource` per registration; there is no automatic fallback between sources. For example, with an EF Core SQL Server provider installed:
 
 ```csharp
 using Finbuckle.MultiTenant.AspNetCore.Extensions;
 using Microsoft.EntityFrameworkCore;
-using Whipstaff.AspNetCore.MultiTenancy;
+using Whipstaff.Finbuckle.AspNetCore.MultiTenancy;
 
 builder.Services.AddLookupTenantResolution(
     options => options.UseSqlServer(builder.Configuration.GetConnectionString("TenantLookup")),
@@ -307,6 +307,7 @@ Below is a table summarizing the projects in src/, their likely purpose, primary
 | Whipstaff.Avalonia | Avalonia UI components for cross-platform desktop | C# / Avalonia | UI integration | https://github.com/dpvreony/whipstaff/tree/main/src/Whipstaff.Avalonia |
 | Whipstaff.Abp.AspNetCore | ABP tenant lookup integration | C# / ABP / EF Core | Library | https://github.com/dpvreony/whipstaff/tree/main/src/Whipstaff.Abp.AspNetCore |
 | Whipstaff.AspNetCore | ASP.NET Core middleware and helpers | C# / ASP.NET Core | Library / Middleware | https://github.com/dpvreony/whipstaff/tree/main/src/Whipstaff.AspNetCore |
+| Whipstaff.Finbuckle.AspNetCore | Finbuckle.MultiTenant tenant lookup integration | C# / ASP.NET Core / EF Core | Library | https://github.com/dpvreony/whipstaff/tree/main/src/Whipstaff.Finbuckle.AspNetCore |
 | Whipstaff.AspNetCore.StaticFiles | Static/embedded static-file helpers for ASP.NET Core | C# / ASP.NET Core | Middleware | https://github.com/dpvreony/whipstaff/tree/main/src/Whipstaff.AspNetCore.StaticFiles |
 | Whipstaff.Benchmarks | BenchmarkDotNet benchmarks for performance testing | C# / BenchmarkDotNet | Benchmarks | https://github.com/dpvreony/whipstaff/tree/main/src/Whipstaff.Benchmarks |
 | Whipstaff.Blazor | Blazor UI utilities and shared components | C# / Blazor | Library | https://github.com/dpvreony/whipstaff/tree/main/src/Whipstaff.Blazor |

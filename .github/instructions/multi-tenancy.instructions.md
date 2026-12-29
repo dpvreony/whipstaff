@@ -6,7 +6,7 @@ applyTo: "src/**/MultiTenancy/**/*.cs,src/*MultiTenancy*/**/*.cs"
 
 ## Integrations
 
-There are three integrations: Finbuckle (`Whipstaff.AspNetCore`), ABP (`Whipstaff.Abp.AspNetCore`) and standalone (`Whipstaff.MultiTenancy.AspNetCore`). Apply a behaviour change to all three, or say why not. Put shared code in `Whipstaff.AspNetCore\MultiTenancy`.
+There are three integrations: Finbuckle (`Whipstaff.Finbuckle.AspNetCore`), ABP (`Whipstaff.Abp.AspNetCore`) and standalone (`Whipstaff.MultiTenancy.AspNetCore`). Apply a behaviour change to all three, or say why not. Put shared code in `Whipstaff.AspNetCore\MultiTenancy`.
 
 ## Resolution
 

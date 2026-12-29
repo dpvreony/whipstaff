@@ -7,7 +7,7 @@ using Finbuckle.MultiTenant.Abstractions;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
-namespace Whipstaff.AspNetCore.MultiTenancy
+namespace Whipstaff.Finbuckle.AspNetCore.MultiTenancy
 {
     /// <summary>Entity type configuration for <see cref="TenantInfo"/>. Derive to make provider specific changes.</summary>
     public class TenantInfoConfiguration : IEntityTypeConfiguration<TenantInfo>

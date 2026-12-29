@@ -6,11 +6,11 @@ using System.Threading.Tasks;
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 using NetTestRegimentation.XUnit.Logging;
-using Whipstaff.AspNetCore.MultiTenancy;
+using Whipstaff.Finbuckle.AspNetCore.MultiTenancy;
 using Whipstaff.MultiTenancy;
 using Xunit;
 
-namespace Whipstaff.UnitTests.Features.MultiTenancy
+namespace Whipstaff.UnitTests.Finbuckle.AspNetCore.MultiTenancy
 {
     /// <summary>Unit Tests for the Finbuckle tenant lookup database context.</summary>
     public static class TenantLookupDbContextTests

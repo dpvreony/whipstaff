@@ -3110,8 +3110,6 @@
           "DynamicData": "[9.5.0, )",
           "Exceptionless.AspNetCore": "[6.2.0, )",
           "Exceptionless.Extensions.Logging": "[6.2.0, )",
-          "Finbuckle.MultiTenant.AspNetCore": "[10.2.0, )",
-          "Finbuckle.MultiTenant.EntityFrameworkCore": "[10.2.0, )",
           "Microsoft.ApplicationInsights.AspNetCore": "[2.23.0, )",
           "Microsoft.ApplicationInsights.Profiler.AspNetCore": "[3.0.2, )",
           "Microsoft.AspNetCore.MiddlewareAnalysis": "[11.0.1, )",
@@ -3219,6 +3217,15 @@
           "Whipstaff.Example.AspireServiceDefaults": "[1.0.0, )",
           "Whipstaff.OpenXml": "[1.0.0, )",
           "Whipstaff.Testing": "[1.0.0, )"
+        }
+      },
+      "whipstaff.finbuckle.aspnetcore": {
+        "type": "Project",
+        "dependencies": {
+          "Finbuckle.MultiTenant.AspNetCore": "[10.2.0, )",
+          "Finbuckle.MultiTenant.EntityFrameworkCore": "[10.2.0, )",
+          "Microsoft.EntityFrameworkCore": "[11.0.1, )",
+          "Whipstaff.AspNetCore": "[1.0.0, )"
         }
       },
       "whipstaff.healthchecks.entityframework": {

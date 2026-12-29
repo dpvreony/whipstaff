@@ -15,7 +15,7 @@ using Whipstaff.EntityFramework.ModelCreation;
 using Whipstaff.MultiTenancy;
 using Whipstaff.MultiTenancy.Internal;
 
-namespace Whipstaff.AspNetCore.MultiTenancy
+namespace Whipstaff.Finbuckle.AspNetCore.MultiTenancy
 {
     /// <summary>A database containing tenants and their resolution keys, independent of tenant databases.</summary>
     public sealed class TenantLookupDbContext : EFCoreStoreDbContext<TenantInfo>, IDomainVerificationDbContext

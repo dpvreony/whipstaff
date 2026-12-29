@@ -7,7 +7,7 @@ using Microsoft.EntityFrameworkCore;
 using Whipstaff.EntityFramework.ModelCreation;
 using Whipstaff.MultiTenancy;
 
-namespace Whipstaff.AspNetCore.MultiTenancy
+namespace Whipstaff.Finbuckle.AspNetCore.MultiTenancy
 {
     /// <summary>
     /// The default model of <see cref="TenantLookupDbContext"/>. Register another

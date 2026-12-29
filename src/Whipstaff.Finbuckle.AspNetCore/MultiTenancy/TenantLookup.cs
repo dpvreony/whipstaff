@@ -8,7 +8,7 @@ using Whipstaff.Core.Entities;
 using Whipstaff.MultiTenancy;
 using Whipstaff.MultiTenancy.Internal;
 
-namespace Whipstaff.AspNetCore.MultiTenancy
+namespace Whipstaff.Finbuckle.AspNetCore.MultiTenancy
 {
     /// <summary>A unique lookup key associated with a tenant.</summary>
     public sealed class TenantLookup : IIntId, IModifiable
