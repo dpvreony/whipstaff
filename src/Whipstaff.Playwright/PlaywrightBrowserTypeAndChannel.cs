@@ -2,6 +2,7 @@
 // This file is licensed to you under the MIT license.
 // See the LICENSE file in the project root for full license information.
 
+using System;
 using Whipstaff.Runtime.Extensions;
 
 namespace Whipstaff.Playwright
@@ -52,7 +53,7 @@ namespace Whipstaff.Playwright
         /// <returns><see cref="PlaywrightBrowserTypeAndChannel"/> instance.</returns>
         public static PlaywrightBrowserTypeAndChannel ChromiumCustom(string channel)
         {
-            channel.ThrowIfNullOrWhitespace();
+            ArgumentException.ThrowIfNullOrWhiteSpace(channel);
             return new PlaywrightBrowserTypeAndChannel(PlaywrightBrowserType.Chromium, channel);
         }
 

@@ -2,13 +2,13 @@
 
 
   <PropertyGroup>
-    <TargetFramework>net10.0-windows10.0.19041</TargetFramework>
+    <TargetFramework>net11.0-windows10.0.19041</TargetFramework>
     <EnableWindowsTargeting>true</EnableWindowsTargeting>
     <PackageDescription>Re-usable logic for working with MaterialDesign WPF Controls.</PackageDescription>
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="ReactiveUI.Primitives.ObservableEvents" Version="10.2.0" PrivateAssets="all" />
+    <PackageReference Include="ReactiveUI.Primitives.ObservableEvents" Version="11.2.0" PrivateAssets="all" />
     <PackageReference Include="MaterialDesignThemes" Version="5.4.0" />
     <PackageReference Include="Vetuviem.SourceGenerator" Version="0.16.36">
       <PrivateAssets>all</PrivateAssets>

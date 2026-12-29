@@ -1,57 +1,48 @@
 {
   "version": 1,
   "dependencies": {
-    "net10.0-windows10.0.19041": {
+    "net11.0-windows10.0.19041": {
       "Gripe.QualityAssurancePack": {
         "type": "Direct",
-        "requested": "[2.2.1, )",
-        "resolved": "2.2.1",
-        "contentHash": "5n1p98OnOpvmQqdp7wHXneaOwVPDI56cMBvP2fPSxqMZVw4r7YtRrlutUP2lvYOs7qWROYnuDpKWO7mbC9SAzw==",
+        "requested": "[2.2.14, )",
+        "resolved": "2.2.14",
+        "contentHash": "vi0+0qaDfUAX0pfS9tvFWyit8e1fS1wWikcF9mEI5UQUkVEi9cIie9zCzbh9TAn7lHI1zf8+QK/oT4oy37/MDg==",
         "dependencies": {
           "Desktop.Analyzers": "1.1.0",
           "InclusivenessAnalyzer": "1.3.0",
           "JetBrains.Annotations": "2026.2.0",
           "MemoryAnalyzers": "0.1.0-beta.5",
-          "Microsoft.CodeAnalysis.Analyzers": "5.9.0",
+          "Microsoft.CodeAnalysis.Analyzers": "5.12.0",
           "Microsoft.Sbom.Targets": "4.1.13",
-          "Microsoft.SourceLink.GitHub": "10.0.404",
+          "Microsoft.SourceLink.GitHub": "11.0.100",
           "Microsoft.VisualStudio.Threading.Analyzers": "18.12.1",
           "Roslynator.Analyzers": "5.0.1",
           "SecurityCodeScan.VS2019": "5.6.7",
-          "SonarAnalyzer.CSharp": "10.36.0.15337",
+          "SonarAnalyzer.CSharp": "10.38.0.16364",
           "StyleCop.Analyzers": "1.3.180"
         }
       },
       "Gripe.QualityAssurancePack.Github": {
         "type": "Direct",
-        "requested": "[2.2.1, )",
-        "resolved": "2.2.1",
-        "contentHash": "OxX3ctsz1/O48xny6SWjl+F8Dz1TjudlfcWJcRAhqBLtciAAjMB3vxlY0q5zRTiIGMKwZP/I105n0o3fT7TNUw==",
+        "requested": "[2.2.14, )",
+        "resolved": "2.2.14",
+        "contentHash": "7afAN3Y9JMlqCCVsW2biSSsrPYKjOjcULis+JoQppKrmiDZXq7X4PqM2sKKodtPmwScsc1UUubp/6lWQNAmZaA==",
         "dependencies": {
-          "Gripe.QualityAssurancePack": "2.2.1",
-          "Microsoft.SourceLink.GitHub": "10.0.404"
-        }
-      },
-      "Microsoft.Extensions.Logging.Abstractions": {
-        "type": "Direct",
-        "requested": "[10.0.15, )",
-        "resolved": "10.0.15",
-        "contentHash": "s5xzXGWqqlmmThMnQ1rnmL7QLwbluB2JqX9NaK8C9HPuHzN7kfmiddTRbwts5rQssATkh2B18RrofjeUD8g14A==",
-        "dependencies": {
-          "Microsoft.Extensions.DependencyInjection.Abstractions": "10.0.15"
+          "Gripe.QualityAssurancePack": "2.2.14",
+          "Microsoft.SourceLink.GitHub": "11.0.100"
         }
       },
       "Microsoft.Win32.SystemEvents": {
         "type": "Direct",
-        "requested": "[10.0.15, )",
-        "resolved": "10.0.15",
-        "contentHash": "kisX7LaeY4exvIgeyRfIp+xUmz2JoL+2n7pZv4W6na115P8659zw6vfB7IxD4sk6g9YZHwJ+vMzgS3Y5GMJqkA=="
+        "requested": "[11.0.1, )",
+        "resolved": "11.0.1",
+        "contentHash": "V0QFnRdBLVD0idD1Fq88jypOfAjkZEeoAlrAiszlexiUddE2yylYZqQaLjZt1J1/AaggKuTY1We6IaLxiK654Q=="
       },
       "Microsoft.Windows.CsWin32": {
         "type": "Direct",
-        "requested": "[0.3.371, )",
-        "resolved": "0.3.371",
-        "contentHash": "P+omXpaFSdt55EjJMFTvR3vGtqJrQdG7/UN89WpjnnbbpOdqYj65dIM4HIFjwQ4/qqFa33VmqSrBq+BLsbZYWg==",
+        "requested": "[0.3.382, )",
+        "resolved": "0.3.382",
+        "contentHash": "m+KADh+dQ7lgweo7DmFHj1zVYOfPJpzPmSViN7ZKNzkXn0y0jq9ee78IwfXNCxOhZa6aths7d6R6PWgGlWEGfA==",
         "dependencies": {
           "Microsoft.Windows.SDK.Win32Docs": "0.1.42-alpha",
           "Microsoft.Windows.SDK.Win32Metadata": "71.0.45-preview",
@@ -66,19 +57,19 @@
       },
       "ReactiveUI.Primitives.ObservableEvents": {
         "type": "Direct",
-        "requested": "[10.2.0, )",
-        "resolved": "10.2.0",
-        "contentHash": "Ao9L8bJnXIFWuCVB49NFn2hT+pFfkuRGdb7VHXu376poxFwOLB6/vgTIU/bo7I7cSblg1rJB5FJbftED/id1cA=="
+        "requested": "[11.2.0, )",
+        "resolved": "11.2.0",
+        "contentHash": "2jK30MAOK6VGbNATg7QIU9cWAifLXZ3b2vJVsI3V+m41881ublFenWi9JF1EbXFtZ0pPlyVVATWeJM8FFtkowQ=="
       },
       "System.DirectoryServices.AccountManagement": {
         "type": "Direct",
-        "requested": "[10.0.15, )",
-        "resolved": "10.0.15",
-        "contentHash": "JYXATFNIJLZc9IDEmiB58btoKDLn7aERJRWP3NQWMfg7y3h6EKVhldy7gjL7thGUfIhG4zuZQg8ZkpKOTg8Wrw==",
+        "requested": "[11.0.1, )",
+        "resolved": "11.0.1",
+        "contentHash": "9avf//mzA7fanDQQfqPK8MLZo0jYc3gtRzzkxGK3gUCxCI94qXDq7E7I5dpGTJPKs+aWKcKFc2YH3LG1e0yxmw==",
         "dependencies": {
-          "System.Configuration.ConfigurationManager": "10.0.15",
-          "System.DirectoryServices": "10.0.15",
-          "System.DirectoryServices.Protocols": "10.0.15"
+          "System.Configuration.ConfigurationManager": "11.0.1",
+          "System.DirectoryServices": "11.0.1",
+          "System.DirectoryServices.Protocols": "11.0.1"
         }
       },
       "System.Reactive": {
@@ -89,9 +80,9 @@
       },
       "System.Speech": {
         "type": "Direct",
-        "requested": "[10.0.15, )",
-        "resolved": "10.0.15",
-        "contentHash": "upAierkdVBnMc8/nu/z78gUm3JhP7dEosZH354yChqGtIY8paQS8orpJt6gS4VUnxSkl3r6aThP/eaR8IAw3DA=="
+        "requested": "[11.0.1, )",
+        "resolved": "11.0.1",
+        "contentHash": "kzaJI1ujTh0mSShffSUTmVn0CzgLIbEVMaejorRRckfvSU0eOfHKifs3L/M2HhrUDJuiVky50eT//pOiibP5tg=="
       },
       "TestableIO.System.IO.Abstractions.Analyzers": {
         "type": "Direct",
@@ -121,21 +112,16 @@
       },
       "Microsoft.Build.Tasks.Git": {
         "type": "Transitive",
-        "resolved": "10.0.404",
-        "contentHash": "SMywJ542jorXpeGtJUMSYmZ9i/FxT8tc0qkbIGI3amqh0Wl7AKDYRfFNzImVGeLT8mkUPTRgpoWHgxoZQT1b5A==",
+        "resolved": "11.0.100",
+        "contentHash": "juE7HH7MfWolKodshqdxaJjFK3A4wp/UqMN69sVtBBU2hT2Bs1vwjAy0dwdsIUFlff0jEOqT7qcXQiD8l3+z3A==",
         "dependencies": {
-          "System.IO.Hashing": "10.0.15"
+          "System.IO.Hashing": "11.0.0"
         }
       },
       "Microsoft.CodeAnalysis.Analyzers": {
         "type": "Transitive",
-        "resolved": "5.9.0",
-        "contentHash": "jMNOo+uoBGiWbZ6Wx0dqU93r5WD4P5WnIRZdoz67RP5N09OUetHgAbo4L7hihOH1NHdD2TgW5/l+SP4gQukwww=="
-      },
-      "Microsoft.Extensions.DependencyInjection.Abstractions": {
-        "type": "Transitive",
-        "resolved": "10.0.15",
-        "contentHash": "KczR2nV7ooeimtZxAawPht/FJUHnX+uoWy7y4pba+iaRQBwUM2NwtiqZg+/FpZDHUf2RkkzveGkhMTWDNzmDUA=="
+        "resolved": "5.12.0",
+        "contentHash": "9tqr42A8A0CdhIJylAW9/Ca6Bd+kZPXQbWVBxl5CaklvUIdjdN1jYKsmCNvW1GsvnJalug4kfvFPsW17wjhCGA=="
       },
       "Microsoft.Sbom.Targets": {
         "type": "Transitive",
@@ -144,17 +130,17 @@
       },
       "Microsoft.SourceLink.Common": {
         "type": "Transitive",
-        "resolved": "10.0.404",
-        "contentHash": "jQuH8U7EpZEO7XrV3Ql7PvgpyQGsytm74HNawvOdgKGQc97x8bLDlxGx4pT2kCU+3lLu/f42jEoKixGMkm8Ynw=="
+        "resolved": "11.0.100",
+        "contentHash": "7BbbX7EWxjEEU1Evc5hPF7aoncC/qq0avTgyUQN7fXXexWbfy4PgDFd35U90wdomwBGkn1zaYTW7kdwxiVdtnQ=="
       },
       "Microsoft.SourceLink.GitHub": {
         "type": "Transitive",
-        "resolved": "10.0.404",
-        "contentHash": "2zWwk1VVU66YJeCkKbZbEuc3I9quqWrd8u7jQrj87y89Cb21QRcua04rX60u6hXUZvCs7w8vLbh6BwRzVtoG7g==",
+        "resolved": "11.0.100",
+        "contentHash": "aBHHGAxLog2OC1nbXyCFyfy1lG9qwYO/COBPc/5cJEqbXpiznmz+wxLU+TVrI+2LzQYFSKpn7pk+RHtx9eHe9w==",
         "dependencies": {
-          "Microsoft.Build.Tasks.Git": "10.0.404",
-          "Microsoft.SourceLink.Common": "10.0.404",
-          "System.IO.Hashing": "10.0.15"
+          "Microsoft.Build.Tasks.Git": "11.0.100",
+          "Microsoft.SourceLink.Common": "11.0.100",
+          "System.IO.Hashing": "11.0.0"
         }
       },
       "Microsoft.VisualStudio.Threading.Analyzers": {
@@ -192,8 +178,8 @@
       },
       "SonarAnalyzer.CSharp": {
         "type": "Transitive",
-        "resolved": "10.36.0.15337",
-        "contentHash": "jGLAZUjheSURfe0T/dJYGUrMOrLt1fxaInpChq75YJvrywsxFoUKK/EM6PSfTjkt4pbaq2ywIQjgQzhrmmj5Ow=="
+        "resolved": "10.38.0.16364",
+        "contentHash": "lbXCnpHwv0jJ0eqmkQ4IPxdS3ZQg82m0lTTLA3KZlds+m2rwziTBYwnjGAbM+nrmq/vdZoHV6dY52PeT2kJhOw=="
       },
       "StyleCop.Analyzers": {
         "type": "Transitive",
@@ -202,37 +188,37 @@
       },
       "System.Configuration.ConfigurationManager": {
         "type": "Transitive",
-        "resolved": "10.0.15",
-        "contentHash": "AIJMj3a6xpgisz8lkBetOJB0gwVcX5EbKi282IkBnDISubkPnY3BIUxztARim3+mwTMF84+/z81cBAvXdy1l6A==",
+        "resolved": "11.0.1",
+        "contentHash": "4tXd00x0RR5nuITN7OeoMZBsCJljuPXCchREtvL3/rTZXUeXfdntWjoph+LwOL4Azo5968ZRWsphKcniCp4ieg==",
         "dependencies": {
-          "System.Diagnostics.EventLog": "10.0.15",
-          "System.Security.Cryptography.ProtectedData": "10.0.15"
+          "System.Diagnostics.EventLog": "11.0.1",
+          "System.Security.Cryptography.ProtectedData": "11.0.1"
         }
       },
       "System.Diagnostics.EventLog": {
         "type": "Transitive",
-        "resolved": "10.0.15",
-        "contentHash": "d1ynyO/BvCyi8SI1m6/xASazxrZm20V/mTDJay4qmL947RsA5MEiMk1JWvafw6JX005VVBAHvjWQP1dRRBvYKw=="
+        "resolved": "11.0.1",
+        "contentHash": "Wv979ZuULHO6tPZKue5W5BHfDUQ5CraE5R5YlcFyzruqTssOT4ePSmo1Y6aTCHZu3WF6LukqeXQ+OOKwsgvxXg=="
       },
       "System.DirectoryServices": {
         "type": "Transitive",
-        "resolved": "10.0.15",
-        "contentHash": "XSBOrvvXRiFQBj1B5eydEpiuifGSmeub9NHMWVdWN91KII5wYdk6SLQeL9yJWANOCJp1m7MeWgF4xOJlJGA+kQ=="
+        "resolved": "11.0.1",
+        "contentHash": "Iti5MeQa8sm7gac7QtWvMs3L1W/DUJqKqByEJUQdz/Qiv80sNSt9jKGh9BN0ooDlHxn5M+NY5DoMAjnPNmPWWg=="
       },
       "System.DirectoryServices.Protocols": {
         "type": "Transitive",
-        "resolved": "10.0.15",
-        "contentHash": "VEiti20nQKFx5SjmlxaLJ3mPpDInxH6D2J2jislLF1pmp3aKyrh87E/pqczt1P9f0Pdc5QbpySnEJcniDKjmCg=="
+        "resolved": "11.0.1",
+        "contentHash": "9kGZcki5Jkq0khf+nyVhEWOZCfxzHpdieCTu2GJ+C2Mh39od0Zfe+VRU3CiwCJiA8r2EI/cD+jPPf2DN6C+Yfw=="
       },
       "System.IO.Hashing": {
         "type": "Transitive",
-        "resolved": "10.0.15",
-        "contentHash": "8dyz8adVemyDILwoEFTCq2NsB6XgqOgVHbnv0XgnttQac76XUR3S5L2qcIkJJqOw97mjQttCTWccyk4DKtfm3Q=="
+        "resolved": "11.0.0",
+        "contentHash": "U+Bv2qCYt6eONi+arSP0QIp4uTO6os6uceBsqiAwruZ+Wo2HrRhO/0tj38M9URJtS+4DhAtT3ka2TGNFYsnhyQ=="
       },
       "System.Security.Cryptography.ProtectedData": {
         "type": "Transitive",
-        "resolved": "10.0.15",
-        "contentHash": "AG49oTxB0R4YQJzeIIHRgqyaI3SOT8Q8vEfGUcju2WxOvsBkDJU4FKTQ8gYQAYCxmHOHqyJL0UDGcCf8nzRoiw=="
+        "resolved": "11.0.1",
+        "contentHash": "+gV7Rrx2fQXRfCxeXqMTOaaWOpvRy6E/6iy2tnNiY3bjoptXHEZMP+PP/+xVdBi8uERH31u4nJk0lhKOh75yyA=="
       }
     }
   }

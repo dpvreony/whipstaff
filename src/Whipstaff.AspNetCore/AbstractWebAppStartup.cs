@@ -363,6 +363,7 @@ namespace Whipstaff.AspNetCore
                 mvcBuilder = mvcBuilder.AddApplicationPart(controllerAssembly);
             }
 
+#if TBC // removed for net11 https://aka.ms/aspnet/deprecate/003
             if (mvcServiceMode == MvcServiceMode.ControllersWithViews)
             {
                 // this is a fix for a breaking change in NET 8.0.2 where compiled views no longer register.
@@ -376,6 +377,7 @@ namespace Whipstaff.AspNetCore
                         }
                     });
             }
+#endif
 
             _ = mvcBuilder.AddControllersAsServices();
         }

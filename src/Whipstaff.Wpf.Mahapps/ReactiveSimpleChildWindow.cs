@@ -3,7 +3,7 @@
 // See the LICENSE file in the project root for full license information.
 
 using System.Windows;
-using MahApps.Metro.SimpleChildWindow;
+using MahApps.Metro.Controls;
 using ReactiveUI.Binding;
 
 namespace Whipstaff.Wpf.Mahapps

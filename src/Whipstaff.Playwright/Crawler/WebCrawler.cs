@@ -153,7 +153,7 @@ namespace Whipstaff.Playwright.Crawler
             IBrowser browser,
             CancellationToken cancellationToken)
         {
-            startUrl.ThrowIfNullOrWhitespace();
+            ArgumentException.ThrowIfNullOrWhiteSpace(startUrl);
             ArgumentNullException.ThrowIfNull(browser);
 
             var baseUrl = new Uri(startUrl).GetLeftPart(UriPartial.Authority); // Base URL for same-origin policy
@@ -235,7 +235,7 @@ namespace Whipstaff.Playwright.Crawler
                             anchorTag)
                         .ConfigureAwait(false);
 
-                    if (!string.IsNullOrWhiteSpace(link) && !link.StartsWith('#') && IsSameDomain(link, baseUrl) && !visitedUrls.ContainsKey(link))
+                    if (!string.IsNullOrWhiteSpace(link) && !link.StartsWith('#', StringComparison.Ordinal) && IsSameDomain(link, baseUrl) && !visitedUrls.ContainsKey(link))
                     {
                         urlQueue.Enqueue(link);
                     }

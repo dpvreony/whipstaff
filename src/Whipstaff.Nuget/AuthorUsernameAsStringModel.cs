@@ -3,6 +3,7 @@
 // See the LICENSE file in the project root for full license information.
 
 using System;
+using System.Threading.Channels;
 using Whipstaff.Core.Entities;
 using Whipstaff.Runtime.Extensions;
 
@@ -20,7 +21,8 @@ namespace Whipstaff.Nuget
         public AuthorUsernameAsStringModel(string value)
         {
 #pragma warning disable GR0012 // Constructors should minimise work and not execute methods
-            value.ThrowIfNullOrWhitespace();
+            ArgumentException.ThrowIfNullOrWhiteSpace(value);
+
             if (!value.IsAsciiLettersOrNumbers())
             {
                 throw new ArgumentException("Author name must be ASCII letters or numbers", nameof(value));

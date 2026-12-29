@@ -50,7 +50,7 @@ namespace Whipstaff.Wpf
         /// only of white-space characters.</param>
         public static void InitializeCulture(string cultureName)
         {
-            cultureName.ThrowIfNullOrWhitespace();
+            ArgumentException.ThrowIfNullOrWhiteSpace(cultureName);
 
             var cultureInfo = new CultureInfo(cultureName);
             InternalInitializeCulture(cultureInfo);

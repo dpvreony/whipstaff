@@ -1,13 +1,13 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
+    <TargetFramework>net11.0</TargetFramework>
     <Nullable>enable</Nullable>
     <PackageDescription>Re-usable logic for testing File System abstractions.</PackageDescription>
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="TestableIO.System.IO.Abstractions.TestingHelpers" Version="23.0.1" />
+    <PackageReference Include="TestableIO.System.IO.Abstractions.TestingHelpers" Version="23.1.1" />
   </ItemGroup>
 
   <ItemGroup>

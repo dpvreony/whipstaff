@@ -7,6 +7,7 @@ using System.IO;
 using System.IO.Abstractions.TestingHelpers;
 using System.Linq;
 using System.Reflection;
+using System.Threading.Channels;
 using Whipstaff.Runtime.Extensions;
 
 namespace Whipstaff.TestableIO.System.IO.Abstractions.TestingHelpers
@@ -31,8 +32,8 @@ namespace Whipstaff.TestableIO.System.IO.Abstractions.TestingHelpers
         {
             ArgumentNullException.ThrowIfNull(mockFileSystem);
             ArgumentNullException.ThrowIfNull(assembly);
-            namespaceName.ThrowIfNullOrWhitespace();
-            rootPath.ThrowIfNullOrWhitespace();
+            ArgumentException.ThrowIfNullOrWhiteSpace(namespaceName);
+            ArgumentException.ThrowIfNullOrWhiteSpace(rootPath);
 
             var resources = assembly.GetManifestResourceNames()
                 .Where(x => x.StartsWith(namespaceName, StringComparison.Ordinal));
