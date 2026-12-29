@@ -17,7 +17,7 @@ using Whipstaff.MultiTenancy.Internal;
 namespace Whipstaff.AspNetCore.MultiTenancy
 {
     /// <summary>A database containing tenants and their resolution keys, independent of tenant databases.</summary>
-    public sealed class TenantLookupDbContext : EFCoreStoreDbContext<TenantInfo>
+    public sealed class TenantLookupDbContext : EFCoreStoreDbContext<TenantInfo>, IDomainVerificationDbContext
     {
         /// <summary>Initializes a new instance of the <see cref="TenantLookupDbContext"/> class.</summary>
         /// <param name="options">Database options.</param>
@@ -31,6 +31,15 @@ namespace Whipstaff.AspNetCore.MultiTenancy
 
         /// <summary>Gets the email domains which no tenant may use.</summary>
         public DbSet<BlockedEmailDomain> BlockedEmailDomains => Set<BlockedEmailDomain>();
+
+        /// <inheritdoc />
+        public DbSet<TenantDomainVerification> DomainVerifications => Set<TenantDomainVerification>();
+
+        /// <inheritdoc />
+        public DbSet<DomainVerificationAttempt> DomainVerificationAttempts => Set<DomainVerificationAttempt>();
+
+        /// <inheritdoc />
+        public IQueryable<string> PinnedEmailDomains => Lookups.Where(x => x.Source == TenantLookupSource.EmailDomain).Select(x => x.Value);
 
         /// <summary>Decides whether the user's email claim may be used for the tenant it matched.</summary>
         internal async Task<bool> IsEmailTrustedAsync(HttpContext context, string email, string tenantId, CancellationToken cancellationToken)
@@ -99,6 +108,9 @@ namespace Whipstaff.AspNetCore.MultiTenancy
             _ = optionsBuilder.AddInterceptors(new EmailDomainSaveChangesInterceptor(entity => entity is TenantLookup { Source: TenantLookupSource.Email or TenantLookupSource.EmailDomain } lookup
                 ? (lookup.Value, lookup.Source == TenantLookupSource.EmailDomain)
                 : null));
+            _ = optionsBuilder.AddInterceptors(new DomainVerificationSaveChangesInterceptor(entity => entity is TenantLookup { Source: TenantLookupSource.EmailDomain } lookup
+                ? (lookup.Value, lookup.TenantId)
+                : null));
         }
 
         /// <inheritdoc />
@@ -106,6 +118,7 @@ namespace Whipstaff.AspNetCore.MultiTenancy
         {
             ArgumentNullException.ThrowIfNull(modelBuilder);
             base.OnModelCreating(modelBuilder);
+            _ = modelBuilder.ApplyDomainVerification();
             _ = modelBuilder.Entity<BlockedEmailDomain>().HasKey(x => x.Domain);
             _ = modelBuilder.Entity<BlockedEmailDomain>().Property(x => x.Domain).HasMaxLength(253);
             _ = modelBuilder.Entity<BlockedEmailDomain>().HasData(EmailDomains.DefaultBlocked.Select(domain => new BlockedEmailDomain { Domain = domain }));

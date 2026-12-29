@@ -34,7 +34,7 @@ Also fixed: `SavingChangesAsync` no longer uses a `DbContext` from another threa
 ## Remaining limits of fixes 7-8
 
 - Identities without a `tid` claim are trusted for their email claim; `email_verified` is not checked.
-- Domain ownership is not verified; provisioning must do that.
+- Domain ownership is not enforced; see domain verification below.
 - The default block list is not exhaustive.
 - Subdomains must be pinned individually.
 - Raw SQL and `ExecuteUpdate` bypass the save checks on lookup rows.
@@ -43,6 +43,15 @@ Also fixed: `SavingChangesAsync` no longer uses a `DbContext` from another threa
 
 - It relies on Entra ID's `xms_edov` and `idp` claims, and has only been tested with constructed claims, not real tokens.
 - Removing a pinned domain does not remove directories registered from it.
+
+## Limits of domain verification
+- Verification is recorded but not enforced: resolution, membership and auto registration accept unverified and failed domains.
+- There is no DNS checker yet.
+- Pins written by raw SQL, `ExecuteUpdate` or seed data get no verification record.
+- Removing a pin also deletes its attempt log.
+- Concurrent workers can pick up the same pending domain.
+- Domains pinned before the migration have no record, so they are never returned as pending.
+- A failed save leaves the verification changes tracked; reusing that context can fail or replace another tenant's record.
 
 ## Open
 

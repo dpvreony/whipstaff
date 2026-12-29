@@ -50,6 +50,8 @@ namespace Whipstaff.AspNetCore.MultiTenancy
             }
 
             _ = services.AddDbContext<TenantLookupDbContext>(configureDatabase);
+            services.TryAddScoped<IDomainVerificationDbContext>(provider => provider.GetRequiredService<TenantLookupDbContext>());
+            services.TryAddSingleton(TimeProvider.System);
             services.TryAddScoped<ITenantIdentifierProvider<Guid>, FinbuckleTenantIdentifierProvider>();
             services.TryAddScoped<TenantGuardSaveChangesInterceptor<Guid>>();
             return services.AddMultiTenant<TenantInfo>()

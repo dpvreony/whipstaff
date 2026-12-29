@@ -31,6 +31,8 @@ namespace Whipstaff.MultiTenancy.AspNetCore
             TenantResolutionOptions.Validate(source, hostDomain);
 
             _ = services.AddDbContext<TenantLookupDbContext>(configureDatabase);
+            services.TryAddScoped<IDomainVerificationDbContext>(provider => provider.GetRequiredService<TenantLookupDbContext>());
+            services.TryAddSingleton(TimeProvider.System);
             _ = services.AddScoped<CurrentTenant>();
             services.TryAddScoped<ITenantIdentifierProvider<Guid>, CurrentTenantIdentifierProvider>();
             services.TryAddScoped<TenantGuardSaveChangesInterceptor<Guid>>();

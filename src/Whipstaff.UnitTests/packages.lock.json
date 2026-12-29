@@ -3301,6 +3301,13 @@
           "Whipstaff.EntityFramework": "[1.0.0, )"
         }
       },
+      "whipstaff.multitenancy.mediator": {
+        "type": "Project",
+        "dependencies": {
+          "Mediator.Abstractions": "[3.0.2, )",
+          "Whipstaff.AspNetCore": "[1.0.0, )"
+        }
+      },
       "whipstaff.nodatime": {
         "type": "Project",
         "dependencies": {

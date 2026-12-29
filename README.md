@@ -207,6 +207,18 @@ In the Entra app registration, add the `email` and `xms_edov` optional claims to
 
 Anything else is rejected as before. `xms_edov` matters: without it, any directory's administrator could claim a pinned domain and register their own directory. A tenant can gain several directories, one for each that verifiably owns one of its domains. Each registration is logged as a warning. Removing a domain does not remove directory rows already registered from it, so delete those too. The application needs write access to the lookup database in this mode.
 
+## Domain verification
+
+Saving an `EmailDomain` lookup row through any of the three `TenantLookupDbContext`s also creates a verification record with a random token. Removing the row removes the record and its attempt log, and moving the domain to another tenant starts again. Add a migration for the two new tables.
+
+The DNS check itself is not included, and **verification is not yet enforced**: an unverified domain still resolves tenants. To run checks, reference `Whipstaff.MultiTenancy.Mediator`, register `Mediator`, and from a background job:
+
+1. Send `GetPendingDomainVerificationsQuery` to get the domains which are due. `IsOnboarding` is true until a domain has passed once; otherwise it is a periodic re-check for a missing DNS record.
+2. Check DNS for the returned `Token`.
+3. Send `RecordDomainVerificationAttemptCommand` with the result. Every attempt is logged with its UTC time.
+
+A passed domain is due again after a day and a failed one after an hour; change these with `services.Configure<DomainVerificationOptions>(...)`.
+
 ## Tenant membership
 
 With hostname resolution, a user of one tenant can request another tenant's host. The standalone and Finbuckle integrations can reject that with 403. Choose the claim which proves membership, `EntraTenantId`, `Email` or `EmailDomain`, and provision lookup rows of that source for each tenant alongside its host rows.
@@ -342,6 +354,7 @@ Below is a table summarizing the projects in src/, their likely purpose, primary
 | Whipstaff.MediatR.Foundatio | MediatR + Foundatio integration helpers | C# / MediatR / Foundatio | Library | https://github.com/dpvreony/whipstaff/tree/main/src/Whipstaff.MediatR.Foundatio |
 | Whipstaff.Mermaid | Mermaid diagram generation utilities | C# | Tool/Library | https://github.com/dpvreony/whipstaff/tree/main/src/Whipstaff.Mermaid |
 | Whipstaff.MultiTenancy.AspNetCore | Standalone ASP.NET Core tenant lookup | C# / ASP.NET Core / EF Core | Library | https://github.com/dpvreony/whipstaff/tree/main/src/Whipstaff.MultiTenancy.AspNetCore |
+| Whipstaff.MultiTenancy.Mediator | Mediator query and command for tenant domain verification | C# / Mediator / EF Core | Library | https://github.com/dpvreony/whipstaff/tree/main/src/Whipstaff.MultiTenancy.Mediator |
 | Whipstaff.MsSql | MSSQL provider/adapters and helpers | C# / MSSQL | Provider | https://github.com/dpvreony/whipstaff/tree/main/src/Whipstaff.MsSql |
 | Whipstaff.Nuget | Utilities for NuGet packaging/publishing | C# / NuGet | Tool/Library | https://github.com/dpvreony/whipstaff/tree/main/src/Whipstaff.Nuget |
 | Whipstaff.OpenXml | Utilities for working with OpenXML documents | C# / OpenXML SDK | Library | https://github.com/dpvreony/whipstaff/tree/main/src/Whipstaff.OpenXml |
