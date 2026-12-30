@@ -36,7 +36,7 @@ namespace Whipstaff.UnitTests.Abp.AspNetCore.MultiTenancy
                 await using var environment = new TenantResolutionTestEnvironment(TenantLookupSource.Email, LoggerFactory);
                 await environment.SeedAsync(TenantLookupSource.Email, "user@example.com");
                 await using var database = environment.Factory.CreateDbContext();
-                _ = database.Lookups.Add(new TenantLookup { Source = TenantLookupSource.Email, Value = TenantLookup.Normalize(TenantLookupSource.Email, "USER@example.com"), TenantId = Guid.NewGuid() });
+                _ = await database.Lookups.AddAsync(new TenantLookup { Source = TenantLookupSource.Email, Value = TenantLookup.Normalize(TenantLookupSource.Email, "USER@example.com"), TenantId = Guid.NewGuid() }, TestContext.Current.CancellationToken);
                 _ = await Assert.ThrowsAsync<DbUpdateException>(() => database.SaveChangesAsync(TestContext.Current.CancellationToken));
             }
         }

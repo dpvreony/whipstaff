@@ -170,12 +170,15 @@ namespace Whipstaff.UnitTests.MultiTenancy.AspNetCore
                 await environment.SeedAsync(TenantLookupSource.HostPrefix, "customer");
                 await using (var database = environment.Factory.CreateDbContext())
                 {
-                    _ = database.Lookups.Add(new TenantLookup
-                    {
-                        Source = TenantLookupSource.Email,
-                        Value = TenantLookup.Normalize(TenantLookupSource.Email, "member@example.com"),
-                        TenantId = TenantResolutionTestEnvironment.TenantId,
-                    });
+                    _ = await database.Lookups.AddAsync(
+                        new TenantLookup
+                        {
+                            Source = TenantLookupSource.Email,
+                            Value = TenantLookup.Normalize(TenantLookupSource.Email, "member@example.com"),
+                            TenantId = TenantResolutionTestEnvironment.TenantId,
+                        },
+                        TestContext.Current.CancellationToken);
+
                     _ = await database.SaveChangesAsync(TestContext.Current.CancellationToken);
                 }
 
@@ -311,7 +314,7 @@ namespace Whipstaff.UnitTests.MultiTenancy.AspNetCore
                 await environment.SeedAsync(source, source == TenantLookupSource.Email ? "user@mail.example.com" : "mail.example.com");
                 await using (var database = environment.Factory.CreateDbContext())
                 {
-                    _ = database.BlockedEmailDomains.Add(new BlockedEmailDomain { Domain = "example.com" });
+                    _ = await database.BlockedEmailDomains.AddAsync(new BlockedEmailDomain { Domain = "example.com" }, TestContext.Current.CancellationToken);
                     _ = await database.SaveChangesAsync(TestContext.Current.CancellationToken);
                 }
 

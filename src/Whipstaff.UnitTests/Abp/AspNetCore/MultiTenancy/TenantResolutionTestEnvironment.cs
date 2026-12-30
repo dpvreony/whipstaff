@@ -84,8 +84,10 @@ namespace Whipstaff.UnitTests.Abp.AspNetCore.MultiTenancy
         public async Task SeedAsync(TenantLookupSource source, string value)
         {
             await using var database = Factory.CreateDbContext();
-            _ = database.Lookups.Add(new TenantLookup { Source = source, Value = TenantLookup.Normalize(source, value), TenantId = TenantId });
-            _ = await database.SaveChangesAsync(TestContext.Current.CancellationToken);
+            _ = await database.Lookups.AddAsync(
+                new TenantLookup { Source = source, Value = TenantLookup.Normalize(source, value), TenantId = TenantId },
+                TestContext.Current.CancellationToken).ConfigureAwait(false);
+            _ = await database.SaveChangesAsync(TestContext.Current.CancellationToken).ConfigureAwait(false);
         }
 
         /// <inheritdoc />

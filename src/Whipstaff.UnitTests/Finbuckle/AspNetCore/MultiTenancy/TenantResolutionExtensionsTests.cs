@@ -149,7 +149,7 @@ namespace Whipstaff.UnitTests.Finbuckle.AspNetCore.MultiTenancy
                 await environment.Factory.SeedAsync(TenantLookupSource.EmailDomain, "example.com");
                 await using (var database = environment.Factory.CreateDbContext())
                 {
-                    _ = database.Lookups.Add(new TenantLookup { Source = TenantLookupSource.EntraTenantId, Value = TenantLookup.Normalize(TenantLookupSource.EntraTenantId, "e8d07018-b993-4415-a986-293492239457"), TenantId = "tenant-1" });
+                    _ = await database.Lookups.AddAsync(new TenantLookup { Source = TenantLookupSource.EntraTenantId, Value = TenantLookup.Normalize(TenantLookupSource.EntraTenantId, "e8d07018-b993-4415-a986-293492239457"), TenantId = "tenant-1" }, TestContext.Current.CancellationToken);
                     _ = await database.SaveChangesAsync(TestContext.Current.CancellationToken);
                 }
 

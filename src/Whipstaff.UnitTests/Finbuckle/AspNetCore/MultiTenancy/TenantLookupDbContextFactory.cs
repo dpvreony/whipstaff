@@ -33,8 +33,8 @@ namespace Whipstaff.UnitTests.Finbuckle.AspNetCore.MultiTenancy
         public async Task SeedAsync(TenantLookupSource source, string value)
         {
             await using var database = CreateDbContext();
-            _ = database.TenantInfo.Add(new TenantInfo { Id = "tenant-1", Identifier = "canonical", Name = "Tenant" });
-            _ = database.Lookups.Add(new TenantLookup { Source = source, Value = TenantLookup.Normalize(source, value), TenantId = "tenant-1" });
+            _ = await database.TenantInfo.AddAsync(new TenantInfo { Id = "tenant-1", Identifier = "canonical", Name = "Tenant" }, TestContext.Current.CancellationToken);
+            _ = await database.Lookups.AddAsync(new TenantLookup { Source = source, Value = TenantLookup.Normalize(source, value), TenantId = "tenant-1" }, TestContext.Current.CancellationToken);
             _ = await database.SaveChangesAsync(TestContext.Current.CancellationToken);
         }
 

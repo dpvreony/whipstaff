@@ -45,7 +45,7 @@ namespace Whipstaff.UnitTests.EntityFramework.MultiTenancy.SingleDatabase
             Tenant = tenantId;
             await using var database = CreateDbContext();
             var document = new TenantedDbContext.Document { TenantId = tenantId, Title = "Original" };
-            _ = database.Documents.Add(document);
+            _ = await database.Documents.AddAsync(document, TestContext.Current.CancellationToken);
             _ = await database.SaveChangesAsync(TestContext.Current.CancellationToken);
             Tenant = FirstTenant;
             return document.Id;

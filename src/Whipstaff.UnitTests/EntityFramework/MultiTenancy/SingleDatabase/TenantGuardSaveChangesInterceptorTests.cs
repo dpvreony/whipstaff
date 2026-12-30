@@ -96,7 +96,7 @@ namespace Whipstaff.UnitTests.EntityFramework.MultiTenancy.SingleDatabase
                     .EnableServiceProviderCaching(false)
                     .Options;
                 await using var database = new TenantedDbContext(options, TenantedDbContextFactory.FirstTenant, LoggerFactory, false);
-                _ = database.Documents.Add(new TenantedDbContext.Document { TenantId = TenantedDbContextFactory.FirstTenant });
+                _ = await database.Documents.AddAsync(new TenantedDbContext.Document { TenantId = TenantedDbContextFactory.FirstTenant }, TestContext.Current.CancellationToken);
 
                 _ = await Assert.ThrowsAsync<InvalidOperationException>(() => database.SaveChangesAsync(TestContext.Current.CancellationToken));
             }

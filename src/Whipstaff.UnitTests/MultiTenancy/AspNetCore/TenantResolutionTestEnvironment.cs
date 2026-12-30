@@ -107,8 +107,8 @@ namespace Whipstaff.UnitTests.MultiTenancy.AspNetCore
         public async Task SeedAsync(TenantLookupSource source, string value, bool isActive = true)
         {
             await using var database = Factory.CreateDbContext();
-            _ = database.Tenants.Add(new Tenant { Id = TenantId, Name = "Customer", IsActive = isActive });
-            _ = database.Lookups.Add(new TenantLookup { Source = source, Value = TenantLookup.Normalize(source, value), TenantId = TenantId });
+            _ = await database.Tenants.AddAsync(new Tenant { Id = TenantId, Name = "Customer", IsActive = isActive }, TestContext.Current.CancellationToken);
+            _ = await database.Lookups.AddAsync(new TenantLookup { Source = source, Value = TenantLookup.Normalize(source, value), TenantId = TenantId }, TestContext.Current.CancellationToken);
             _ = await database.SaveChangesAsync(TestContext.Current.CancellationToken);
         }
 
@@ -119,7 +119,7 @@ namespace Whipstaff.UnitTests.MultiTenancy.AspNetCore
         public async Task AddLookupAsync(TenantLookupSource source, string value)
         {
             await using var database = Factory.CreateDbContext();
-            _ = database.Lookups.Add(new TenantLookup { Source = source, Value = TenantLookup.Normalize(source, value), TenantId = TenantId });
+            _ = await database.Lookups.AddAsync(new TenantLookup { Source = source, Value = TenantLookup.Normalize(source, value), TenantId = TenantId }, TestContext.Current.CancellationToken);
             _ = await database.SaveChangesAsync(TestContext.Current.CancellationToken);
         }
 

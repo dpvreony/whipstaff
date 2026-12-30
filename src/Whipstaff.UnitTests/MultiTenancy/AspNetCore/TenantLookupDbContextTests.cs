@@ -37,8 +37,8 @@ namespace Whipstaff.UnitTests.MultiTenancy.AspNetCore
                 await environment.AddLookupAsync(TenantLookupSource.EmailDomain, "example.org");
                 await using var database = environment.Factory.CreateDbContext();
                 const int otherId = 2;
-                _ = database.Tenants.Add(new Tenant { Id = otherId, Name = "Other", IsActive = true });
-                _ = database.Lookups.Add(new TenantLookup { Source = TenantLookupSource.EmailDomain, Value = TenantLookup.Normalize(TenantLookupSource.EmailDomain, "@EXAMPLE.com"), TenantId = otherId });
+                _ = await database.Tenants.AddAsync(new Tenant { Id = otherId, Name = "Other", IsActive = true }, TestContext.Current.CancellationToken);
+                _ = await database.Lookups.AddAsync(new TenantLookup { Source = TenantLookupSource.EmailDomain, Value = TenantLookup.Normalize(TenantLookupSource.EmailDomain, "@EXAMPLE.com"), TenantId = otherId }, TestContext.Current.CancellationToken);
 
                 _ = await Assert.ThrowsAsync<DbUpdateException>(() => database.SaveChangesAsync(TestContext.Current.CancellationToken));
             }
@@ -58,8 +58,8 @@ namespace Whipstaff.UnitTests.MultiTenancy.AspNetCore
             {
                 await using var environment = new TenantResolutionTestEnvironment(source, LoggerFactory);
                 await using var database = environment.Factory.CreateDbContext();
-                _ = database.Tenants.Add(new Tenant { Id = TenantResolutionTestEnvironment.TenantId, Name = "Customer", IsActive = true });
-                _ = database.Lookups.Add(new TenantLookup { Source = source, Value = value, TenantId = TenantResolutionTestEnvironment.TenantId });
+                _ = await database.Tenants.AddAsync(new Tenant { Id = TenantResolutionTestEnvironment.TenantId, Name = "Customer", IsActive = true }, TestContext.Current.CancellationToken);
+                _ = await database.Lookups.AddAsync(new TenantLookup { Source = source, Value = value, TenantId = TenantResolutionTestEnvironment.TenantId }, TestContext.Current.CancellationToken);
 
                 _ = await Assert.ThrowsAsync<InvalidOperationException>(() => database.SaveChangesAsync(TestContext.Current.CancellationToken));
             }
@@ -126,7 +126,7 @@ namespace Whipstaff.UnitTests.MultiTenancy.AspNetCore
                 await using var environment = new TenantResolutionTestEnvironment(TenantLookupSource.Email, LoggerFactory);
                 await environment.SeedAsync(TenantLookupSource.Email, "user@example.com");
                 await using var database = environment.Factory.CreateDbContext();
-                _ = database.Lookups.Add(new TenantLookup { Source = TenantLookupSource.Email, Value = TenantLookup.Normalize(TenantLookupSource.Email, "USER@example.com"), TenantId = TenantResolutionTestEnvironment.TenantId });
+                _ = await database.Lookups.AddAsync(new TenantLookup { Source = TenantLookupSource.Email, Value = TenantLookup.Normalize(TenantLookupSource.Email, "USER@example.com"), TenantId = TenantResolutionTestEnvironment.TenantId }, TestContext.Current.CancellationToken);
                 _ = await Assert.ThrowsAsync<DbUpdateException>(() => database.SaveChangesAsync(TestContext.Current.CancellationToken));
             }
 
@@ -137,7 +137,7 @@ namespace Whipstaff.UnitTests.MultiTenancy.AspNetCore
             {
                 await using var environment = new TenantResolutionTestEnvironment(TenantLookupSource.Email, LoggerFactory);
                 await using var database = environment.Factory.CreateDbContext();
-                _ = database.Lookups.Add(new TenantLookup { Source = TenantLookupSource.Email, Value = TenantLookup.Normalize(TenantLookupSource.Email, "user@example.com"), TenantId = TenantResolutionTestEnvironment.TenantId });
+                _ = await database.Lookups.AddAsync(new TenantLookup { Source = TenantLookupSource.Email, Value = TenantLookup.Normalize(TenantLookupSource.Email, "user@example.com"), TenantId = TenantResolutionTestEnvironment.TenantId }, TestContext.Current.CancellationToken);
                 _ = await Assert.ThrowsAsync<DbUpdateException>(() => database.SaveChangesAsync(TestContext.Current.CancellationToken));
             }
         }

@@ -37,12 +37,15 @@ namespace Whipstaff.UnitTests.Finbuckle.AspNetCore.MultiTenancy
                 var factory = new TenantLookupDbContextFactory(connection, LoggerFactory);
                 await factory.SeedAsync(TenantLookupSource.Email, "user@example.com");
                 await using var database = factory.CreateDbContext();
-                _ = database.Lookups.Add(new TenantLookup
-                {
-                    Source = TenantLookupSource.Email,
-                    Value = TenantLookup.Normalize(TenantLookupSource.Email, "USER@example.com"),
-                    TenantId = "tenant-1",
-                });
+                _ = await database.Lookups.AddAsync(
+                    new TenantLookup
+                    {
+                        Source = TenantLookupSource.Email,
+                        Value = TenantLookup.Normalize(TenantLookupSource.Email, "USER@example.com"),
+                        TenantId = "tenant-1",
+                    },
+                    TestContext.Current.CancellationToken);
+
                 _ = await Assert.ThrowsAsync<DbUpdateException>(() => database.SaveChangesAsync(TestContext.Current.CancellationToken));
             }
         }
