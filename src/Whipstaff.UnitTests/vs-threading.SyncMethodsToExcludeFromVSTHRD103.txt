@@ -1,0 +1,5 @@
+﻿# Retain the analyzer's non-EF default exclusions.
+[Microsoft.EntityFrameworkCore.IDbContextFactory`1]::CreateDbContext
+[NUnit.Framework.Assert]::That
+[Xunit.Assert]::Throws
+[Xunit.Assert]::ThrowsAny
