@@ -21,11 +21,14 @@
   <ItemGroup>
     <PackageReference Include="ErikEJ.EntityFrameworkCore.DgmlBuilder" Version="6.0.0" />
     <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="11.0.1" />
+    <PackageReference Include="Microsoft.VisualStudio.Threading.Analyzers" Version="18.13.4" PrivateAssets="all" />
     <PackageReference Include="ReactiveUI.Testing" Version="28.1.0" />
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\Whipstaff.Abp.AspNetCore\Whipstaff.Abp.AspNetCore.csproj" />
     <ProjectReference Include="..\Whipstaff.AspNetCore\Whipstaff.AspNetCore.csproj" />
+    <ProjectReference Include="..\Whipstaff.Finbuckle.AspNetCore\Whipstaff.Finbuckle.AspNetCore.csproj" />
     <ProjectReference Include="..\Whipstaff.Blazor\Whipstaff.Blazor.csproj" />
     <ProjectReference Include="..\Whipstaff.CommandLine.MarkdownGen.DotNetTool\Whipstaff.CommandLine.MarkdownGen.DotNetTool.csproj" />
     <ProjectReference Include="..\Whipstaff.CommandLine\Whipstaff.CommandLine.csproj" />
@@ -40,6 +43,8 @@
     <ProjectReference Include="..\Whipstaff.Maui\Whipstaff.Maui.csproj" />
     <ProjectReference Include="..\Whipstaff.Mediator\Whipstaff.Mediator.csproj" />
     <ProjectReference Include="..\Whipstaff.Mermaid\Whipstaff.Mermaid.csproj" />
+    <ProjectReference Include="..\Whipstaff.MultiTenancy.AspNetCore\Whipstaff.MultiTenancy.AspNetCore.csproj" />
+    <ProjectReference Include="..\Whipstaff.MultiTenancy.Mediator\Whipstaff.MultiTenancy.Mediator.csproj" />
     <ProjectReference Include="..\Whipstaff.Nuget\Whipstaff.Nuget.csproj" />
     <ProjectReference Include="..\Whipstaff.Playwright\Whipstaff.Playwright.csproj" />
     <ProjectReference Include="..\Whipstaff.Syncfusion.Pdf\Whipstaff.Syncfusion.Pdf.csproj" />
@@ -89,5 +94,14 @@
   <ItemGroup>
     <Folder Include="TestSources\Runtime\TemporaryFileHelpersTests\WithTempFileMethod\" />
     <Folder Include="TestSources\Runtime\TemporaryFileHelpersTests\WithTempFileT1Method\" />
+    <AdditionalFiles Include="vs-threading.SyncMethodsToExcludeFromVSTHRD103.txt" />
   </ItemGroup>
+
+  <Target Name="ConfigureThreadingAnalyzerExclusions" BeforeTargets="CoreCompile">
+    <ItemGroup>
+      <_ThreadingDefaultExclusions Include="@(AdditionalFiles)" Condition="'%(AdditionalFiles.Filename)' == 'vs-threading.SyncMethodsToExcludeFromVSTHRD103.frameworks' and '%(AdditionalFiles.DefiningProjectName)' == 'Microsoft.VisualStudio.Threading.Analyzers'" />
+      <AdditionalFiles Remove="@(_ThreadingDefaultExclusions)" />
+    </ItemGroup>
+    <Error Condition="'@(_ThreadingDefaultExclusions)' == ''" Text="The threading analyzer default exclusions were not found." />
+  </Target>
 </Project>

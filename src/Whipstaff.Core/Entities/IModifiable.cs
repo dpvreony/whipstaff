@@ -12,8 +12,8 @@ namespace Whipstaff.Core.Entities
     public interface IModifiable : ICreateable
     {
         /// <summary>
-        /// Gets when a record was modified.
+        /// Gets or sets when a record was modified.
         /// </summary>
-        DateTimeOffset Modified { get; }
+        DateTimeOffset Modified { get; set; }
     }
 }
